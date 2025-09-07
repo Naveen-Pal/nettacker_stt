@@ -1,0 +1,50 @@
+=== Message Precision Hit Rates ===
+
+Overall Hit Rates:
+  Developer: 42.0%
+  LLM: 42.0%
+  Rectifier: 86.0%
+  Improvement (Rectifier over LLM): +44.0%
+
+Single-file Commits:
+  Developer: 42.0%
+  LLM: 42.0%
+  Rectifier: 86.0%
+
+Multi-file Commits:
+  Developer: nan%
+  LLM: nan%
+  Rectifier: nan%
+
+=== Hit Rates by Commit Type ===
+
+Error handling Commits:
+  Developer: 35.3%
+  LLM: 58.8%
+  Rectifier: 82.4%
+  Improvement: +23.5%
+
+Config Commits:
+  Developer: 33.3%
+  LLM: 33.3%
+  Rectifier: 83.3%
+  Improvement: +50.0%
+
+Regex Commits:
+  Developer: 100.0%
+  LLM: 62.5%
+  Rectifier: 100.0%
+  Improvement: +37.5%
+
+Other Commits:
+  Developer: 27.8%
+  LLM: 22.2%
+  Rectifier: 88.9%
+  Improvement: +66.7%
+
+Ui Commits:
+  Developer: 0.0%
+  LLM: 0.0%
+  Rectifier: 0.0%
+  Improvement: +0.0%
+

@@ -1,0 +1,211 @@
+% CS202 Lab Report Master File
+% Author: Naveen Pal
+% Date: 25 Aug 2025
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tcolorbox}
+
+\usepackage[english]{babel}
+\usepackage{float}
+\usepackage[colorinlistoftodos]{todonotes}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+% \usepackage{textpos} % removed - not available
+% \usepackage{tikz} % removed - not available
+% \usepackage{import} % removed - using built-in \input instead
+
+% ---------- Colors & Hyperlinks ----------
+\definecolor{Primary}{HTML}{0B7285} % teal
+\definecolor{Secondary}{HTML}{7048E8}  % purple
+\definecolor{Accent}{HTML}{7048E8}  % purple
+\definecolor{Light}{HTML}{E6FAFF}
+\definecolor{Dark}{HTML}{093A40}
+\definecolor{GrayText}{HTML}{4D4D4D}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Primary,
+  urlcolor=Accent,
+  citecolor=Primary
+}
+
+% ---------- Header & Footer ----------
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{CS202: Software Tools and Techniques for CSE}
+\rhead{Lab Report}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Section Styling ----------
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\color{Primary}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{Accent}}}
+\makeatother
+
+% ---------- Listings (code) ----------
+\lstdefinestyle{shell}{
+  backgroundcolor=\color{Light},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{Primary}\bfseries,
+  commentstyle=\color{GrayText},
+  stringstyle=\color{Accent},
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{Primary},
+  frameround=tttt,
+  breaklines=true
+}
+\lstset{style=shell}
+
+% ---------- Simple Box Helpers ----------
+\newcommand{\lightbox}[1]{% border Primary, bg Light
+  \noindent\fcolorbox{Primary}{Light}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}
+\newcommand{\accentbox}[1]{% border Accent, bg Light
+  \noindent\fcolorbox{Accent}{Light}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}
+
+% ---------- Title Page Styling ----------
+\newcommand{\titlepagebox}[1]{%
+  \noindent\fcolorbox{Light}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}
+
+% Enhanced title page spacing and typography
+\newcommand{\titlesection}[1]{%
+  \vspace{0.5cm}
+  \begin{center}
+  \rule{0.6\textwidth}{0.3pt}\\[0.3cm]
+  #1\\[0.3cm]
+  \rule{0.6\textwidth}{0.3pt}
+  \end{center}
+}
+
+% Modern decorative elements
+\newcommand{\decorativebox}[2]{%
+  \noindent\fcolorbox{#1}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#2}}
+}
+
+% Enhanced spacing and visual appeal
+\newcommand{\spacerule}[1]{%
+  \rule{#1}{0.4pt}\\[0.3cm]
+}
+
+% Watermark removed - tikz not available
+
+% ---------- Title Page ----------
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} % Defines a new command for the horizontal lines, change thickness here
+
+\center % Center everything on the page
+ 
+%----------------------------------------------------------------------------------------
+%	HEADING SECTIONS
+%----------------------------------------------------------------------------------------
+
+\textsc{\LARGE Indian Institute Of Technology Gandhinagar}\\[1.5cm] % Name of your university/college
+\includegraphics[scale=.5]{figures/iitgn.png}\\[1cm] % Include a department/university logo - this will require the graphicx package
+\textsc{\Large SOftware Tools And Technics}\\[0.5cm] % Major heading such as course name
+\textsc{\large CS 202}\\[0.5cm] % Minor heading such as course title
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+\HRule \\[0.4cm]
+{ \huge \bfseries Lab Report 1}\\[0.4cm] % Title of your document
+\HRule \\[1.5cm]
+ 
+%----------------------------------------------------------------------------------------
+%	AUTHOR SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}{0.4\textwidth}
+\begin{flushleft} \large
+\emph{Author:}\\
+Naveen \textsc{Pal}\\ % Your name
+\emph{ID:}\\
+23110216\\ % Your ID/Roll number
+\emph{Professor:}\\
+Prof. Shouvick Mondal\\ % Professor's name
+\end{flushleft}
+\end{minipage}\\[2cm]
+
+% If you don't want a supervisor, uncomment the two lines below and remove the section above
+%\Large \emph{Author:}\\
+%John \textsc{Smith}\\[3cm] % Your name
+
+%----------------------------------------------------------------------------------------
+%	DATE SECTION
+%----------------------------------------------------------------------------------------
+
+{\large \today}\\[2cm] % Date, change the \today to a set date if you want to be precise
+
+\vfill % Fill the rest of the page with whitespace
+
+\end{titlepage}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ---------- Table of Contents ----------
+\tableofcontents
+\clearpage
+
+% ---------- Lab Assignment 1 ----------
+\section{Lab Assignment 1}
+
+% Import the lab assignment content
+\input{lab1_content}
+
+% ---------- Lab Assignment 2 ----------
+\clearpage
+\section{Lab Assignment 2}
+
+% First-person narrative content for Lab 2
+\input{lab2_content}
+
+% ---------- Lab Assignment 3 ----------
+\clearpage
+\section{Lab Assignment 3}
+
+% First-person narrative content for Lab 3
+\input{lab3_content}
+
+% ---------- Lab Assignment 4 ----------
+\clearpage
+\section{Lab Assignment 4: Exploration of different diff algorithms on Open-Source Repositories}
+
+% First-person narrative content for Lab 4
+\input{lab4_content}
+
+% ---------- End ----------
+\vfill
+\begin{center}
+  {\small\color{GrayText} \textit{Prepared by Naveen Pal \textbullet{} CS202 \textbullet{} 25 Aug 2025}}
+\end{center}
+
+\end{document}
+
+

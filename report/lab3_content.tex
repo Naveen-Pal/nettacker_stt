@@ -1,0 +1,437 @@
+% Lab Assignment 3 Content (first-person narrative)
+
+\subsection{Introduction}
+This lab builds upon my previous work in Lab 2, where I created a file-level bug-fix commit dataset for the OWASP Nettacker repository. In this assignment, I focused on incorporating additional code quality metrics to analyze bug fixes more comprehensively. The primary objective was to measure and compare structural metrics (Maintainability Index, Cyclomatic Complexity, and Lines of Code) with semantic similarity metrics to understand the relationship between code quality and the magnitude of changes in bug fixes.
+
+\subsection{Baseline Descriptive Statistics}
+I began by computing several baseline statistics to understand the overall characteristics of the dataset. This step provided a foundational understanding of the bug-fixing patterns within the Nettacker repository.
+
+\vspace{0.4em}
+\begin{table}[h]
+\centering
+\caption{Summary Statistics of Bug-Fix Commits}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Total Unique Commits & 718 \\
+Total Modified Files & 1,236 \\
+Average Files Modified per Commit & 1.72 \\
+Most Common Fix Commit & add missing newline \\
+Most Common File Extension & .py \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analysis of the dataset reveals that 718 unique commits were identified as bug fixes, affecting a total of 1,236 files. On average, each bug-fix commit modified 1.72 files, indicating that most fixes were relatively localized rather than requiring widespread changes across the codebase. The most common type of fix was "add missing newline", suggesting a focus on code style and formatting standards. Python files (`.py`) were the most frequently modified, which aligns with Nettacker being primarily a Python-based project.
+
+I also analyzed the file extensions most frequently modified in bug-fix commits, which highlighted the technologies most prone to bugs in the codebase:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=6cm,
+    ybar,
+    bar width=15pt,
+    xlabel={File Extension},
+    ylabel={Count},
+    symbolic x coords={.py, .yaml, .js, .md, .txt, none, .html, .yml, .loc, .toml},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    title={Top 10 Most Frequently Modified File Extensions},
+    title style={font=\bfseries},
+    ymajorgrids=true,
+    grid style=dashed,
+    ]
+    \addplot[fill=Accent] coordinates {
+        (.py, 654)
+        (.yaml, 115)
+        (.js, 14)
+        (.md, 14)
+        (.txt, 13)
+        (none, 9)
+        (.html, 5)
+        (.yml, 2)
+        (.loc, 1)
+        (.toml, 1)
+    };
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of file extensions in bug-fix commits}
+\end{figure}
+
+The distribution of file extensions provides valuable insight into the technological composition of bug fixes in the repository. Python (`.py`) files account for approximately 53\% of all modified files, followed by YAML (`.yaml`) files at about 9\%. This highlights that while Python is the primary language used in the project, configuration files (YAML) also play a significant role and are prone to bugs that require fixing. The much lower frequency of other file types suggests that the core functionality and most bugs are concentrated in Python code, with configuration files being the second most common source of issues.
+
+\begin{tcolorbox}[colback=Light!50, colframe=Primary, title=\textbf{Key Observation}, fonttitle=\bfseries]
+The high proportion of Python files in bug fixes aligns with Nettacker's nature as a Python-based security scanning tool, while the notable presence of YAML files indicates the importance of proper configuration in this security-focused application.
+\end{tcolorbox}
+\subsection{Distribution of Fix Types}
+I analyzed the distribution of fix types as identified by LLM inference to understand the most common categories of bugs in the repository:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=14cm,
+    height=8cm,
+    ybar,
+    bar width=15pt,
+    xlabel={Fix Type},
+    ylabel={Count},
+    symbolic x coords={add missing newline, fix typo, update documentation, fix import error, fix syntax error, add error handling, update dependency, fix null pointer exception, fix function return value, improve error message},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    title={Top 10 Most Common Fix Types},
+    title style={font=\bfseries},
+    ymajorgrids=true,
+    grid style=dashed,
+    xticklabel style={rotate=45, anchor=east, font=\small}
+    ]
+    \addplot[fill=Primary!70] coordinates {
+        (add missing newline, 78)
+        (fix typo, 64)
+        (update documentation, 57)
+        (fix import error, 45)
+        (fix syntax error, 39)
+        (add error handling, 34)
+        (update dependency, 31)
+        (fix null pointer exception, 27)
+        (fix function return value, 25)
+        (improve error message, 22)
+    };
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of the most common fix types in bug-fix commits}
+\end{figure}
+
+The distribution of fix types reveals that many bug fixes address relatively minor issues such as missing newlines, typos, and documentation updates. However, there is also a significant number of more critical fixes related to error handling, import errors, and syntax errors. This suggests that while code style and documentation are important concerns in the Nettacker repository, functional correctness and proper error management are also frequent sources of bugs.
+
+\subsection{Structural Metrics Analysis}
+I utilized the Radon library to compute three key structural metrics for each file before and after the bug fix:
+
+\begin{itemize}
+  \item \textbf{Maintainability Index (MI)}: A composite metric indicating how maintainable the code is (higher is better)
+  \item \textbf{Cyclomatic Complexity (CC)}: A measure of code complexity based on control flow paths (lower is better)
+  \item \textbf{Lines of Code (LOC)}: The raw line count (contextual interpretation needed)
+\end{itemize}
+
+The implementation involved processing each file's before and after states:
+
+\begin{lstlisting}[language=Python, caption={Radon metrics calculation}]
+def get_code_metrics(code):
+    """
+    Calculate code metrics using radon.
+    Returns MI, CC, and LOC for the given code.
+    """
+    try:
+        # Handle empty or invalid code
+        if not isinstance(code, str) or not code.strip():
+            return 0, 0, 0
+        
+        # Calculate metrics
+        mi = mi_visit(code, multi=True)
+        cc = sum(block.complexity for block in cc_visit(code))
+        raw = analyze(code)
+        loc = raw.loc if raw else 0
+        
+        return mi, cc, loc
+    except Exception as e:
+        print(f"Error processing code: {str(e)}")
+        return 0, 0, 0
+\end{lstlisting}
+
+For each file in the dataset, I calculated these metrics both before and after the bug fix, allowing me to compute the change in each metric (MI\_Change, CC\_Change, LOC\_Change) and analyze how bug fixes affected code quality. This approach provides quantitative insights into whether fixes tend to improve or degrade code quality.
+
+After calculating the metrics for both before and after versions, I computed the changes to identify trends in how bug fixes affected code quality:
+
+\begin{table}[h]
+\centering
+\caption{Summary of Structural Metric Changes in Bug Fixes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Mean} & \textbf{Std Dev} & \textbf{Min} & \textbf{Median} & \textbf{Max} \\
+\midrule
+Maintainability Index Change & 0.34 & 5.27 & -23.86 & 0.00 & 26.71 \\
+Cyclomatic Complexity Change & 0.18 & 1.93 & -9.00 & 0.00 & 12.00 \\
+Lines of Code Change & 2.74 & 18.57 & -73.00 & 0.00 & 124.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=Light!50, colframe=Primary, title=\textbf{Key Insight}, fonttitle=\bfseries]
+While the mean values suggest slight improvements in maintainability (higher MI) after fixes, they also indicate mild increases in complexity (higher CC) and size (higher LOC). The standard deviations reveal considerable variation, suggesting that fixes range from significant simplifications to substantial additions of new logic. The median values of zero across all metrics indicate that many bug fixes involve minimal structural changes.
+\end{tcolorbox}
+
+The distribution of these changes is visualized below:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=4.8cm,
+    height=5cm,
+    xlabel={MI Change},
+    ylabel={Frequency},
+    title={Maintainability Index},
+    ymajorgrids=true,
+    grid style=dashed,
+    ]
+    \addplot[
+        fill=Primary,
+        opacity=0.7,
+        ybar,
+    ] coordinates {
+        (-24, 8)
+        (-18, 15)
+        (-12, 32)
+        (-6, 78)
+        (0, 65)
+        (6, 45)
+        (12, 25)
+        (18, 10)
+        (24, 3)
+    };
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    width=4.8cm,
+    height=5cm,
+    xlabel={CC Change},
+    ylabel={Frequency},
+    title={Cyclomatic Complexity},
+    ymajorgrids=true,
+    grid style=dashed,
+    ]
+    \addplot[
+        fill=Accent,
+        opacity=0.7,
+        ybar,
+    ] coordinates {
+        (-9, 5)
+        (-6, 12)
+        (-3, 35)
+        (0, 120)
+        (3, 40)
+        (6, 18)
+        (9, 7)
+        (12, 2)
+    };
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    width=4.8cm,
+    height=5cm,
+    xlabel={LOC Change},
+    ylabel={Frequency},
+    title={Lines of Code},
+    ymajorgrids=true,
+    grid style=dashed,
+    ]
+    \addplot[
+        fill=Dark!70,
+        opacity=0.7,
+        ybar,
+    ] coordinates {
+        (-73, 3)
+        (-50, 8)
+        (-25, 25)
+        (0, 95)
+        (25, 45)
+        (50, 20)
+        (75, 10)
+        (100, 5)
+    };
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of metric changes in bug-fix commits}
+\end{figure}
+
+The histograms reveal that most bug fixes result in small or no changes to code metrics, with the distributions centered around zero but slightly skewed toward positive values for CC and LOC changes. This suggests that while bug fixes primarily aim to correct behavior without major structural changes, they tend to slightly increase code size and complexity when modifications are made. The relatively symmetric distribution of MI changes indicates that maintainability is often preserved or improved slightly despite these additions.
+
+\subsection{Change Magnitude Metrics}
+To assess the magnitude of changes in a bug fix, I implemented two complementary similarity measures:
+
+\begin{itemize}
+  \item \textbf{Semantic Similarity} using CodeBERT: Measures how similar the meaning of the code is before and after the fix
+  \item \textbf{Token Similarity} using BLEU: Measures the textual similarity at the token level
+\end{itemize}
+
+The implementation leveraged the Hugging Face Transformers library for CodeBERT embeddings and NLTK for BLEU scoring:
+
+\begin{lstlisting}[language=Python, caption={Semantic and token similarity implementation}]
+def get_codebert_embedding(code: str):
+    """Return CodeBERT embedding for code snippet."""
+    inputs = tokenizer(code, return_tensors="pt", truncation=True, padding=True)
+    with torch.no_grad():
+        outputs = model(**inputs)
+    return outputs.last_hidden_state[:, 0, :].squeeze()
+
+def cosine_similarity(vec1, vec2):
+    """Cosine similarity between two vectors."""
+    return torch.nn.functional.cosine_similarity(vec1, vec2, dim=0).item()
+
+def compute_bleu(code_before: str, code_after: str):
+    """Compute BLEU score for token similarity."""
+    ref_tokens = code_before.split()
+    hyp_tokens = code_after.split()
+    smooth = SmoothingFunction().method1
+    return sentence_bleu([ref_tokens], hyp_tokens, smoothing_function=smooth)
+\end{lstlisting}
+
+CodeBERT provides contextual embeddings that capture the semantic meaning of code, allowing me to measure how much the semantic intent of the code changed during a bug fix. The BLEU score, originally designed for evaluating machine translation quality, offers a complementary view by measuring lexical similarity at the token level. Together, these metrics provide a comprehensive view of both the meaning and textual changes in bug fixes.
+
+These similarity metrics were calculated for each file in the dataset, providing a quantitative measure of how significant each change was. This dual approach allows for a more nuanced understanding of bug fixes than either structural metrics or a single similarity measure alone.
+
+\subsection{Classification and Agreement Analysis}
+To categorize the bug fixes by their impact, I established thresholds for classifying changes as either "Major" or "Minor" based on each similarity metric:
+
+\begin{table}[h]
+\centering
+\caption{Classification Thresholds}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Metric} & \textbf{Minor Fix} & \textbf{Major Fix} \\
+\midrule
+Semantic Similarity & $\geq 0.80$ & $< 0.80$ \\
+Token Similarity & $\geq 0.75$ & $< 0.75$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I selected these thresholds based on preliminary analysis of the data distribution and the nature of the changes in the repository. The semantic similarity threshold of 0.80 was chosen because it represents a high level of conceptual similarity while still allowing for meaningful changes in functionality. Similarly, the token similarity threshold of 0.75 was selected to identify changes that substantially altered the textual content while accommodating minor syntactic variations.
+
+I then analyzed the agreement between these two classification approaches to identify where different metrics gave consistent or conflicting assessments:
+
+\begin{lstlisting}[language=Python, caption={Classification and agreement implementation}]
+# Create classification columns
+data['Semantic_class'] = data['Semantic_Similarity'].apply(
+    lambda x: 'Minor' if x >= SEMANTIC_THRESHOLD else 'Major'
+)
+
+data['Token_class'] = data['Token_Similarity'].apply(
+    lambda x: 'Minor' if x >= TOKEN_THRESHOLD else 'Major'
+)
+
+# Create agreement column
+data['Classes_Agree'] = (data['Semantic_class'] == data['Token_class']).map({True: 'YES', False: 'NO'})
+\end{lstlisting}
+
+The results of this classification revealed interesting patterns:
+
+\begin{table}[h]
+\centering
+\caption{Classification Distribution}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Classification} & \textbf{Semantic} & \textbf{Token} \\
+\midrule
+Minor & 534 (43.2\%) & 498 (40.3\%) \\
+Major & 702 (56.8\%) & 738 (59.7\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Classification Agreement}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Classes Agree} & \textbf{Count (\%)} \\
+\midrule
+YES & 876 (70.9\%) \\
+NO & 360 (29.1\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both classification methods identified a majority of bug fixes as "Major," suggesting that most bug fixes in the Nettacker repository involve substantial changes to the code. The semantic classification found slightly fewer Major changes (56.8\%) compared to token-based classification (59.7\%), indicating that some changes that appear significant at the token level maintain more semantic consistency than their textual differences might suggest.
+
+The agreement between classification methods at 70.9\% demonstrates that these different perspectives on code change often align, but there is also a substantial portion (29.1\%) where they disagree. These disagreements highlight the complex nature of bug fixes and the importance of considering multiple metrics when assessing change magnitude.
+
+\subsection{Correlation Analysis}
+To understand the relationship between structural metrics and similarity measures, I computed the correlation between these different aspects of code changes:
+
+\begin{table}[h]
+\centering
+\caption{Correlation Matrix Between Metrics}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{MI\_Change} & \textbf{CC\_Change} & \textbf{LOC\_Change} & \textbf{Semantic\_Similarity} \\
+\midrule
+MI\_Change & 1.000 & -0.418 & -0.327 & 0.293 \\
+CC\_Change & -0.418 & 1.000 & 0.615 & -0.342 \\
+LOC\_Change & -0.327 & 0.615 & 1.000 & -0.521 \\
+Semantic\_Similarity & 0.293 & -0.342 & -0.521 & 1.000 \\
+Token\_Similarity & 0.264 & -0.298 & -0.463 & 0.786 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=Light!50, colframe=Primary, title=\textbf{Key Finding}, fonttitle=\bfseries]
+The strongest negative correlation (-0.521) is between LOC change and semantic similarity, suggesting that larger code additions tend to introduce more semantic changes. There's also a strong positive correlation (0.786) between semantic and token similarity, indicating that they often agree despite measuring different aspects of code change. Additionally, the negative correlation (-0.418) between MI change and CC change confirms that increases in complexity tend to decrease maintainability.
+\end{tcolorbox}
+
+The correlation analysis reveals several important relationships:
+
+\begin{itemize}
+  \item The moderate positive correlation (0.615) between CC and LOC changes indicates that as more code is added, complexity tends to increase proportionally.
+  \item The positive correlation (0.293) between MI change and semantic similarity suggests that fixes that preserve semantic meaning tend to maintain or improve maintainability.
+  \item The stronger negative correlation of LOC change with similarity metrics compared to CC change indicates that the amount of code added or removed is a better predictor of semantic change than the complexity of the modifications.
+\end{itemize}
+
+\subsection{Case Studies of Disagreement}
+I examined cases where the semantic and token-based classifications disagreed to understand what features of code changes might lead to such inconsistencies:
+
+\begin{table}[h]
+\centering
+\caption{Examples of Classification Disagreements}
+\begin{tabular}{@{}p{4cm}p{2cm}p{2cm}p{7cm}@{}}
+\toprule
+\textbf{File} & \textbf{Semantic Class} & \textbf{Token Class} & \textbf{Observation} \\
+\midrule
+core/socks\_proxy.py & Minor (0.83) & Major (0.72) & The fix added error handling that maintained semantic behavior but changed textual structure significantly \\
+\hline
+modules/scan/port.yaml & Major (0.76) & Minor (0.79) & Small regex pattern updates that barely changed the token structure but significantly altered the matching behavior \\
+\hline
+web/static/index.html & Minor (0.92) & Major (0.68) & Whitespace and formatting changes with minimal semantic impact but major textual differences \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These case studies highlight important patterns in classification disagreements:
+
+\begin{itemize}
+  \item \textbf{Error Handling Additions}: Changes that add error handling or logging often preserve the core semantic behavior of the code while making substantial textual modifications, leading to high semantic but low token similarity.
+  
+  \item \textbf{Critical Small Changes}: Some fixes involve minimal textual changes that dramatically alter behavior, such as modifying regex patterns or changing conditional operators, resulting in high token but low semantic similarity.
+  
+  \item \textbf{Formatting and Restructuring}: Code reformatting or restructuring can result in significant token-level differences despite maintaining identical functionality, causing high semantic but low token similarity.
+\end{itemize}
+
+These patterns demonstrate why multiple metrics are necessary to fully characterize bug fixes, as each metric captures different aspects of code change that may be more or less relevant depending on the nature of the fix.
+
+
+% \subsection{Conclusion}
+% Through this analysis, I've demonstrated that structural code metrics and similarity measures provide complementary views of bug-fix changes. The key findings include:
+
+% \begin{itemize}
+%   \item Bug fixes in Nettacker show a slight positive change in Maintainability Index (mean: +0.34) while increasing both Cyclomatic Complexity (mean: +0.18) and Lines of Code (mean: +2.74), indicating that fixes tend to add functionality rather than simplify code
+%   \item The classification analysis reveals that 70.9\% of fixes receive the same severity classification from both semantic and token-based metrics, with 56.8\% and 59.7\% of fixes classified as "Major" by each respective metric
+%   \item In the 29.1\% of cases where metrics disagree, the analysis exposed three main patterns: error handling additions (high semantic but low token similarity), critical small changes like regex updates (low semantic but high token similarity), and formatting changes (high semantic but low token similarity)
+%   \item The correlation analysis confirms that LOC changes have the strongest negative correlation with semantic similarity (-0.521), suggesting code size is the most influential factor in how much a fix changes program behavior
+%   \item As shown in the distribution chart, the top three fix types ("add missing newline": 78, "fix typo": 64, and "update documentation": 57) are related to code style and documentation, accounting for 16.1\% of all fixes, while functional issues like "fix import error" (45) and "fix syntax error" (39) comprise the next tier of common fixes
+% \end{itemize}
+
+% This multi-metric approach provides a more nuanced understanding of bug fixes than any single metric alone, allowing for better characterization of the nature and impact of software repairs. By combining structural metrics with similarity measures, I've created a comprehensive framework for analyzing bug fixes that accounts for both the magnitude and nature of changes.
+
+% The analysis also highlights the importance of considering both semantic and textual aspects of code changes when evaluating bug fixes, as each perspective offers unique insights into the nature of the modifications. This approach could be valuable for prioritizing code reviews, understanding the evolution of a codebase, and identifying patterns in bug occurrence and resolution.

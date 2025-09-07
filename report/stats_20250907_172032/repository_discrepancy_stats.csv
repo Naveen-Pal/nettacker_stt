@@ -1,0 +1,5 @@
+Repository,Total,Discrepancies,Discrepancy_Percentage
+Angular,510,209,40.98
+Electron,469,211,44.99
+React,567,248,43.74
+Unknown,360,360,100.0

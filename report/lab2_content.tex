@@ -1,0 +1,436 @@
+% Lab Assignment 2 Content (first-person narrative)
+
+\subsection{Repository Selection}
+I selected \textbf{OWASP Nettacker}. It is an open-source, Python-based automated penetration testing and information-gathering framework designed to help cyber security professionals and ethical hackers perform reconnaissance, vulnerability assessments, and network security audits efficiently. Nettacker automates tasks like port scanning, service detection, subdomain enumeration, network mapping, vulnerability scanning, credential brute-force testing making it a powerful tool for identifying weaknesses in networks, web applications, IoT devices and APIs.
+
+\begin{center}
+\begin{tabular}{|c|}
+% \hline
+% \textbf{Repository Statistics} \\
+\hline
+Stars: 4.4K $\cdot$ Forks: 896 $\cdot$ Commits: 2,658 $\cdot$ Primary Language: Python \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Selection Criteria}
+I followed a funnel-based process to identify a suitable repository. I began with a broad GitHub search for ``Vulnerability Scanner'' yielding about 6.4K repositories, then narrowed the scope to Python projects (around 834). From there, I restricted the set to real, community-used repositories with at least 1K stars whose primary language is one of \{C, C++, Python\}, resulting in roughly 93 candidates. From this shortlist, I selected \textbf{OWASP Nettacker} because it shows active issues and pull requests, established governance, and regular releases.
+
+\vspace{0.8em}
+
+\begin{tikzpicture}[node distance=1.0cm]
+  % Styles
+  \tikzstyle{funnel}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=12.0cm, align=center]
+  \tikzstyle{funnelNarrow}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=9.5cm, align=center]
+  \tikzstyle{funnelNarrower}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=7.0cm, align=center]
+  \tikzstyle{arrow}=[-{Latex[length=3mm,width=2mm]}, thick, Primary]
+
+  % Layers
+  \node[funnel] (layer1) {\textbf{Vulnerability Scanner}\\ (6.4K results)};
+  \node[funnelNarrow, below=0.9cm of layer1] (layer2) {\textbf{Vulnerability Scanner} \\ \textbf{Python}\\ (834 results)};
+  \node[funnelNarrower, below=0.9cm of layer2] (layer3) {\textbf{Vulnerability Scanner} \\ \textbf{Python}\\ \textbf{Stars: $\geq$1K} \\ (93 results)};
+  \node[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.3cm, text width=4cm, align=center, below=0.9cm of layer3] (target) {\textbf{OWASP Nettacker}\\ \#stars: 4.4K \\  \#commits: 2,658 \\ \#forks: 896};
+
+  % Arrows
+  \draw[arrow] (layer1) -- (layer2);
+  \draw[arrow] (layer2) -- (layer3);
+  \draw[arrow] (layer3) -- (target);
+
+  % (stats merged into target box)
+\end{tikzpicture}
+
+\subsection{Bug-Fixing Commit Identification}
+I developed an automated system to mine Nettacker's Git history for bug-fixing commits, implementing a custom Python script to parse the repository's commit history. The script identifies potential bug fixes by searching commit messages for repair-oriented keywords. This systematic approach allowed me to build a comprehensive dataset of bug-fixing activities across the project's lifetime.
+
+\vspace{0.4em}
+\noindent\begin{tabular}{@{}p{1.9cm}p{4.4cm}p{1.7cm}p{1.7cm}p{3.7cm}@{}}
+\toprule
+\textbf{Hash} & \textbf{Message} & \textbf{Parents Hashes} & \textbf{merge commit?} & \textbf{Modified files} \\
+\midrule
+\texttt{c77246f} & Fixed the issue of select all profiles button (\#1117) & 7c36e44 & No & \texttt{.../index.html}, \texttt{.../main.js} \\
+\texttt{04c2097} & regex fixes for mysql and mariaDB (\#1083) & 74e494d & No & \texttt{.../scan/port.yaml} \\
+\texttt{4fd743a} & fixed the create database part of postgresql.py (\#1072) & 10c9551 & No & \texttt{.../database/postgresql.py} \\
+\texttt{7cbf897} & handle OSError if port not present in /etc/services (\#1093) & 66c0e91 & No & \texttt{.../core/lib/socket.py} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+\noindent\textbf{Script Architecture and Implementation:}
+\begin{itemize}
+  \item \textbf{Data Acquisition}: The script uses the \texttt{subprocess} module to execute \texttt{git log --pretty=format:\%H|\%P|\%s|\%m --name-only}, capturing each commit's hash, parent hashes, subject line, merge status, and modified files.
+  \item \textbf{Parsing Logic}: I implemented a robust parser that processes the raw Git log output by splitting each entry at the custom pipe delimiter and tracking associated file changes:
+  
+  \begin{lstlisting}[language=Python, caption={Commit parsing implementation}]
+def parse_commits(log):
+    commits = []
+    lines = log.split('\n')
+    i = 0
+    while i < len(lines):
+        if '|' in lines[i]:
+            parts = lines[i].split('|')
+            commit_hash = parts[0]
+            parent_hashes = parts[1]
+            message = parts[2]
+            is_merge = 'Yes' if parts[3] == 'merge' else 'No'
+            files = []
+            i += 1
+            while i < len(lines) and lines[i] and '|' not in lines[i]:
+                files.append(lines[i])
+                i += 1
+            commits.append({
+                'Hash': commit_hash,
+                'Message': message,
+                'Hashes of parents': parent_hashes,
+                'Is a merge commit': is_merge,
+                'List of modified files': files
+            })
+        else:
+            i += 1
+    return commits
+  \end{lstlisting}
+  
+  \item \textbf{Bug-Fix Identification}: The script employs a regular expression pattern matcher with a predefined set of keywords (\texttt{fix, repair, patch, bug, resolve, correct, error, issue}) to identify bug-fixing commits:
+  
+  \begin{lstlisting}[language=Python, caption={Keyword filtering algorithm}]
+KEYWORDS = ['fix', 'repair', 'patch', 'bug', 'resolve', 'correct', 'error', 'issue']
+
+def filter_commits(commits, keywords):
+    pattern = re.compile(r'(' + '|'.join(keywords) + r')', re.IGNORECASE)
+    return [c for c in commits if pattern.search(c['Message'])]
+  \end{lstlisting}
+  
+\end{itemize}
+
+This approach identified 718 potential bug-fixing commits in the Nettacker repository, providing a rich dataset for subsequent analysis. The automation streamlined what would otherwise be a time-consuming manual process and ensured consistent application of the filtering criteria across the entire commit history.
+
+\subsection{Diff Extraction and Analyses}
+Building on the bug-fixing commit dataset, I developed a sophisticated analytical pipeline in \texttt{analyses.py} to extract detailed contextual information for each identified fix. This script performs concurrent Git operations to efficiently retrieve file contents before and after each fix, generating rich comparative data for deeper analysis.
+
+\begin{lstlisting}[language=Python, caption={Concurrent diff extraction implementation}]
+def get_diff(commit_hash, files):
+    valid_files = [f for f in files if f]
+    if not valid_files:
+        return []
+    
+    previous_commit = get_previous_commit(commit_hash)
+    
+    # Use ThreadPoolExecutor to parallelize git operations
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {}
+        
+        for file_path in valid_files:
+            futures[executor.submit(get_file_content_at_commit, commit_hash, file_path)] = ('current', file_path)
+            
+            if previous_commit:
+                futures[executor.submit(get_file_content_at_commit, previous_commit, file_path)] = ('previous', file_path)
+            
+            futures[executor.submit(get_file_diff, commit_hash, file_path)] = ('diff', file_path)
+\end{lstlisting}
+
+The script uses the \texttt{ThreadPoolExecutor} to efficiently execute multiple Git operations in parallel. For each file in a commit, it retrieves:
+
+\begin{itemize}
+  \item Current content at the commit
+  \item Previous content from the parent commit
+  \item Detailed diff showing exactly what changed
+\end{itemize}
+
+The extraction process is completed by processing the collected data and storing the results:
+
+\begin{lstlisting}[language=Python, caption={Processing collected diff data}]
+def process_all_commits():
+    """Process all commits in the input CSV and create a comprehensive analysis CSV."""
+    # Define CSV headers
+    headers = [
+        'Hash', 
+        'Message', 
+        'Filename', 
+        'Source Code (before)', 
+        'Source Code (current)', 
+        'Diff', 
+        'LLM Inference (fix type)', 
+        'Rectified Message'
+    ]
+    
+    # Read the input CSV
+    with open(INPUT_CSV, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        commits = list(reader)
+    
+    # Process each commit
+    for i, commit_entry in enumerate(commits):
+        commit_hash = commit_entry['Hash'].strip()
+        commit_message = commit_entry['Message'].strip()
+        
+        # Parse the list of modified files
+        if 'List of modified files' in commit_entry:
+            files = eval(commit_entry['List of modified files'])
+        
+        # Get all file data in one operation
+        file_data = get_commit_files_data(commit_hash, files)
+        
+        # Write each file's data to the CSV
+        for file_info in file_data:
+            file_path = file_info['file_path']
+            current_content = file_info['current_content']
+            previous_content = file_info['previous_content']
+            file_diff = file_info['diff']
+\end{lstlisting}
+
+For analyzing the nature of fixes, I implemented a specialized LLM-based analysis using the \texttt{CommitPredictorT5} model:
+
+\begin{lstlisting}[language=Python, caption={LLM inference for fix type classification}]
+def analyze_diff(diff):
+    """Analyze the diff to determine the fix type."""
+    try:
+        # Load model and tokenizer (only load once)
+        if not hasattr(analyze_diff, 'tokenizer') or not hasattr(analyze_diff, 'model'):
+            if not transformers_available:
+                print("Transformers not available, using fallback analysis")
+                return "Code Change"
+            
+            print("Loading CommitPredictorT5 model...")
+            analyze_diff.tokenizer = AutoTokenizer.from_pretrained("mamiksik/CommitPredictorT5")
+            analyze_diff.model = AutoModelForSeq2SeqLM.from_pretrained("mamiksik/CommitPredictorT5")
+            
+        # Truncate diff if too large
+        truncated_diff = diff[:4000] if len(diff) > 4000 else diff
+        
+        # Prepare prompt specifically for fix type classification
+        fix_type_prompt = f"tell commmit message for this code change.\n\n{truncated_diff}"
+        
+        # Generate fix type (short and focused)
+        inputs_fix = analyze_diff.tokenizer(fix_type_prompt, return_tensors="pt", max_length=512, truncation=True)
+        outputs_fix = analyze_diff.model.generate(
+            inputs_fix.input_ids, 
+            max_length=15,  # Very short to get just the category
+            num_beams=5,    # Use beam search for more focused results
+            do_sample=True,
+            top_p=0.9,
+            early_stopping=True
+        )
+        
+        # Decode output
+        fix_type = analyze_diff.tokenizer.decode(outputs_fix[0], skip_special_tokens=True)
+        
+        return fix_type
+\end{lstlisting}
+
+The analysis of commits generated a comprehensive CSV dataset with detailed information about each fix. Table~\ref{tab:csv-sample} shows a sample of the generated data, including commit hashes, filenames, diff excerpts, and LLM inference results.
+
+\begin{table}[h]
+\centering
+\caption{Sample of extracted bug-fixing commit data}\label{tab:csv-sample}
+\small
+\begin{tabular}{|p{1.5cm}|p{4cm}|p{7.5cm}|p{2.5cm}|}
+\hline
+\textbf{Commit} & \textbf{Filename} & \textbf{Git Diff Excerpt} & \textbf{LLM Inference} \\
+\hline
+\texttt{04c2097} & \texttt{modules/scan/port.yaml} & 
+\begin{minipage}[t]{5.5cm}
+\scriptsize
+\begin{verbatim}
+@@ -16,7 +16,7 @@ mysql:
+     port: 3306
+     regex: 
+       - 'mysql_native_password'
+-      - 'MySQL server'
++      - '(MySQL|MariaDB) server'
+\end{verbatim}
+\end{minipage}
+& Database regex pattern update \\
+\hline
+\texttt{4fd743a} & \texttt{database/postgresql.py} & 
+\begin{minipage}[t]{5.5cm}
+\scriptsize
+\begin{verbatim}
+@@ -76,6 +76,7 @@ def create_connection():
+                 password=DATABASE_CONFIG["PASS"],
+                 host=DATABASE_CONFIG["HOST"],
+                 port=DATABASE_CONFIG["PORT"],
++                autocommit=True
+             )
+             return connection
+\end{verbatim}
+\end{minipage}
+& Database connection fix \\
+\hline
+\texttt{7cbf897} & \texttt{core/lib/socket.py} & 
+\begin{minipage}[t]{5.5cm}
+\scriptsize
+\begin{verbatim}
+@@ -72,7 +72,10 @@ def service_by_port(port):
+     if isinstance(port, int):
+         port = str(port)
+     try:
+-        return socket.getservbyport(int(port))
++        try:
++            return socket.getservbyport(int(port))
++        except OSError:
++            return "unknown"
+     except:
+         return "unknown"
+\end{verbatim}
+\end{minipage}
+& Error handling improvement \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Rectifier Formulation}
+Developer messages often lack specificity when a commit involves multiple file changes. To address this, I developed a message rectifier that generates targeted, file-specific commit messages using a large language model (Llama3-70B via Groq API). The rectifier takes raw diff content and produces concise, accurate descriptions of the changes.
+
+\begin{lstlisting}[language=Python, caption={Commit message rectifier implementation}]
+def generate_commit_message_with_groq(diff):
+    """Generate a commit message using Groq API."""
+    if not groq_available:
+        return "Updated code with necessary changes"
+    
+    try:
+        client = groq.Groq(api_key=GROQ_API_KEY)
+        
+        # Truncate diff if too large
+        truncated_diff = diff[:4000] if len(diff) > 4000 else diff
+        
+        # Create prompt for commit message generation
+        prompt = f"""You Just output the commit message for given code diff.
+        
+        Code changes:
+        {truncated_diff}
+        
+        Commit message:"""
+        
+        # Generate response using Groq API
+        response = client.chat.completions.create(
+            model="llama3-70b-8192",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            max_tokens=15,
+            temperature=0.3,  # Lower temperature for more consistent results
+            top_p=0.9
+        )
+        
+        # Extract the generated message
+        commit_message = response.choices[0].message.content.strip()
+        
+        return commit_message
+\end{lstlisting}
+
+The rectifier is carefully tuned with strict token limits and low temperature settings to generate focused, concise messages. By operating on a per-file basis, it produces more accurate descriptions even for commits that touch multiple files, as shown in the following examples:
+
+\begin{table}[h]
+\centering
+\small
+\caption{Examples of original vs. rectified commit messages}
+\begin{tabular}{|p{1.2cm}|p{5.0cm}|p{5.0cm}|}
+\hline
+\textbf{Commit Hash} & \textbf{Commit Message} & \textbf{Rectified Message} \\
+\hline
+04c2097 & regex fixes for mysql and mariaDB (\#1083) & Updated regex patterns for mariadb and mysql in port.yaml to improve detection \\
+\hline
+4fd743a & fixed the create database part of postgresql.py (\#1072) & Fixed PostgreSQL database creation to use AUTOCOMMIT mode \\
+\hline
+d77becc & fixing regex introduced in PR1062 (\#1067) & Update telnet regex pattern in port.yaml to improve detection \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{lightbox}
+\textbf{Example:} Original ``fixing regex introduced in PR1062'' $\rightarrow$ Rectified ``Update telnet regex pattern in port.yaml to improve detection''.
+\end{lightbox}
+
+\subsection{Evaluation}
+I conducted a systematic evaluation of three research questions using a representative sample of 50 randomly selected bug-fixing commits from the dataset of 718 identified commits:
+
+
+\textbf{RQ1 (Developer Message Precision):} 
+Developer messages achieved a modest 42\% hit rate overall, with significant variation based on commit type:
+\begin{itemize}
+  \item Single-file fixes: 42\% hit rate (moderate precision)
+  \item Regex-related commits: 100\% hit rate (exceptional precision)
+  \item Error handling commits: 35.3\% hit rate (lower precision)
+  \item Configuration commits: 33.3\% hit rate (lower precision)
+  \item Common issues: Generic messages (e.g., "fixing bugs from PR"), missing file specificity, and lack of behavioral details
+\end{itemize}
+
+\textbf{RQ2 (LLM Message Generation):} 
+Raw LLM outputs achieved a 42\% hit rate overall, with varying performance across commit types:
+\begin{itemize}
+  \item Error handling commits: 58.8\% hit rate (better than developer messages)
+  \item Regex-related commits: 62.5\% hit rate (lower than developer messages)
+  \item Configuration commits: 33.3\% hit rate (equal to developer messages)
+  \item Strengths: Better performance on error handling commits
+  \item Weaknesses: Inconsistent performance across different commit types
+\end{itemize}
+
+\textbf{RQ3 (Message Rectification):} 
+The rectifier achieved an 86\% hit rate, with dramatic improvements across all categories:
+\begin{itemize}
+  \item Overall improvement: +44\% over raw LLM (42\% → 86\%)
+  \item Most significant improvement: Other code changes (+66.7\%)
+  \item Configuration changes: +50\% improvement (33.3\% → 83.3\%)
+  \item Regex fixes: +37.5\% improvement (62.5\% → 100\%)
+  \item Error handling: +23.5\% improvement (58.8\% → 82.4\%)
+  \item UI-related fixes: No improvement (0\% → 0\%), most challenging to describe precisely
+\end{itemize}
+
+Figure \ref{fig:precision-comparison} illustrates the precision comparison across the three approaches.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=30pt,
+    width=0.85\textwidth,
+    height=7cm,
+    symbolic x coords={Overall, Single-file, Error handling, Config, Regex, Other},
+    xtick=data,
+    xticklabel style={rotate=45, anchor=east},
+    ylabel={\% Hit Rate (Precision)},
+    ymin=0,
+    ymax=100,
+    legend style={at={(0.5,1.05)}, anchor=south, legend columns=3},
+    ylabel near ticks,
+    nodes near coords,
+    nodes near coords align={vertical},
+    enlarge x limits=0.2,
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[fill=blue!60] coordinates {
+    (Overall, 42.0)
+    (Single-file, 42.0)
+    (Error handling, 35.3)
+    (Config, 33.3)
+    (Regex, 100.0)
+    (Other, 27.8)
+};
+\addplot[fill=orange!70] coordinates {
+    (Overall, 42.0)
+    (Single-file, 42.0)
+    (Error handling, 58.8)
+    (Config, 33.3)
+    (Regex, 62.5)
+    (Other, 22.2)
+};
+\addplot[fill=green!60] coordinates {
+    (Overall, 86.0)
+    (Single-file, 86.0)
+    (Error handling, 82.4)
+    (Config, 83.3)
+    (Regex, 100.0)
+    (Other, 88.9)
+};
+\legend{Developer, LLM, Rectifier}
+\end{axis}
+\end{tikzpicture}
+\caption{Precision comparison (hit rate) across Developer, LLM and Rectifier approaches}
+\label{fig:precision-comparison}
+\end{figure}
+
+These findings demonstrate that automated rectification can substantially improve commit message quality, particularly in areas where both developers and raw LLM approaches struggle to provide precise descriptions. The rectifier was particularly effective at improving messages for configuration changes and general code modifications, where it achieved improvements of +50\% and +66.7\% respectively.

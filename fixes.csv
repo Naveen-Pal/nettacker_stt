@@ -1,0 +1,717 @@
+Hash,Message,Hashes of parents,Is a merge commit,List of modified files
+c77246f70095c64d1ef56f3f9656cea33f9a8f4b,Fixed the issue of select all profiles button (#1117),7c36e44a67333a7252403e1768be3d35cc4c0053,No,"['nettacker/web/static/index.html', 'nettacker/web/static/js/main.js']"
+7cbf897e3049c5d16b0e136b1c893b21faefec59,handle OSError if port not present in /etc/services (#1093),66c0e919b2b7d940c5453e8de43bb2d17101d0e0,No,['nettacker/core/lib/socket.py']
+cd34fba676f0305a04dbc9ad928f1c1d8d89d6f0,fixing the global flags issue in joomla_template_scan and drupal_theme_scan (#1091),bb90f093781b8f791d18eccb65767b3719a21333,No,"['nettacker/modules/scan/drupal_theme.yaml', 'nettacker/modules/scan/joomla_template.yaml', 'tests/test_yaml_regexes.py']"
+04c2097fbe5209b4a8bf9f478a74adeb5304bf03,regex fixes for mysql and mariaDB (#1083),74e494dd1a608416f06addde483d1442d17d86f8,No,['nettacker/modules/scan/port.yaml']
+4fd743a15de0297eedcdfbc610c4b701abefde16,fixed the create database part of postgresql.py (#1072),10c95512e6871c1e29d2a090dc0eb9ab0a510c7e,No,['nettacker/database/postgresql.py']
+75fc06bd31b999ec7f4e390629f73a52f1001691,Handle socket.gaierror when retrieving server certificate (#1069),9bdb94039cae0e3f781d56ec0ce2e933003ca732,No,['nettacker/core/lib/ssl.py']
+d77becc42a997b490bcab9bf6795a00fc6ab1330,fixing regex introduced in PR1062 (#1067),5eb8f3a50630bc905825f5007b5bfd280260dae9,No,['nettacker/modules/scan/port.yaml']
+a72bdfc9b6dc9da4247ae93d5b3ecd374beac39b,Fixing database issues (#1056),f62da6a6055782f4d58121985ece04e20a446ed2,No,"['nettacker/config.py', 'nettacker/database/db.py', 'nettacker/database/mysql.py', 'nettacker/database/postgresql.py', 'poetry.lock', 'pyproject.toml']"
+cb1a011c1302646fc7d605c140b7b98ecaf5af5c,Fix issues in telent.py located in core/lib (#1048),809b6e2e5cb1eddac2707b22f88ff59bbadedbd9,No,['nettacker/core/lib/telnet.py']
+7a8bd583d447166c62669ddf3b49dd47a93b5013,small patch for en (#1036),2667369af0984b37c43197ecf2f186b084d4ca1e,No,['nettacker/locale/en.yaml']
+507a098041eb29e9d8dcd7ffd929b64adc5a4341,palo module location fix (#1014),6d427e2a3c0c1a887ceacfa62ad3d8c97fe520c0,No,"['Modules.md', 'docs/Modules.md', 'nettacker/modules/vuln/paloalto_panos_cve_2025_0108.yaml']"
+34523c8e43aaa059b3bfe5708b1502a304a6808b,fixed the admin_scan output to include the hit URLs (#1008),cd3d4c6e2e79e575d7b1687fcbfeb95b8866f4d7,No,['nettacker/modules/scan/admin.yaml']
+9aaa7033a5d1711b9a4d1a6e8c827300b770c81f,Correct the issue with port scanner output (#978),f65f9bc9723eac3830bee4d560171b1a10a871ae,No,"['nettacker/core/lib/socket.py', 'nettacker/modules/scan/port.yaml', 'tests/core/lib/test_socket.py']"
+cec376a08bc553dfbff9457d393cc3e015af5dd5,Update Installation.md - minor formatting fixes (#970),d876e8790973d184452a3803431e2fec2000d299,No,['docs/Installation.md']
+d61e78a2f585147fb200f6a2499d301bd0e8bfe5,Merge pull request #934 from tadash10/patch-2,2fbd9f6fa610ce89310ee12a5218c46445098866 536b5f0c1fe8466bb14739f31252627dee617edd,No,[]
+ce60702ef0038046f59000fcda19363f91f303f3,Merge pull request #923 from OWASP/securestep9-docs-0.4.0-installation-patch-1,12170a372a59ed579e99d4f444946ee2e6c2b7af 3f1a8612008f1c705a020d14ec7bdd835313841d,No,[]
+12170a372a59ed579e99d4f444946ee2e6c2b7af,Merge pull request #922 from OWASP/securestep9-ivanti_vtm_version_scan-docs-patch-1,7c2479a00e51dfeef4d336348ad88710aa06fc78 20f5f3cd3a3734b84417a82b58c8b8423c9205ce,No,[]
+20f5f3cd3a3734b84417a82b58c8b8423c9205ce,Merge branch 'master' into securestep9-ivanti_vtm_version_scan-docs-patch-1,d4d0016498f2e99eb2c29b906b72f85f600b6fae 7c2479a00e51dfeef4d336348ad88710aa06fc78,No,[]
+0de0aa167ba85fea0a4ac723eb554ec7f6e1a683,ivanti_csa_lastpatcheddate_scan  module,424b8b66d840837a5d3e17ca13606f3957537370,No,"['docs/Modules.md', 'nettacker/modules/scan/ivanti_csa_lastpatcheddate.yaml']"
+cba79bb25cf81fbb5d3d4cd171733819112c9c2d,Merge pull request #910 from OWASP/securestep9-ivanti_ics_lastpatcheddate_yamlpatch-1,7abe4c2dc636d74276dc77530f40f6faf19614b3 8ab4e48ac09367646c46bd0a0ee4429f407ead5e,No,[]
+8ab4e48ac09367646c46bd0a0ee4429f407ead5e,YAML indent fix in ivanti_ics_lastpatcheddate.yaml,7abe4c2dc636d74276dc77530f40f6faf19614b3,No,['nettacker/modules/scan/ivanti_ics_lastpatcheddate.yaml']
+38c541201a1dcf8de86add9862148841a380266d,Merge pull request #907 from OWASP/securestep9-wp_plugin_scan_improvements_patch-1,e53fca5707fe77bf5a2acffc92d2eb70ef3c6a0e b62c0379007e626f300dc0350b42cd2b89d098a4,No,[]
+84e1ed41a9a9d2480dbb6514195b40627a570576,Fixing last commit,9ffa45978e5ee72adaa87d0d4f4de20353f6b35f,No,"['nettacker/api/helpers.py', 'nettacker/config.py']"
+9ffa45978e5ee72adaa87d0d4f4de20353f6b35f,Fix file path handeling,f03ea61afeddd2337e1146edc434806f24a39237,No,"['nettacker/api/engine.py', 'nettacker/api/helpers.py', 'nettacker/config.py', 'nettacker/core/graph.py', 'nettacker/core/utils/common.py']"
+c5c541b726ea54fb7b1b32aaed6fd27a732704ea,Merge pull request #895 from OWASP/securestep9-dockerpulls-counter-badge-add-patch-1,51b8c9fc53073019c16f439877b470efe2f9d82d d9de1e4c56505368f7d28081751bc9ddc3117fff,No,[]
+5fe4b03725fbcbfca6d3fc27a80e74d71194a995,Merge pull request #890 from OWASP/securestep9-subdomains-2024-update-patch-1,28f1d9001d86eed5fc19605e34e217a0786f30f4 c91d2db971faac85b79a4315eb1d14872918393b,No,[]
+0615a1fe2ed2a08b6363a142ad4286e68828d01f,Fixed  ssl_* module responses,97eb4f9c4cbe4c679cb9250ce6c2a8e29ec7d74b,No,"['nettacker/modules/scan/ssl_expiring_certificate.yaml', 'nettacker/modules/vuln/ssl_expired_certificate.yaml', 'nettacker/modules/vuln/ssl_weak_cipher.yaml', 'tests/core/test_ssl.py']"
+8c86f6239b22436d22b9827c17f60932cf124915,Merge pull request #875 from OWASP/securestep9-patch-docs-home-image-fix-patch-1,2b30986ac9c2466826ee8bfb39340e0d8528949a 7c9dc72ca1650c292c9ec4c09dbd68bcb9b4269a,No,[]
+7c9dc72ca1650c292c9ec4c09dbd68bcb9b4269a,Update Home.md in docs - fixed broken images,2b30986ac9c2466826ee8bfb39340e0d8528949a,No,['docs/Home.md']
+2b30986ac9c2466826ee8bfb39340e0d8528949a,Merge pull request #874 from OWASP/securestep9-docs-badge-patch-1,52fcf41df76a5487b52ed64ed2647c25072bea64 071bf36c20132521807e0afe61ca864441a22b89,No,[]
+52fcf41df76a5487b52ed64ed2647c25072bea64,Merge pull request #873 from OWASP/securestep9-readthedocs-readme-patch-1,dd16c6b51d0ac555fdfcbc05939d67ac028a19b6 b89c50339a6a738287e3269c3390df8c667d9177,No,[]
+dd16c6b51d0ac555fdfcbc05939d67ac028a19b6,Merge pull request #872 from OWASP/securestep9-docs-load-patch-1,cdbdd2e85462fbd218e77db01c61ed1f311679a5 75561812b0aaacf9758264f59c85c997c21dd70a,No,[]
+cdbdd2e85462fbd218e77db01c61ed1f311679a5,Merge pull request #870 from OWASP/securestep9-docs-folder-create-patch-1,81a5f973e420e024bfe880cc7fb7353ea771506d c97296ebcf240941e3a229f0ab26292fe476d2b2,No,[]
+c97296ebcf240941e3a229f0ab26292fe476d2b2,Merge branch 'master' into securestep9-docs-folder-create-patch-1,6a9f24ce70da70f4f60cea714e54726cbcb9eafc 81a5f973e420e024bfe880cc7fb7353ea771506d,No,[]
+81a5f973e420e024bfe880cc7fb7353ea771506d,Merge pull request #871 from OWASP/securestep9-readme-image-refactor-fix-disclaimer-patch-1,4caa47c8f97db14d8886f58f6343cd6c17280469 38e0181adfbc304bea31d3f6f721c49b852726d9,No,[]
+38e0181adfbc304bea31d3f6f721c49b852726d9,Merge branch 'master' into securestep9-readme-image-refactor-fix-disclaimer-patch-1,4c85a2a55f60c8622f9231abdab3c13b13e5e91b 4caa47c8f97db14d8886f58f6343cd6c17280469,No,[]
+4caa47c8f97db14d8886f58f6343cd6c17280469,Merge pull request #869 from OWASP/securestep9-security-md-create-patch-1,d39ed4a738680c6531253aa0eb0f1f7c53c332d8 86a9cf564cdbe39da6f13169be7275d320d2233f,No,[]
+4c85a2a55f60c8622f9231abdab3c13b13e5e91b,Update README.md - fixed broken images,d39ed4a738680c6531253aa0eb0f1f7c53c332d8,No,['README.md']
+d39ed4a738680c6531253aa0eb0f1f7c53c332d8,Merge pull request #868 from OWASP/securestep9-pypi-publish-create-workflow-patch-1,a992f24bd0c08307a98e09da7dbc25482a370939 21df30d28702c92174bdce198f6ed960edf823b8,No,[]
+a992f24bd0c08307a98e09da7dbc25482a370939,Merge pull request #867 from OWASP/securestep9-pypi-workflow-cutout-from-cicd-patch-1,ba7532606c937a3041e5fa9c2d29787f5feccb72 a2bb1ae6e3d45e0f991e40558b82eebc2b890c7a,No,[]
+ba7532606c937a3041e5fa9c2d29787f5feccb72,Merge pull request #866 from OWASP/securestep9-poetry-readme-patch-1,477d5203b516c8fffbbd9e24832216874d15dc0b 1b53d99ebf68c4603e14db27f242ba06a6b2a443,No,[]
+c10b63837a04ccb207c9f98d54676e080a135051,Fix excluded modules handling,d006d3b3ef7ef296b0ce02b4d06e1349b9b2c6c4,No,['src/nettacker/core/arg_parser.py']
+6baee0fd5e433259945ce1249f99e0c41558e096,Merge pull request #855 from ansuhayda/patch-1,facf823cc7fe9cad28d4fed6b7ea9464aa520a5c 72838c498e17dc9b35ffaa2e2da926a25af550e0,No,[]
+2615723d25375b1a8db458ebdd14d8185cf76baa,Merge pull request #821 from OWASP/securestep9-patch-cve-2024-27198,2b95d60dd341019f2429d935f1024390f1d7a594 2d3eb7654a60de9e64ed3275e218d3a0e4764372,No,[]
+13cd610e08ab69469d329f4092a7d01756a74fc1,Fixed Docstring Typo,1574b6ee970fbb5719eefb331ec5d1c883b704f7,No,['api/api_core.py']
+273ebda720dd9bd8c718dfc01205544855570c3d,Merge pull request #815 from OWASP/snyk-fix-c42b5d4e0b442f9a2d1a7dcf51f2625d,1574b6ee970fbb5719eefb331ec5d1c883b704f7 0a34a655121f0aa2464a8b3bf00428d0b72db4bb,No,[]
+0a34a655121f0aa2464a8b3bf00428d0b72db4bb,fix: Dockerfile to reduce vulnerabilities,1574b6ee970fbb5719eefb331ec5d1c883b704f7,No,['Dockerfile']
+1574b6ee970fbb5719eefb331ec5d1c883b704f7,Merge pull request #807 from ab2pentest/patch-1,9ffa548872785b47468c00b0ab029c07b97d3b36 93c0dfa2a3236c04e51db49b14dbff1e4cbf717b,No,[]
+93c0dfa2a3236c04e51db49b14dbff1e4cbf717b,Merge branch 'master' into patch-1,a5864442327a64000e58c7f8460b1c598e6ed5ab 9ffa548872785b47468c00b0ab029c07b97d3b36,No,[]
+b58e18dbc3e3ac4f77c477ba90cb4ee11b0c8562,ivanti_ics_name_correction,e71b449b900cf2b4b289dacdb58adb7351c37328,No,['modules/vuln/ivanti_ics_cve_2023_46805.yaml']
+3e3f3fea0fdcb2764068e1628a060b9049e34885,Merge pull request #804 from OWASP/securestep9-patch-nettacker-python3-11-7,6936844574f32524f3719e27672c7d5a37f0b9dc 1042c20c0b1ebab7196c46d509cf05540ed1f582,No,[]
+625b507aef8f6113b77b58e92e4d8eb5bdddb830,Merge pull request #788 from OWASP/securestep9-patch-v0.3.3-1,1ac1462a709b892c52664cb29a8ecf427b21324d 9e1dbca293139429439141468b4965d131f895ac,No,[]
+9e1dbca293139429439141468b4965d131f895ac,Merge branch 'master' into securestep9-patch-v0.3.3-1,d7db43eca0779dadb133e0ae9be43c0473e7bff6 1ac1462a709b892c52664cb29a8ecf427b21324d,No,[]
+1ac1462a709b892c52664cb29a8ecf427b21324d,Merge pull request #795 from OWASP/securestep9-ivanti_epmm_lastpatcheddate-patch-1,a2a8bc5d3e31ca901917da2dc13e1e8415ff46ae bf457463500a1a877364f50d3ca0501b735ca9cf,No,[]
+bf457463500a1a877364f50d3ca0501b735ca9cf,Update ivanti_epmm_lastpatcheddate.yaml,93d05aff284bf75c6c3242c15b467e162750e1b4,No,['modules/scan/ivanti_epmm_lastpatcheddate.yaml']
+93d05aff284bf75c6c3242c15b467e162750e1b4,New Module: Ivanti EPMM Last Patched Date Scan,a2a8bc5d3e31ca901917da2dc13e1e8415ff46ae,No,['modules/scan/ivanti_epmm_lastpatcheddate.yaml']
+a2a8bc5d3e31ca901917da2dc13e1e8415ff46ae,Merge pull request #794 from OWASP/securestep9-patch-ivanti_ics_lastpatcheddate-1,dadc22c1cf219bb56bcdf7d7e2a9615f1e24ef20 c5956ba9df869c846164ada610a469f156b6b8cc,No,[]
+c5956ba9df869c846164ada610a469f156b6b8cc,Update ivanti_ics_lastpatcheddate.yaml,07cc9945c7b81e8e75f4868e4c2c0ad40e272032,No,['modules/scan/ivanti_ics_lastpatcheddate.yaml']
+07cc9945c7b81e8e75f4868e4c2c0ad40e272032,New Module: Ivanti ICS Last Patched Date scan,dadc22c1cf219bb56bcdf7d7e2a9615f1e24ef20,No,['modules/scan/ivanti_ics_lastpatcheddate.yaml']
+468bcf60fcad2b0e5de0db9834d15e1a6722376f,Merge pull request #792 from OWASP/securestep9-patch-ivanti-module-ua-fix,a71a1acda9445d7406f5098ed3ed73628d738479 39964d8ce8e6286e4734184d478e7efc4e3402f8,No,[]
+39964d8ce8e6286e4734184d478e7efc4e3402f8,Update ivanti_ics_cve_2023_46805.yaml UA fix,a71a1acda9445d7406f5098ed3ed73628d738479,No,['modules/vuln/ivanti_ics_cve_2023_46805.yaml']
+d7db43eca0779dadb133e0ae9be43c0473e7bff6,Merge branch 'master' into securestep9-patch-v0.3.3-1,e9d0ca07fda2fc2e7755cbdc1c708df538e53c5e a71a1acda9445d7406f5098ed3ed73628d738479,No,[]
+a8e9274503e8e1101797895733f338b75a1ea3ff,Merge pull request #791 from OWASP/securestep9-patch-http-html-title-module-1,5b3ace3ed41c67d66c336a917e1d48cf5e8066f6 4acfac057067e587940592d190596461a6bbb439,No,[]
+5b3ace3ed41c67d66c336a917e1d48cf5e8066f6,Merge pull request #790 from OWASP/securestep9-citrix-lastpatcheddate_module-1,b7d3648aa0d3255fc94fabce250f1da3d186498b d2ea491b801817ad066e43942af42ee481e3eb29,No,[]
+d2ea491b801817ad066e43942af42ee481e3eb29,New Module: Citrix Gateway Last Patched Date Scan,b7d3648aa0d3255fc94fabce250f1da3d186498b,No,['modules/scan/citrix_lastpatcheddate.yaml']
+b7d3648aa0d3255fc94fabce250f1da3d186498b,Merge pull request #787 from OWASP/securestep9-patch-post-smtp-1,0517f517361e0c83b126907bbcc5606fcd53e1a3 ae518acaf2df42cceb06e6f6321465d82596515b,No,[]
+0517f517361e0c83b126907bbcc5606fcd53e1a3,Merge pull request #778 from OWASP/snyk-fix-45537895660e2c31d984f2042b819b69,d170db99e7497360a008fbb15723bd516bb85c16 74c8ce94d57a180d94b857c5c9cb1db81da8b45e,No,[]
+74c8ce94d57a180d94b857c5c9cb1db81da8b45e,Merge branch 'master' into snyk-fix-45537895660e2c31d984f2042b819b69,62c5899f9b69bb4d01531b9dc5a649ba0c5ae712 d170db99e7497360a008fbb15723bd516bb85c16,No,[]
+62c5899f9b69bb4d01531b9dc5a649ba0c5ae712,fix: requirements.txt to reduce vulnerabilities,90af15d583047e89646a3c22bd757ae76c76e7c3,No,['requirements.txt']
+716e7b6a8c8c7b36d2ae8373e982d0ab6422eead,Merge pull request #770 from OWASP/snyk-fix-9d3dbcac003470d5b7bf2e6f12a8e99e,05db81c725ff419e4e5200331273866d7b13b601 7423a7947742d9f9448c1d7bf70597589eb7c7b2,No,[]
+7423a7947742d9f9448c1d7bf70597589eb7c7b2,fix: requirements.txt to reduce vulnerabilities,7af93ebb264c8f8a26fd32e5646c7744d839cf0d,No,['requirements.txt']
+fbc60a2241bd62976cf08367111b884f66cc8431,Merge pull request #749 from arkid15r/correct-sort-dict-method-name,9a58504340144e1db2fe90e41c3a802705c049a1 40f7b921bb1d2c5a425127a80c6dfc3ca2ca5e9d,No,[]
+40f7b921bb1d2c5a425127a80c6dfc3ca2ca5e9d,Merge branch 'master' into correct-sort-dict-method-name,1b4e6296a3661485f83fb462ecb97ce30660eb6d 9a58504340144e1db2fe90e41c3a802705c049a1,No,[]
+9a58504340144e1db2fe90e41c3a802705c049a1,Merge pull request #752 from OWASP/snyk-fix-21adb73e7146727149c932fb8de1476f,b1a65b7b081ab2d994315aab54350c38994518e6 c84355565fe54262c9d3d40ded394fc779167dab,No,[]
+c84355565fe54262c9d3d40ded394fc779167dab,Merge branch 'master' into snyk-fix-21adb73e7146727149c932fb8de1476f,ba39a2c27938f15e02feeab3b6973df3a4a038ba b1a65b7b081ab2d994315aab54350c38994518e6,No,[]
+ba39a2c27938f15e02feeab3b6973df3a4a038ba,fix: Dockerfile to reduce vulnerabilities,d926de783bac6db9778379743bb1faa506e32210,No,['Dockerfile']
+1b4e6296a3661485f83fb462ecb97ce30660eb6d,Fix a typo in sort dictionary method name,d926de783bac6db9778379743bb1faa506e32210,No,"['core/load_modules.py', 'core/utility.py', 'tests/core/utility.test.py']"
+af2c05bdb89589c855c9c42a3a8940e935c2eddc,Correct module name,f1ac6174d0ef7880fab91ce639267783a9329247,No,"['api/engine.py', 'core/parse.py', 'core/readme.md', 'core/scan_targets.py', 'core/targets.py']"
+f1ac6174d0ef7880fab91ce639267783a9329247,Merge pull request #713 from OWASP/securestep9-patch-TRENT-UNO,32080d4ca45d170a09730f16fdbca06fd2c5a339 c53cd8d046f70b671a2c4b1d54e39ae2fea6bcc3,No,[]
+32080d4ca45d170a09730f16fdbca06fd2c5a339,Merge pull request #711 from OWASP/securestep9-patch-moveit-version-scan-1,89d56572f814d4f8bce9af52b8844288dfc63f0f c49f949261cd49fe464ada5612ef6c2b2cf7fc92,No,[]
+89d56572f814d4f8bce9af52b8844288dfc63f0f,Merge pull request #709 from OWASP/securestep9-patch-drupal-version-1,7269995647f3995ffe3b48d13fa3b9b8f285e511 bd8abd17b0f8c52b628e21234d6836b180b89e30,No,[]
+7269995647f3995ffe3b48d13fa3b9b8f285e511,Merge pull request #707 from OWASP/securestep9-patch-joomla_version-1,6966ba9b517c50b75696f0d5d18b10ec1c6d7369 78d8d07b00a90f33e6e717ca80c171e3649916d6,No,[]
+6966ba9b517c50b75696f0d5d18b10ec1c6d7369,Merge pull request #705 from OWASP/securestep9-patch-server-version-vuln-log-1,7b7e138c643230fe920a26e8f5e295614874d887 2e497dc08789e673dfa1fa6e823210a996e2083c,No,[]
+7b7e138c643230fe920a26e8f5e295614874d887,Merge pull request #703 from OWASP/securestep9-patch-x-powered-by-add-log,61d2d1c670e4d673f2db31d4ab475c0eec042351 4d944c25d470b4606d7d31cfb180f7139e086f5b,No,[]
+bacce41df04458c26ce36c23a15c9e2a56013824,Merge pull request #697 from OWASP/securestep9-patch-gitattributes,fd93fac1538b174d6c46418b408f119d99ef16e5 0ea41a3d71970085ce7f685dc3538a37cf5a6516,No,[]
+686cc2fbe692791b22bc4e99abe2c7f60d3c2a60,Merge pull request #689 from OWASP/securestep9-patch-cve-2023-miniorange-login-openid,e9a32713e37d2cc4bee1f595bd4dc71ae6e96ae7 417ce113d80cf84df6c9e073f360697ae09fad77,No,[]
+417ce113d80cf84df6c9e073f360697ae09fad77,Merge branch 'master' into securestep9-patch-cve-2023-miniorange-login-openid,deaafecffcd2d41b2e174be6e9ed5e6d13bd38e8 e9a32713e37d2cc4bee1f595bd4dc71ae6e96ae7,No,[]
+6d532f35cbcfd504f1f9fa187139ec36a046cc66,Merge pull request #676 from OWASP/snyk-fix-646601579312e9219cac0dcbd99bd4de,649d29c951ceb9d35272bd546ffe520608a425dd 5133a193d173e7f82fb106429f5c54d675260cb2,No,[]
+5133a193d173e7f82fb106429f5c54d675260cb2,Merge branch 'master' into snyk-fix-646601579312e9219cac0dcbd99bd4de,0512da96bbdf326f798eb8dd3e0e841cd60c9eb1 649d29c951ceb9d35272bd546ffe520608a425dd,No,[]
+0512da96bbdf326f798eb8dd3e0e841cd60c9eb1,fix: requirements.txt to reduce vulnerabilities,d2ae55a36d2dee71e3c48e3e47649bc8e6a49683,No,['requirements.txt']
+e5f45f9b4ba2664552ee0866b6dabd8aeef5fd9f,Moved issues and pull request template to .github,335e31a4c3ab505aac6c9e2f6f8ddcd061c8a030,No,"['.github/ISSUE_TEMPLATE.md', '.github/PULL_REQUEST_TEMPLATE.md']"
+4a9df726ad1a3c94a93d697b3ec3803ab6b3a0ce,add pop3 ssl + small fix,6a9c80f40b5123a3fd1635cec8dac3779424f90d,No,"['core/module_protocols/core_pop3.py', 'modules/brute/pop3.yaml', 'modules/brute/pop3s.yaml']"
+7496ecd5725a52d23138fb27b150fa3ec867942f,Merge pull request #611 from OWASP/snyk-fix-7221cf3795a5b997cf8e743eb0971b27,80ea6728a160d6ccddb5cf9b8daebea6662d8fe4 7bf152acb5e639456cb531fe93869ec40673250d,No,[]
+7bf152acb5e639456cb531fe93869ec40673250d,Merge branch 'master' into snyk-fix-7221cf3795a5b997cf8e743eb0971b27,89e7b5cb40515084e60eb18a74f4460fa76d86a4 80ea6728a160d6ccddb5cf9b8daebea6662d8fe4,No,[]
+01c5b3fff670949eebe0c75a8ce6497702242b6d,fix: Dockerfile to reduce vulnerabilities,e1fba7e5d7f5e3cfc52da247369ca65db7be8203,No,['Dockerfile']
+da126b3c078b35b45ef32a53b200ce9fb1c163a2,Merge pull request #604 from OWASP/fix-library-name-issue,25f015d4cb8d7e343eedf8165b2fd4d4c344ebc8 27f563e7f84d1a806156a0f5a93dd2712c9a90e2,No,[]
+27f563e7f84d1a806156a0f5a93dd2712c9a90e2,bug fix in protocol vs actual lib name,25f015d4cb8d7e343eedf8165b2fd4d4c344ebc8,No,['core/load_modules.py']
+0602baaba564ccdbf16b1620166a37f3a03e6c40,removed commented debug,121e6f1eb1e41eaf287805998c61852d9b30b590,No,"['web/static/index.html', 'web/static/report/json_parse.js']"
+869ed2576438418e12e531968bb9dd4ffcefae2d,fix for Uncontrolled data used in path expression,ceabd1b9694f99a90e8e49dbf9430c9dda4c8d2d,No,['api/api_core.py']
+7a67fd2f993ef86dcb78eb9678ebcf5b05fc1ab4,Merge pull request #571 from OWASP/bug558,d79a49c1e7d2aafeef2495be2de8c056b7a684dd cf7c9eec77b00015df635b3e290bb0f356ee276d,No,[]
+3ca1d4986992e2633fbd61b4beb390ccc3c57bfa,Merge branch 'master' into bug558,66a9e2d629cf7ba5c11740d479147e89ebfcc672 191c466d271e88703e0ba1f1d76575380c8a1a07,No,[]
+191c466d271e88703e0ba1f1d76575380c8a1a07,Merge pull request #594 from OWASP/apiserverfix,0d601e1a9159428fe9e4e94e4d35e3854e392c08 9fa3eebfc63472e04ee76d11ebcdcb63e50e1eb6,No,[]
+ec9479c8a847143f5be188e44b6b563accd9ce0d,fixed logic bug finally,a995bd6302bc30a5ab993cceec6cc1c85d3929b1,No,['core/module_protocols/http.py']
+72de76fb0a13b0c0731119ead9db0ecfe9fc87e3,"fix conditioning bug In module where there is or condition between status and header, and status is been match but not header, then it still don't return success",93d651df38c8b84a590ab3b785fa060256fd3553,No,['core/module_protocols/http.py']
+93d651df38c8b84a590ab3b785fa060256fd3553,fix bug in header match when regex is .* in header and it follows else empty string which match header in false manner,b6feb15d2bf27e7e7f52e1b3cf399dc979af7cfc,No,['core/module_protocols/http.py']
+b6feb15d2bf27e7e7f52e1b3cf399dc979af7cfc,Merge pull request #589 from OWASP/securestep9-patch-1,30acf79c150105afdc63e8e53164c9de8a9db602 33817a702880ab7aaba18ec533dbab09ec66befc,No,[]
+66a9e2d629cf7ba5c11740d479147e89ebfcc672,issue558 fix,6d1653df01fee06ac6906a3cb1beebed39c166ef,No,"['core/load_modules.py', 'core/module_protocols/core_ftp.py', 'core/module_protocols/core_http.py', 'core/module_protocols/core_smtp.py', 'core/module_protocols/core_socket.py', 'core/module_protocols/core_ssh.py', 'core/module_protocols/core_telnet.py']"
+6d1653df01fee06ac6906a3cb1beebed39c166ef,Merge pull request #556 from tristanlatr/patch-1,0b79a5b4fc8762199e85dd086554d585e62c314a db443ff78a127295b51937e239c8f2144858783d,No,[]
+db443ff78a127295b51937e239c8f2144858783d,Fix typo,0b79a5b4fc8762199e85dd086554d585e62c314a,No,['.data/readme.md']
+0b79a5b4fc8762199e85dd086554d585e62c314a,Merge pull request #535 from OWASP/issue534,508f1d90b18207c9cec7493108ab22a2db0cbb20 6d1c7c91402ac7396378abc101eb1c33e7526197,No,[]
+6d1c7c91402ac7396378abc101eb1c33e7526197,bug534 fix,508f1d90b18207c9cec7493108ab22a2db0cbb20,No,['api/api_core.py']
+6089089d6628083e8759bf4a4c78381b65e4a769,fix race condition error and sorting steps,25e4a8e2bc327e3d56ebfa6900430399e2ee1bb7,No,"['core/load_modules.py', 'modules/vuln/log4j_cve_2021_44228.yaml']"
+ad4d604168dcbdc9ff5a87787b7782a9ead94dd6,retry to fix the deadlock,a7f599963bb84d4a0710c178ac0ecea2f098f557,No,['database/db.py']
+a7f599963bb84d4a0710c178ac0ecea2f098f557,remove headers which cause 400 error,8c4b87ef8c9afa8d67046021f034db4016d0bcbc,No,['modules/vuln/log4j_cve_2021_44228.yaml']
+b085388e05bbd5d6f24372353fa6cc46528bbc1d,multi dependency on each request and fix race condition,831ec2917560cfac21553f159ac7ce3c18499fbd,No,"['core/utility.py', 'modules/scan/subdomain.yaml', 'modules/vuln/log4j_cve_2021_44228.yaml']"
+831ec2917560cfac21553f159ac7ce3c18499fbd,bug fix in reading dependency,9c96a72c8c76281e28d52f1185de24dbf9adc522,No,['core/utility.py']
+72adba9fa7f7855518d575c5341605794944046a,fix module input error,8c44b478856d93d42ad978324c2153652ec18221,No,['core/load_modules.py']
+52a465a877cec2dec3e8a8fb0147f764a7bf61e6,fix logical error in payload index,6139738c4a073454355646276ff241fb60c01189,No,['core/load_modules.py']
+14a5da32c7b0bfa5108a4ff54cf7ed1cd7c5ed12,remove debuging code,87a56ae7cc075a1ed4b728a44752c7885a23a8ec,No,['core/module_protocols/socket.py']
+9e2dce3f3d8abbfac081815d1caf84564d41a5a2,Merge pull request #503 from spiderxm/server-fix,e92360fb665091f9bb50bf13c889b11df762b872 95dfc2d0ce7d59fe00194fd87af8b6ae6be30697,No,[]
+95dfc2d0ce7d59fe00194fd87af8b6ae6be30697,error handling when server fails to start,0d6a907f4528b42ff6460c8a1e58f73ae768b38e,No,['api/engine.py']
+6e4b8574d52e3ac4768b034f7f4962784de73eac,modules bug fixes and enhacements,67c5f6b6987d7b8f9f5f9d5c73ede0e7d0e82371,No,"['core/utility.py', 'modules/vuln/aviatrix_cve_2021_40870.yaml', 'modules/vuln/cisco_hyperflex_cve_2021_1497.yaml', 'modules/vuln/citrix_cve_2019_19781.yaml', 'modules/vuln/clickjacking.yaml', 'modules/vuln/content_security_policy.yaml', 'modules/vuln/content_type_options.yaml', 'modules/vuln/http_cookie.yaml', 'modules/vuln/http_options_enabled.yaml', 'modules/vuln/server_version.yaml', 'modules/vuln/wp_plugin_cve_2021_38314.yaml', 'modules/vuln/x_powered_by.yaml', 'modules/vuln/x_xss_protection.yaml']"
+b09d4c6bb102e46fb283e5c3f931cebabd786dcb,no. fix,e5196b84b8b473c54f3447fa57c3f9e21eb5dd93,No,['modules/vuln/msexchange_cve_2021_34473.yaml']
+60de3df223777219859034a62f69ab9aa674b463,fix regex gurock_testrail_cve_2021_40875_vuln,1557d05ded7139a6ed559b367b03db8ffe4cc2ec,No,['modules/vuln/gurock_testrail_cve_2021_40875.yaml']
+cf011a164396830308af5112afa1a57366d0acfd,Merge pull request #488 from OWASP/regex-fix,ebdd9258ccfc94727c768f15c4691d45d18224a1 33f7cf54bb735f749faab6fc81644ec8805d66af,No,[]
+33f7cf54bb735f749faab6fc81644ec8805d66af,fix regex - python,ebdd9258ccfc94727c768f15c4691d45d18224a1,No,"['modules/vuln/apache_cve_2021_41773.yaml', 'modules/vuln/galera_webtemp_cve_2021_40960.yaml', 'modules/vuln/wp_plugin_cve_2021_39316.yaml']"
+f198079ccd380e95bc94ce5215690f94ffeca246,path fix,cf399c1925b4159074b05a2510f138fc71552bc0,No,['modules/vuln/apache_cve_2021_41773.yaml']
+99283da039dbef9f53ae534f58aa83157ff3f681,Merge pull request #486 from OWASP/xss_regex_fix,3627bbc8fb4a22e9a45a8a649e3254589a44e367 34a8776a30e6d3582c48db86b02be22e939566d2,No,[]
+cf399c1925b4159074b05a2510f138fc71552bc0,fix regex for lfi,850e8e92df8f542f5845f5386b5dc0bd504a341d,No,['modules/vuln/apache_cve_2021_41773.yaml']
+34a8776a30e6d3582c48db86b02be22e939566d2,xss_regex_fix,787a9f6005f176ce4ffd0c8aa61f5bc597d8504d,No,"['modules/vuln/cloudron_cve_2021_40868.yaml', 'modules/vuln/cyberoam_netgenie_cve_2021_38702.yaml', 'modules/vuln/hoteldruid_cve_2021-37833.yaml', 'modules/vuln/wp_plugin_cve_2021_39320.yaml']"
+23e8c575a92b6c748f8113457dc271d79b653eda,reference fix,b9007c907f5863047561cc4b47320ea7e559ba09,No,['modules/vuln/tieline_cve_2021_35336.yaml']
+6c0fcabb0c7e60a76fd7ff7de6833d18cebe99ce,regex fix,7bfb44f3bd377c071f77de75f716cd7954356055,No,['modules/vuln/maxsite_cms_cve_2021_35265.yaml']
+2a7039ea625f6cb782c90a9f462d4bbabb81d6c3,bug fix,440e4c358d2421a9a52b19e37becd1ec1390b24a,No,['modules/vuln/prestashop_cve_2021_37538.yaml']
+51dc0dc8f5d34e6472f83cb3c1a027fdd3946359,bug fix,a851870155c25cc21ab61a00b458635a15f76609,No,['modules/vuln/tjws_cve_2021_37573.yaml']
+a851870155c25cc21ab61a00b458635a15f76609,more spelling fixes,c2cdb789dd5fc2d6dad876f3cd546edb8377991c,No,['modules/vuln/tjws_cve_2021_37573.yaml']
+c2cdb789dd5fc2d6dad876f3cd546edb8377991c,spelling fixes,cb68af768d9ee5e9cf4d4216911c5807bdc7c3a6,No,['modules/vuln/tjws_cve_2021_37573.yaml']
+c34e67556bdd4f04f9f4a92a49b784fba1c2dd16,spelling fixes,b043eff6ca405cc297d5cda39e89bbf440d4b12a,No,['modules/vuln/phpinfo_cve_2021_37704.yaml']
+921702fae3c7e979fc58ef9172ed3f94ef5fcb69,mark the md5 functionality to be fixed later,1d467df4b106d3c4c984319eb8600e4335513227,No,['core/utility.py']
+ccdb0a0cd1323a905f188d74b0e7b4a20dd05d52,fix typo in redirects,9578e049a6fcd3124135d12b56753383712b8edd,No,['modules/vuln/gurock_testrail_cve_2021_40875.yaml']
+fe08cc62718d3bd7f70e2ebd0b7d6f8ac8864f74,3 new modules and bug fixes,2bda2443c986c8d007cfb694a1399e38a3b3bfc4,No,"['modules/vuln/aviatrix_cve_2021_40870.yaml', 'modules/vuln/cloudron_cve_2021_40868.yaml', 'modules/vuln/cyberoam_netgenie_cve_2021_38702.yaml', 'modules/vuln/galera_webtemp_cve_2021_40960.yaml', 'modules/vuln/hoteldruid_cve_2021-37833.yaml', 'modules/vuln/payara_cve_2021_41381.yaml', 'modules/vuln/wp_plugin_cve_2021_39316.yaml', 'modules/vuln/wp_plugin_cve_2021_39320.yaml', 'modules/vuln/zoho_cve_2021_40539.yaml']"
+2bda2443c986c8d007cfb694a1399e38a3b3bfc4,"2 new modules, fixes and enhancements",08f8e3a545e232753b8355264f7b8914dc8f158d,No,"['modules/vuln/cloudron_cve_2021_40868.yaml', 'modules/vuln/cyberoam_netgenie_cve_2021_38702.yaml', 'modules/vuln/gurock_testrail_cve_2021_40875.yaml', 'modules/vuln/hoteldruid_cve_2021-37833.yaml', 'modules/vuln/omigod_cve_2021_38647.yaml', 'modules/vuln/wp_plugin_cve_2021_39316.yaml', 'modules/vuln/wp_plugin_cve_2021_39320.yaml', 'modules/vuln/xdebug_rce.yaml', 'modules/vuln/zoho_cve_2021_40539.yaml']"
+45ace2decc8ada27fa6a1550554afb7702a81611,Merge pull request #468 from OWASP/snyk-fix-13976c22784b4bbc17b08287f9ae93fc,4499a1d05d9895d1ec9946e5ded82280b49dd06e 70bdc5be57e0c8a7e573ce3df0a99c62af625602,No,[]
+70bdc5be57e0c8a7e573ce3df0a99c62af625602,fix: Dockerfile to reduce vulnerabilities,4499a1d05d9895d1ec9946e5ded82280b49dd06e,No,['Dockerfile']
+4499a1d05d9895d1ec9946e5ded82280b49dd06e,Merge pull request #467 from OWASP/fix-http-lib-bug,6cb2e3e88322977c22ac74e876880bd869199af5 68426e0b2ba81d1e31d68036072415ee80b513e5,No,[]
+6cb2e3e88322977c22ac74e876880bd869199af5,Merge pull request #466 from OWASP/fix-webui-export,0196d32b52e639a5dc7c58f4d125fab90075e65f 5a69fb4be1d449ebbff0a79fd838b3643d73ceab,No,[]
+0196d32b52e639a5dc7c58f4d125fab90075e65f,Merge pull request #465 from OWASP/fix-http-lib-bug,6679e308609f0a736dd27458475b8f0a3c70f10c a44400aee78e6eede588b4c49f739bcf43438575,No,[]
+5a69fb4be1d449ebbff0a79fd838b3643d73ceab,bug fix in webui export name and mimetype,4115a27e25bb42c93547f53863c364009aecdf61,No,"['api/api_core.py', 'api/engine.py']"
+4115a27e25bb42c93547f53863c364009aecdf61,bug fix in exporting results from webui,6679e308609f0a736dd27458475b8f0a3c70f10c,No,"['api/engine.py', 'database/db.py']"
+a44400aee78e6eede588b4c49f739bcf43438575,bug fix in httplib auto redirect,6679e308609f0a736dd27458475b8f0a3c70f10c,No,['core/module_protocols/http.py']
+7ea02eb658af1bcb42dd4fbda2dff9ce7f2e5b51,fixed_allow_redirect_bug,af9e21cb39888aaf5e7eb4ec1a72022fbd35e2ec,No,"['modules/scan/admin.yaml', 'modules/scan/drupal_modules.yaml', 'modules/scan/drupal_theme.yaml', 'modules/scan/drupal_version.yaml', 'modules/scan/joomla_template.yaml', 'modules/scan/joomla_user_enum.yaml', 'modules/scan/joomla_version.yaml', 'modules/scan/pma.yaml', 'modules/scan/wordpress_version.yaml', 'modules/scan/wp_plugin.yaml', 'modules/scan/wp_theme.yaml', 'modules/scan/wp_timethumbs.yaml']"
+e994023862cb957c4ad4a111dcea0a625c288333,Merge pull request #459 from OWASP/fix-readme-file,a41d533a490fce41545e8b30fd033748f7306fc1 4a1c03d4a76f1f39e3b17bca6382e69d6c3fca17,No,[]
+4a1c03d4a76f1f39e3b17bca6382e69d6c3fca17,"update readme fix, fix links",a41d533a490fce41545e8b30fd033748f7306fc1,No,['readme.md']
+4fadae8543a983cbc2db6d43674d3e34aa74af39,bug fix in events and ports,942f740fdd6dbc7970b9944aff84c06caee1ce1f,No,"['core/targets.py', 'core/utility.py']"
+942f740fdd6dbc7970b9944aff84c06caee1ce1f,small bug fix in key name,d99f67325c0a5a7f4d938289536bfeecdf7a1d57,No,['database/db.py']
+d99f67325c0a5a7f4d938289536bfeecdf7a1d57,fix template,cfb71702b0027f9556d32e98524358a0e185ccfe,No,['modules/vuln/msexchange_cve_2021_26855.yaml']
+c2fd3a860cca51cc7eab482ff335c917b89764f6,vbulletin fix,952b19e3d24948bd7a98eac71d99ea721fd7254a,No,['modules/vuln/vbulletin_cve_2019_16759.yaml']
+952b19e3d24948bd7a98eac71d99ea721fd7254a,bug fix,2dfd1618faebf716490bdd4b4a10354861bc88d7,No,['database/db.py']
+2dfd1618faebf716490bdd4b4a10354861bc88d7,fix html and txt report,949fb04e7e0d54b381de53bf131c721bb20cfc57,No,"['core/graph.py', 'lib/graph/d3_tree_v1/engine.py', 'web/static/report/table_items.html', 'web/static/report/table_title.html']"
+b975a7da8575548f60c9ade208c75fe45a87544e,Merge pull request #455 from aman566/https_fix,0a4971f0413368b7163304f618a2786e17d92100 aef7c3e92957fd03e54397f94d1888627a5a3f80,No,[]
+aef7c3e92957fd03e54397f94d1888627a5a3f80,fixed ssl error,0a4971f0413368b7163304f618a2786e17d92100,No,['api/engine.py']
+54ec990e19ceb983d09c1f9f6365ac79a011d4be,Merge pull request #451 from OWASP/fix-language,aa651abf6a9331788a6edb0abdf7c1189f02309f 17dfaa4671eb45e1a2faf974437c8c85009bed91,No,[]
+17dfaa4671eb45e1a2faf974437c8c85009bed91,fix html id for report_path_filename,7d0144828b06f9f9f185e4c089fb66b2010a0368,No,['web/static/js/main.js']
+73e02d425e0bbaa203a5ab5fb1b3da04c9918426,small bug fix,61fedb6f592b86cb8e6f71217df69ac73a341fbf,No,['core/module_protocols/socket.py']
+4d72439913fa977f0c8566073c483653b842ec7f,fix errors,cbec5c347b4df6d1cd577ba0af2ade729aeffbcb,No,['core/module_protocols/socket.py']
+cf227ebb486ef5e4a391b955c8cf5c1fd25f0fd0,fix names,319b31c08a8480d76c053b2211e47323e96a483a,No,['core/utility.py']
+319b31c08a8480d76c053b2211e47323e96a483a,fix output,9d3d93f275eac44f92390b8ae007fccde62d9050,No,['core/utility.py']
+bb40a3a88f71b047f1a226f1c5dd50e00b72f0d7,small bug fixed,0adaf9ef02aed5c3bc1bb1dbd6968640036e8a81,No,"['core/targets.py', 'core/utility.py', 'web/static/js/main.js']"
+0adaf9ef02aed5c3bc1bb1dbd6968640036e8a81,bug fix in icmp_scan,1f77b1d5f83402cfe7480c43c485661f765ad1fc,No,"['core/module_protocols/socket.py', 'modules/scan/icmp.yaml']"
+1f77b1d5f83402cfe7480c43c485661f765ad1fc,bug fix,bcadb4495f3c466260fd211712cbfe4ff816eafa,No,['core/utility.py']
+94a21f3b1ca85741fef988160fc81fee1af5dc25,enhancements and bug fixes,afc7dbd4590bec499730c721c992584206649abd,No,"['config.py', 'core/alert.py', 'core/args_loader.py', 'core/graph.py', 'core/load_modules.py', 'core/module_protocols/ftp.py', 'core/module_protocols/smtp.py', 'core/module_protocols/telnet.py', 'core/scan_targers.py', 'core/utility.py', 'lib/messages/en.yaml']"
+01c48f944dd9e6d2c3de38f2102c07dd376f2373,quick fix,bf41bbbe74f6b019b29da50f25b34bc46ad6f74f,No,"['database/db.py', 'web/static/js/main.js']"
+4854a8ddc77f7c1b393817b959d8717846463504,apache module fix,5a55541dc994ce17e5c05e004a44ff0b50ba9e8d,No,['modules/vuln/apache_struts.yaml']
+f66c21677e67c85571f75d9d924a8d249f3fea55,add and fix more modules,d100250473bc5392e6ef58eaf124f690998fee64,No,"['core/module_protocols/ftp.py', 'core/module_protocols/smtp.py', 'modules/brute/ftp.yaml', 'modules/brute/ftps.yaml', 'modules/brute/smtp.yaml', 'modules/brute/smtps.yaml', 'modules/brute/ssh.yaml']"
+8f536c6f53fa89c5c2f9efdac7d9f395e58ca545,debug,1fa5c77ca7488db21b9111fb7e46ebcba37ed02c,No,['lib/graph/d3_tree_v1/engine.py']
+1fa5c77ca7488db21b9111fb7e46ebcba37ed02c,debug ci,1d8fb1a7a877b7d5b3554fb8ec49a4ca0a6dbe09,No,['lib/graph/d3_tree_v1/engine.py']
+8bf9e0c373b3b0bf7e632ee41918a994be867caf,fix regex,ed6086138f5c4c6ab3a87e40cbf288de8c52cd8f,No,['modules/vuln/content_security_policy.yaml']
+a4ea5ea98096b0f823f1cd9b9de572714696155b,fix first regex,ad3c19b9838eb20d70f476bead820feab3a65d43,No,['modules/vuln/content_security_policy.yaml']
+ad3c19b9838eb20d70f476bead820feab3a65d43,fix http header to be case insensitive,98e70a868135cb78863a83d2d1656babe0029e6e,No,['core/module_protocols/http.py']
+98e70a868135cb78863a83d2d1656babe0029e6e,csp fix,50d13e96c477dddfb080a9a5ed20926233309a31,No,['modules/vuln/content_security_policy.yaml']
+bbcd0992a0221a1b0db772d7fdebb9329e84c688,fix texttable,fedab06b778d342f9cf083e5d2383df4fae927db,No,['core/log.py']
+bcd3050933a8a60be71e6e9bdd6716e6c942a419,api report and profile fix,4e65410538465b0d89e6590329370f1b03fc4150,No,"['core/parse.py', 'core/scan_targers.py', 'web/static/js/main.js']"
+4e65410538465b0d89e6590329370f1b03fc4150,fixed txt reports,467f8dc1927921bb045a476f3472d1cb2c21f650,No,['core/log.py']
+467f8dc1927921bb045a476f3472d1cb2c21f650,fixing reports and http headers handling,46f2489648568baa0be9b34bfa76ccf91fa6b90f,No,"['core/log.py', 'core/module_protocols/http.py', 'core/parse.py', 'core/scan_targers.py', 'core/utility.py', 'lib/messages/en.yaml']"
+bd209a9088e0ba8bbdae823e373cc442c1d286d0,fix en file,feb1ed91af2ca73054d884d7b6f075b6927a17d7,No,['lib/messages/en.yaml']
+feb1ed91af2ca73054d884d7b6f075b6927a17d7,bug fixed,b5d06fed00484952ee50d91c2c826e2e0f49c071,No,['core/scan_targers.py']
+b5d06fed00484952ee50d91c2c826e2e0f49c071,bug fix,7330b3edbded51385d67b342c13516312be2e374,No,['core/load_modules.py']
+3aa01e07b36b60a59db4326b7b3571e9b52de3a4,fix --retries,499f11b86cf5127c24d0b10f00b5a81de3839947,No,"['config.py', 'core/module_protocols/http.py', 'core/module_protocols/socket.py']"
+b7abbf591053cbd37a226ccd650cd636563d814c,filename fix,d32a1c0235c611a74274cb031759e26f06693ebf,No,['api/engine.py']
+7bc07bc603097bb622e4eb939dd4afa6255ef386,temp db page fix and ui option fix,5ffff7a4e0ddbd528b2144dcc66cb212b695a7b4,No,"['api/engine.py', 'web/static/js/main.js']"
+0c88c008366e5eea1a07cf32c2023a90a923e504,bug fix in --profile,0ca50675cee8f3942d8c39da951cd785dcb1a667,No,['core/args_loader.py']
+0ca50675cee8f3942d8c39da951cd785dcb1a667,ui fixes,ac2f3fc68ff293e7db8fca345852ce8ad1631911,No,"['api/engine.py', 'api/start_scan.py', 'core/log.py', 'web/static/js/main.js']"
+ac2f3fc68ff293e7db8fca345852ce8ad1631911,"profile,timeout and options fix",f765db7de8e7d27e4236d89fb7b43381a3cfe93e,No,"['api/api_core.py', 'api/engine.py', 'api/start_scan.py', 'web/static/index.html', 'web/static/js/main.js']"
+ca18bc7daa2b41232dd045c236c7831ba1f78e38,fixed all reports,3c9761a7ebea488a7f4f37767e1dcc74cea9913b,No,"['api/api_core.py', 'api/engine.py', 'api/start_scan.py', 'core/log.py', 'core/utility.py', 'database/db.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/d3_tree_v2/engine.py', 'lib/html_log/log_data.py', 'web/static/js/buttons.js']"
+3c9761a7ebea488a7f4f37767e1dcc74cea9913b,fix remove log,96e747177ad89028c55ddf8238e37fb7413dcafc,No,['core/scan_targers.py']
+36dd78b2570f901351ae1d2ae6d792dc7c88e036,api-fix and utility-fix,0d7ddf41f356228c6cb349c33b4e702a7df59f22,No,"['api/api_core.py', 'api/engine.py', 'api/start_scan.py', 'core/utility.py', 'database/db.py', 'database/models.py', 'web/static/js/main.js']"
+39289b96d3bafefcfca3352bb16e001a877dff04,add more sources and fix regexes in subdomain scan,106c9685c365a5522c761cc3ed5f3340123651d1,No,['modules/scan/subdomain.yaml']
+b4eaac7eececb7e2b5e86fc5287eff90b135d249,fix db issue,5d30096e91af71848b832d82c33837ae60e8e3c0,No,"['core/time.py', 'core/utility.py']"
+771545050793d11f95b4e64f3e0b917ca4064e3e,bug fix in lib,154aed62849939f070695680b20be9ba63698ab2,No,['core/module_protocols/socket.py']
+154aed62849939f070695680b20be9ba63698ab2,bug fix in modules,1fc189e89239197c1bffaecdf43595e3eb199fe4,No,"['modules/vuln/http_cors.yaml', 'modules/vuln/http_trace_enabled.yaml']"
+d838d28b8c12914a385b55cdc74aa0a306d93e47,added xdebug and renamed xss file,d08b54fa25a409f767762c8d91bf969bc8e070e1,No,"['modules/vuln/x_xss_protection.yaml', 'modules/vuln/xdebug_rce.yaml']"
+9dbcf204376a312c5a4f0abd17ff5d791757f135,bug fixed,9cdf47e21b70bbe61af5f6c5b7a0873f6762a759,No,"['core/module_protocols/socket.py', 'modules/scan/icmp.yaml', 'modules/scan/port.yaml']"
+eb672b939790e9bb27e3caea730e82bebd75b397,fix msg,328e59233ac1c08c69676a14958a33d4de4f4fe7,No,['lib/messages/en.yaml']
+b2a0294cb57f99fe1748ecd67636979dfd73847b,remove debug code,12e5312b06c1041a29986b1705a76eceac932b92,No,['core/module_protocols/socket.py']
+b954ff865b7ea4ee918a21e0e8af9e404b650302,small bug fix,250ae2c26174526728a6de66785e530ebdb0ee88,No,['core/targets.py']
+250ae2c26174526728a6de66785e530ebdb0ee88,user-agent error fix,2a894150ed94626a53bb07f15e90b4f0ca7b5785,No,"['modules/scan/dir.yaml', 'modules/vuln/clickjacking.yaml', 'modules/vuln/x-xss-protection.yaml']"
+21a7f581a113e25c9a8e73344b49df0a8d76d138,more fixes,92b9424233a4495b1b015206160195858d9898a3,No,"['core/module_protocols/socket.py', 'core/scan_targers.py', 'core/utility.py']"
+46e59f6fc1963c534614a077be2f2c2b7692013c,bug fix in http headers conditions,73ae01f2442c303aeee2448d5f52478a57c56b74,No,['core/module_protocols/http.py']
+12c53978fde2749fbffc784e5840e756725a0d14,"raw user error fix, clickjack fix and added x-xss-protection",dd9ff9e23b959650496cd7f15855684deb6af0d8,No,"['core/load_modules.py', 'modules/vuln/clickjacking.yaml', 'modules/vuln/x-xss-protection.yaml']"
+ee698c10e53c1b9aef32be853c37b01bf1c3ddb0,improved formatting of error messages,fc179f8b34ba0db22ea5fafabad3c692563093e7,No,['core/compatible.py']
+fc179f8b34ba0db22ea5fafabad3c692563093e7,fix some errors,d3fdd9396c33d42eae8aeb54c728234b57ce399b,No,"['config.py', 'core/load_modules.py', 'core/messages.py']"
+d3fdd9396c33d42eae8aeb54c728234b57ce399b,"py2 fix, remove py2 code and syntax error solved",7505bb07956cd0f3cc3bd842fc8a1a71a9a95429,No,"['core/alert.py', 'core/compatible.py']"
+a7d798ad4927fa0967b68aee4d9f42e5588026ea,"Revert ""fixed bugs""",50a5a185379f91e7f0073d1d293d5b549ab4a31e,No,"['__init__.py', 'core/__init__.py', 'core/alert.py', 'core/compatible.py', 'core/die.py', 'core/load_modules.py', 'core/parse.py']"
+16ae6f074bcf0fd165e89767cc0bd7c8c3b3249e,fixed bugs,e55790e5eea3b12f2d835b9ccf3a71f5ac59040a,No,"['__init__.py', 'core/__init__.py', 'core/alert.py', 'core/compatible.py', 'core/die.py', 'core/load_modules.py', 'core/parse.py']"
+e55790e5eea3b12f2d835b9ccf3a71f5ac59040a,fix language functionality,18064f4b0aa156dc59c5b477a06eb2c0cbf9a2a5,No,"['config.py', 'core/alert.py', 'core/messages.py', 'core/utility.py']"
+18064f4b0aa156dc59c5b477a06eb2c0cbf9a2a5,fix,d50dc081f7de061382ccdba6f06a9821c191ce66,No,['config.py']
+3a60f8da5942ec47165d5a0e923cfd853ffd4db4,bug fixes,bb03e6c88e5cb2f5beaaebc36265f1ff18292646,No,"['core/__init__.py', 'core/compatible.py', 'core/load_modules.py', 'core/module_protocols/http.py', 'nettacker.py']"
+bb03e6c88e5cb2f5beaaebc36265f1ff18292646,fix path,89ab1f6a0c3506af1d0fd98edb83963e003c7bab,No,"['core/config.py', 'core/config_builder.py', 'core/load_modules.py']"
+70df430b3f57aaaa8cdd570e4ffc31a7fa2ad52e,fix dependency check,575edbc459c951588ff16e3d69af30b2ded6cb97,No,"['core/alert.py', 'core/load_modules.py', 'core/targets.py', 'nettacker.py', 'requirements.txt']"
+4c73648905f60b7970d01c8f6f02c17cfaed6938,fixes,46e2326903402c5ba2fc8892fa184a632784eda5,No,"['lib/brute/http_form/engine.py', 'lib/scan/drupal_modules/engine.py']"
+dc8dff1dc6d5b9049140dfb46b4df12e7b24837c,conflict resolved,1dbaacf9d1cc4bc8a314b02a7971e165527dc2a9,No,"['lib/scan/subdomain/__init__.py', 'lib/scan/subdomain/engine.py']"
+11c24e8b9d3ac3c68cd1124a21119e4429a3b0b2,"docker improvement, apt dependencies fixed and censys bump down(latest verison have issues)",92347eb5fcb7bf63df7d3072df16cfa476d842dc,No,"['Dockerfile', 'requirements-apt-get.txt', 'requirements.txt']"
+92347eb5fcb7bf63df7d3072df16cfa476d842dc,"shebang fixes, docker simul install fixes and scripts(bash and win) fixes",340055364195059af284e82e7e2dd41bdaf8ffa4,No,"['Dockerfile', 'api/__init__.py', 'api/__start_scan.py', 'api/api_core.py', 'core/__init__.py', 'core/_die.py', 'core/_time.py', 'core/alert.py', 'core/args_loader.py', 'core/attack.py', 'core/color.py', 'core/compatible.py', 'core/config.py', 'core/config_builder.py', 'core/get_input.py', 'core/ip.py', 'core/load_modules.py', 'core/log.py', 'core/parse.py', 'core/targets.py', 'core/update.py', 'core/wizard.py', 'database/__init__.py', 'database/db.py', 'database/models.py', 'database/mysql_create.py', 'database/postgres_create.py', 'database/sqlite_create.py', 'lib/__init__.py', 'lib/argparse/__init__.py', 'lib/argparse/v2/__init__.py', 'lib/argparse/v3/__init__.py', 'lib/brute/__init__.py', 'lib/brute/ftp/__init__.py', 'lib/brute/ftp/engine.py', 'lib/brute/http_basic_auth/__init__.py', 'lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/__init__.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/__init__.py', 'lib/brute/http_ntlm/engine.py', 'lib/brute/smtp/__init__.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/__init__.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/__init__.py', 'lib/brute/telnet/engine.py', 'lib/brute/wp_xmlrpc/__init__.py', 'lib/brute/wp_xmlrpc/engine.py', 'lib/graph/__init__.py', 'lib/graph/d3_tree_v1/__init__.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/d3_tree_v2/__init__.py', 'lib/graph/d3_tree_v2/engine.py', 'lib/graph/jit_circle_v1/__init__.py', 'lib/graph/jit_circle_v1/engine.py', 'lib/html_log/__init__.py', 'lib/html_log/_log_data.py', 'lib/http_fuzzer/__init__.py', 'lib/http_fuzzer/engine.py', 'lib/icmp/__init__.py', 'lib/icmp/engine.py', 'lib/language/__init__.py', 'lib/language/messages_ar.py', 'lib/language/messages_de.py', 'lib/language/messages_el.py', 'lib/language/messages_en.py', 'lib/language/messages_es.py', 'lib/language/messages_fa.py', 'lib/language/messages_fr.py', 'lib/language/messages_hi.py', 'lib/language/messages_hy.py', 'lib/language/messages_id.py', 'lib/language/messages_it.py', 'lib/language/messages_iw.py', 'lib/language/messages_ja.py', 'lib/language/messages_ko.py', 'lib/language/messages_nl.py', 'lib/language/messages_ps.py', 'lib/language/messages_ru.py', 'lib/language/messages_tr.py', 'lib/language/messages_ur.py', 'lib/language/messages_vi.py', 'lib/language/messages_zh-cn.py', 'lib/payload/__init__.py', 'lib/payload/password/__init__.py', 'lib/payload/password/generator/__init__.py', 'lib/payload/password/generator/engine.py', 'lib/payload/scanner/__init__.py', 'lib/payload/scanner/header_blind_sqli/__init__.py', 'lib/payload/scanner/header_xss/__init__.py', 'lib/payload/scanner/kippo_honeypot/__init__.py', 'lib/payload/scanner/service/__init__.py', 'lib/payload/scanner/service/engine.py', 'lib/payload/shellcode/__init__.py', 'lib/payload/shellcode/encoder/__init__.py', 'lib/payload/shellcode/encoder/linux_x86/__init__.py', 'lib/payload/shellcode/encoder/linux_x86/system/__init__.py', 'lib/payload/shellcode/encoder/linux_x86/system/add_random/__init__.py', 'lib/payload/shellcode/encoder/linux_x86/system/add_random/engine.py', 'lib/payload/shellcode/generator/__init__.py', 'lib/payload/shellcode/generator/linux_x86/__init__.py', 'lib/payload/shellcode/generator/linux_x86/chmod/__init__.py', 'lib/payload/shellcode/generator/linux_x86/dir_create/__init__.py', 'lib/payload/shellcode/generator/linux_x86/download/__init__.py', 'lib/payload/shellcode/generator/linux_x86/download_execute/__init__.py', 'lib/payload/shellcode/generator/linux_x86/exec/__init__.py', 'lib/payload/shellcode/generator/linux_x86/file_create/__init__.py', 'lib/payload/shellcode/generator/linux_x86/script_executor/__init__.py', 'lib/payload/shellcode/generator/linux_x86/system/__init__.py', 'lib/payload/shellcode/generator/linux_x86/system/engine.py', 'lib/payload/shellcode/generator/linux_x86/write/__init__.py', 'lib/payload/shellcode/generator/osx_x86/__init__.py', 'lib/payload/shellcode/generator/osx_x86/chmod/__init__.py', 'lib/payload/shellcode/generator/osx_x86/system/__init__.py', 'lib/payload/shellcode/generator/windows_x86/__init__.py', 'lib/payload/shellcode/generator/windows_x86/add_admin/__init__.py', 'lib/payload/shellcode/generator/windows_x86/create_file/__init__.py', 'lib/payload/shellcode/generator/windows_x86/dir_create/__init__.py', 'lib/payload/shellcode/generator/windows_x86/disable_firewall/__init__.py', 'lib/payload/shellcode/generator/windows_x86/download_exec/__init__.py', 'lib/payload/shellcode/generator/windows_x86/download_tofile/__init__.py', 'lib/payload/shellcode/generator/windows_x86/exec/__init__.py', 'lib/payload/shellcode/opcoder/__init__.py', 'lib/payload/shellcode/opcoder/linux_x86/__init__.py', 'lib/payload/shellcode/opcoder/linux_x86/engine.py', 'lib/payload/shellcode/stack/__init__.py', 'lib/payload/shellcode/stack/engine.py', 'lib/payload/wordlists/__init__.py', 'lib/scan/__init__.py', 'lib/scan/admin/__init__.py', 'lib/scan/admin/engine.py', 'lib/scan/cms_detection/__init__.py', 'lib/scan/cms_detection/engine.py', 'lib/scan/dir/__init__.py', 'lib/scan/dir/engine.py', 'lib/scan/dir/wordlist.py', 'lib/scan/drupal_modules/__init__.py', 'lib/scan/drupal_modules/engine.py', 'lib/scan/drupal_theme/__init__.py', 'lib/scan/drupal_theme/engine.py', 'lib/scan/drupal_version/__init__.py', 'lib/scan/drupal_version/engine.py', 'lib/scan/icmp/__init__.py', 'lib/scan/icmp/engine.py', 'lib/scan/joomla_template/__init__.py', 'lib/scan/joomla_template/engine.py', 'lib/scan/joomla_user_enum/__init__.py', 'lib/scan/joomla_user_enum/engine.py', 'lib/scan/joomla_version/__init__.py', 'lib/scan/joomla_version/engine.py', 'lib/scan/pma/__init__.py', 'lib/scan/pma/engine.py', 'lib/scan/port/__init__.py', 'lib/scan/port/engine.py', 'lib/scan/sender_policy/__init__.py', 'lib/scan/sender_policy/engine.py', 'lib/scan/shodan/engine.py', 'lib/scan/subdomain/__init__.py', 'lib/scan/subdomain/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/__init__.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/scan/wappalyzer/__init__.py', 'lib/scan/whatcms/engine.py', 'lib/scan/wordpress_version/__init__.py', 'lib/scan/wordpress_version/engine.py', 'lib/scan/wp_plugin/__init__.py', 'lib/scan/wp_plugin/engine.py', 'lib/scan/wp_plugin/wp_plugins.py', 'lib/scan/wp_plugin/wp_plugins_small.py', 'lib/scan/wp_theme/__init__.py', 'lib/scan/wp_theme/engine.py', 'lib/scan/wp_theme/small_themes.py', 'lib/scan/wp_theme/themes.py', 'lib/scan/wp_timthumbs/__init__.py', 'lib/scan/wp_timthumbs/engine.py', 'lib/scan/wp_user_enum/__init__.py', 'lib/scan/wp_user_enum/engine.py', 'lib/socks_resolver/__init__.py', 'lib/socks_resolver/engine.py', 'lib/transactions/maltego/__init__.py', 'lib/transactions/maltego/nettacker_transforms/__init__.py', 'lib/transactions/maltego/nettacker_transforms/setup.py', 'lib/vuln/Bftpd_double_free/__init__.py', 'lib/vuln/Bftpd_double_free/engine.py', 'lib/vuln/Bftpd_memory_leak/__init__.py', 'lib/vuln/Bftpd_memory_leak/engine.py', 'lib/vuln/Bftpd_parsecmd_overflow/__init__.py', 'lib/vuln/Bftpd_parsecmd_overflow/engine.py', 'lib/vuln/Bftpd_remote_dos/__init__.py', 'lib/vuln/Bftpd_remote_dos/engine.py', 'lib/vuln/CCS_injection/__init__.py', 'lib/vuln/CCS_injection/engine.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/__init__.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/engine.py', 'lib/vuln/ProFTPd_cpu_consumption/__init__.py', 'lib/vuln/ProFTPd_cpu_consumption/engine.py', 'lib/vuln/ProFTPd_directory_traversal/__init__.py', 'lib/vuln/ProFTPd_directory_traversal/engine.py', 'lib/vuln/ProFTPd_exec_arbitary/__init__.py', 'lib/vuln/ProFTPd_exec_arbitary/engine.py', 'lib/vuln/ProFTPd_heap_overflow/__init__.py', 'lib/vuln/ProFTPd_heap_overflow/engine.py', 'lib/vuln/ProFTPd_integer_overflow/__init__.py', 'lib/vuln/ProFTPd_integer_overflow/engine.py', 'lib/vuln/ProFTPd_memory_leak/__init__.py', 'lib/vuln/ProFTPd_memory_leak/engine.py', 'lib/vuln/ProFTPd_restriction_bypass/__init__.py', 'lib/vuln/ProFTPd_restriction_bypass/engine.py', 'lib/vuln/XSS_protection/__init__.py', 'lib/vuln/XSS_protection/engine.py', 'lib/vuln/__init__.py', 'lib/vuln/apache_struts/__init__.py', 'lib/vuln/apache_struts/engine.py', 'lib/vuln/citrix_cve_2019_19781/__init__.py', 'lib/vuln/citrix_cve_2019_19781/engine.py', 'lib/vuln/clickjacking/__init__.py', 'lib/vuln/clickjacking/engine.py', 'lib/vuln/content_security_policy/__init__.py', 'lib/vuln/content_security_policy/engine.py', 'lib/vuln/content_type_options/__init__.py', 'lib/vuln/content_type_options/engine.py', 'lib/vuln/f5_cve_2020_5902/engine.py', 'lib/vuln/graphql/engine.py', 'lib/vuln/heartbleed/__init__.py', 'lib/vuln/heartbleed/engine.py', 'lib/vuln/http_cookie/__init__.py', 'lib/vuln/http_cookie/engine.py', 'lib/vuln/http_cors/__init__.py', 'lib/vuln/http_cors/engine.py', 'lib/vuln/msexchange_cve_2021_26855/engine.py', 'lib/vuln/options_method_enabled/__init__.py', 'lib/vuln/options_method_enabled/engine.py', 'lib/vuln/self_signed_certificate/__init__.py', 'lib/vuln/self_signed_certificate/engine.py', 'lib/vuln/server_version/__init__.py', 'lib/vuln/server_version/engine.py', 'lib/vuln/ssl_certificate_expired/__init__.py', 'lib/vuln/ssl_certificate_expired/engine.py', 'lib/vuln/subdomain_takeover/engine.py', 'lib/vuln/vbulletin_cve_2019_16759/engine.py', 'lib/vuln/weak_signature_algorithm/__init__.py', 'lib/vuln/weak_signature_algorithm/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/__init__.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py', 'lib/vuln/wp_xmlrpc_bruteforce/__init__.py', 'lib/vuln/wp_xmlrpc_bruteforce/engine.py', 'lib/vuln/wp_xmlrpc_dos/engine.py', 'lib/vuln/wp_xmlrpc_pingback/__init__.py', 'lib/vuln/wp_xmlrpc_pingback/engine.py', 'lib/vuln/x_powered_by/__init__.py', 'lib/vuln/x_powered_by/engine.py', 'lib/vuln/xdebug_rce/__init__.py', 'lib/vuln/xdebug_rce/engine.py', 'nettacker.py', 'requirements-apt-get.txt', 'scripts/nettacker', 'scripts/nettacker.bat']"
+340055364195059af284e82e7e2dd41bdaf8ffa4,linting fixes,1cd90cf602d75ff0b295809cc85a1cbe161aa963,No,"['api/engine.py', 'core/alert.py', 'core/args_loader.py', 'core/color.py', 'core/compatible.py', 'core/config.py', 'core/config_builder.py', 'core/get_input.py', 'core/ip.py', 'core/load_modules.py', 'core/log.py', 'core/parse.py', 'core/update.py', 'core/wizard.py']"
+1cd90cf602d75ff0b295809cc85a1cbe161aa963,setup.py fixes and censys bump up,dfc03a17a11daaa587f37ffd6568635a4756f516,No,"['requirements.txt', 'setup.py']"
+df88890e22ebacf92f15bf3db980a1e6589b0225,fixed typos,c368fc9d86b1ee82d72624eb93810cdef539478a,No,"['lib/scan/admin/engine.py', 'lib/scan/wp_theme/engine.py', 'lib/scan/wp_timthumbs/engine.py']"
+c368fc9d86b1ee82d72624eb93810cdef539478a,removed debug prints and improved logic for censys,dd938534cdf67567002f0cc6f830054092569831,No,['lib/scan/subdomain/engine.py']
+dd938534cdf67567002f0cc6f830054092569831,removed debug prints,a51d42e48e1318316b0227aa1f3cc8f9426d3fb3,No,['lib/scan/subdomain/engine.py']
+579d0ef4ed0b6f334f7bda0b7b578aec58e3971a,Merge pull request #418 from itsdivyanshjain/scapybug,e500bab929346f06180b94d569fdf6b9e73287ad a3d13aa7d5c379172e33b120739459da64d6fad4,No,[]
+a3d13aa7d5c379172e33b120739459da64d6fad4,fix scapy bug,e500bab929346f06180b94d569fdf6b9e73287ad,No,['requirements.txt']
+e500bab929346f06180b94d569fdf6b9e73287ad,Merge pull request #414 from aman566/ccs_injection_vuln_fix,92286909b33ad0b829189cb6c788c26981cbe7d7 8d06cf02b8de04ca46d83e363a183d84658747da,No,[]
+8d06cf02b8de04ca46d83e363a183d84658747da,Merge branch 'master' into ccs_injection_vuln_fix,cc27f2e6a5cda61431408040f2e3850f9a01c8f9 92286909b33ad0b829189cb6c788c26981cbe7d7,No,[]
+92286909b33ad0b829189cb6c788c26981cbe7d7,Merge pull request #415 from aman566/http_form_brute_fix,0853c02fd0dd396402b9274e0a57ba84e70912fa b1b5cc6c0058ef6c3cef0aca4577d730c669647d,No,[]
+ed5e204f49089f550dfed5c40cb7e58eda1006cc,fixed ccs injection import,0853c02fd0dd396402b9274e0a57ba84e70912fa,No,['requirements.txt']
+e970f332a52819f55c83fb85f64bb1cba936a0b1,fixed some issues,c0e1fc65c6afdff73c55466dd7321b76ec60cb2b,No,['lib/vuln/wp_xmlrpc_dos/engine.py']
+6452288e6a838da0195d4a2bd90044a3b2ace18d,Merge pull request #411 from aman566/pr330Fix,3a37ae778b5cfd380a5c2cdd30e534a4b203e23b 09fcb425fd6f43a7f69beaa89c0a89e2728ad3a3,No,[]
+09fcb425fd6f43a7f69beaa89c0a89e2728ad3a3,removed debug print,3a37ae778b5cfd380a5c2cdd30e534a4b203e23b,No,['api/engine.py']
+3a37ae778b5cfd380a5c2cdd30e534a4b203e23b,Merge pull request #389 from ktg-123/sqlite-fix,ed9f47fbeb5a24b74a7d680da110ffb9134cce2c 049e74392572ffd91f4b08b52537a637668aea16,No,[]
+049e74392572ffd91f4b08b52537a637668aea16,Merge branch 'master' into sqlite-fix,ffd7a72b470cb0dddbc4103e51d65c1e2bae2ef2 ed9f47fbeb5a24b74a7d680da110ffb9134cce2c,No,[]
+6fa2bfcb5378c2772d03234819cfd57d6e06f4df,reverting and fixing csv bugs,620ae29ab376934ee1d74f11a1d13af63d2ad99e,No,['api/engine.py']
+620ae29ab376934ee1d74f11a1d13af63d2ad99e,fixed pylint errors,ae3c95f4f7bad86aa44dc5cdd0e78d45b95622be,No,['api/engine.py']
+9f2f09b3ac3cfbd5aa17436e6e32c313d564bd39,fixed changes,88c46c17814b4b66cc16fb4423be7e8c785e3bf4,No,"['api/engine.py', 'web/static/js/main.js']"
+e6a11be9e14f029014851f747dfd2bc97bf39d57,Merge pull request #410 from aman566/XSSFixed,249ec05487858e87ed44e07428906de370d5e361 68416b668b7b3d33e3c91cb11fb7ee5f392d9cee,No,[]
+68416b668b7b3d33e3c91cb11fb7ee5f392d9cee,Merge branch 'master' into XSSFixed,64ffd94ed003a76b5d7aff2fe46718f89186de2f 249ec05487858e87ed44e07428906de370d5e361,No,[]
+64ffd94ed003a76b5d7aff2fe46718f89186de2f,fixed XSS,22ef617dca206c6dd34a9d88b3dc82a4128e44cc,No,['api/engine.py']
+249ec05487858e87ed44e07428906de370d5e361,Merge pull request #408 from OWASP/securestep9-patch-1-debug-print-target-remove,54678bd1d599eef98e86569dbc095f94db1bd0d4 dfbfe8f9c40fb72e7c9131e52bd197ecb20f6a99,No,[]
+04ca616f2bf03c308d0cb4c9db0c5328dc7dc1af,Fix minor patch,7c5394920a26813eb5f1dcddb4c4eebd96182abd,No,['lib/vuln/msexchange_cve_2021_26855/engine.py']
+9d41fb8a01c2e3903cc02e753bdf77b9332ac849,Merge pull request #402 from OWASP/securestep9-patch-wp-plugins-small-cve2021-24175,ce98204b657626ed8e78cb496db2f137ff71e0b9 1e8e9eb06809ca8980505b229650891efc879672,No,[]
+62100642d614a5f80d468cb091a34fee71942a62,bug fixed,cd147b0df1318541216959c9a502fb1d2300c494,No,['api/engine.py']
+cd147b0df1318541216959c9a502fb1d2300c494,Fixed some bugs,3a99f1b7753cdf0850134f629807e9819da614e3,No,['api/engine.py']
+3a99f1b7753cdf0850134f629807e9819da614e3,Fixed the logical error,711c5a3d19e8bada33df99ddcff1e8569c1bc54b,No,['api/engine.py']
+711c5a3d19e8bada33df99ddcff1e8569c1bc54b,fixed all errors and issues,20052636ad390c013ec77cabec55346f683ffa5d,No,"['api/engine.py', 'web/static/js/main.js']"
+ffd7a72b470cb0dddbc4103e51d65c1e2bae2ef2,Merge branch 'master' into sqlite-fix,96c295f839fcf92a95d1774e63bfc4b3f100a99b 4b1821242b2d35c3b32569b7f057496a517e86b4,No,[]
+20052636ad390c013ec77cabec55346f683ffa5d,fixed minor issue - temporary,00f25190f6e7e0da1cc189999c0ca840739d509c,No,['web/static/js/main.js']
+4b1821242b2d35c3b32569b7f057496a517e86b4,Merge pull request #396 from itsdivyanshjain/bug394,08834e3418cfb4d8be3dc55a5e1204749c0338cf 0a25536e4ccca783a72a288951b566ecf8434201,No,[]
+0a25536e4ccca783a72a288951b566ecf8434201,Attribute Error Fixes,08834e3418cfb4d8be3dc55a5e1204749c0338cf,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/engine.py']"
+a3d91dee982ffad3924e1323ae2e6572f30ee1aa,Fix #390,22ef617dca206c6dd34a9d88b3dc82a4128e44cc,No,['lib/vuln/content_security_policy/engine.py']
+96c295f839fcf92a95d1774e63bfc4b3f100a99b,Fix #388 and some code reformat,22ef617dca206c6dd34a9d88b3dc82a4128e44cc,No,"['database/db.py', 'database/sqlite_create.py']"
+0f2c9fc896f811310287afd68af2e5126e9edf3c,Merge pull request #384 from OWASP/fix-target_type,c221f72cc63bc57b8cf8e94cb8bbea49ff9ebd98 cf3f1903e81e49ad98c7e97a1bd4e27a15b26e67,No,[]
+7a70cbf7e4c86cf2b5d1a16af411e8e95ad3ba0b,fix lint errors,052ea3e7b76473597ae652c5b2ba49fe1aa5b23e,No,"['core/targets.py', 'lib/vuln/http_cookie/engine.py']"
+052ea3e7b76473597ae652c5b2ba49fe1aa5b23e,fix targets_protocols,c221f72cc63bc57b8cf8e94cb8bbea49ff9ebd98,No,['core/targets.py']
+f88506cef4267f2564ebe2d81ad46ffe5673b80d,Merge pull request #240 from 0xInfection/xssheader-fix,d923dea105c425fa70edde324cdb79a1a3260130 e7995320549435e8596dc9c070a3aa783aa0e8b8,No,[]
+16409d3eb0da211b0e14b46f67dbc99f47604f0a,Merge pull request #381 from OWASP/fix-language-error,5ee4df32b60c06c7b7f16ddb3c4e4da1ef6a45d2 c7b72273d55f35ed607f83fe31e00c2d0b624190,No,[]
+c7b72273d55f35ed607f83fe31e00c2d0b624190,fix missed {} in pashto lang,5ee4df32b60c06c7b7f16ddb3c4e4da1ef6a45d2,No,['lib/language/messages_ps.py']
+1c542a72debc73adbcb1c53dcae549fa8d17e22c,Merge pull request #378 from OWASP/CI-fix,8c50c8ccf997230826ec46feb77086a67d28ac0d 801db916d4e638ae7f9b9bfb8eb1a386b3127703,No,[]
+8c50c8ccf997230826ec46feb77086a67d28ac0d,"Fixes #244, unmet library dependencies",4cd4eb03c00adabb5664eb2c7606807ebc2eb5c6,No,['requirements.txt']
+782a8b5c020ba76ea6213bfad97f43f2b5e13998,Merge branch '0xInfection-req-fix',b2c79ccd0608c877527cb5c7048446482ffa7fa6 0b7f0227a67b0e4fa71c60cd2604d1f1c76ff773,No,[]
+0b7f0227a67b0e4fa71c60cd2604d1f1c76ff773,"Fixes #244, unmet library dependencies",b2c79ccd0608c877527cb5c7048446482ffa7fa6,No,['requirements.txt']
+a07b3083fdcef92eea2ceb454c0653ef2a7cb1ff,Merge pull request #305 from aman566/http_form_brute_fix,5556e4f50a278405b4a3665f3ab4c1b74336cc54 69bcb0bff426a8f9785d3c7cdfdb798b21fbe890,No,[]
+69bcb0bff426a8f9785d3c7cdfdb798b21fbe890,Merge branch 'master' into http_form_brute_fix,37f19e44f452a3d89465cb5d62dce08744d38254 5556e4f50a278405b4a3665f3ab4c1b74336cc54,No,[]
+aac2a38dfd18fc49baf7e63abcde0e7d765883e1,Merge pull request #377 from OWASP/subdomainbugfix,54ab1cff0f5195384c15f6ff9b48139bb03e32cd be430693919ced1da175e3ca827c5e7b8216cada,No,[]
+9d56235c42c8371cf3e050cfa39549a9e9e15dee,fixed flake8 errors,0d6e960c8800924e87d96644dec6687899ae7d38,No,['lib/scan/wp_xmlrpc/engine.py']
+c7956260f0c2c22a060bbc47ee9376cc0d9133ca,fixed mistakes,a79e4970d2a664b54c6787e96052f210e58e7399,No,"['lib/language/messages_en.py', 'lib/vuln/graphql/engine.py']"
+5b0b6b32aecb3d3c0d6a4f2336876e1b9f8920d9,Merge pull request #365 from ktg-123/fix_url-ref,c5b8586d4325dd87cd886239c8ab0380ee5c382c e8bbf4773b0de154ce75b424126f2fbee2cfac6d,No,[]
+e8bbf4773b0de154ce75b424126f2fbee2cfac6d,Merge branch 'master' into fix_url-ref,20c34327d958d45c559ba001c029ccc9e97519dc c5b8586d4325dd87cd886239c8ab0380ee5c382c,No,[]
+c5b8586d4325dd87cd886239c8ab0380ee5c382c,Merge pull request #370 from OWASP/securestep9-patch-1-gh-exclude-md-files,87a71499bb8ecc3f8014b2bd2f6c1c29a945ced2 16cc5cb6a08cd3dedaee0fbb714b52084534309b,No,[]
+6d3a45a95191f87fda351a17b1410c2ba13a21c5,Tried fixing false positives,87a71499bb8ecc3f8014b2bd2f6c1c29a945ced2,No,['lib/scan/dir/engine.py']
+87a71499bb8ecc3f8014b2bd2f6c1c29a945ced2,Merge pull request #368 from OWASP/securestep9-patch-1-gh,559ce92e77b08c392f6f80251cf7c3f8e3c183e4 54dffffb4cda3e89b135ac328ec124be4804a1a2,No,[]
+559ce92e77b08c392f6f80251cf7c3f8e3c183e4,Merge pull request #366 from aman566/flake8_Pylint_fix,ac8b15ebb8260446ed188abedee47e039d1a0d01 8a56c3d83c68558775a547c734cec6427875a51a,No,[]
+8a56c3d83c68558775a547c734cec6427875a51a,flake8 errors fixed,ac8b15ebb8260446ed188abedee47e039d1a0d01,No,"['api/api_core.py', 'core/compatible.py', 'core/ip.py', 'core/update.py', 'database/db.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/jit_circle_v1/engine.py', 'lib/icmp/engine.py', 'lib/payload/password/generator/engine.py', 'lib/payload/scanner/ics_honeypot/changes_percentage.py', 'lib/payload/scanner/ics_honeypot/ics.py', 'lib/payload/scanner/service/engine.py', 'lib/payload/shellcode/encoder/linux_x86/system/add_random/engine.py', 'lib/payload/shellcode/opcoder/linux_x86/engine.py', 'lib/payload/shellcode/stack/engine.py', 'lib/scan/drupal_modules/engine.py', 'lib/scan/drupal_theme/engine.py', 'lib/scan/drupal_version/engine.py', 'lib/scan/icmp/engine.py', 'lib/scan/joomla_template/engine.py', 'lib/scan/joomla_user_enum/engine.py', 'lib/scan/joomla_version/engine.py', 'lib/scan/sender_policy/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/scan/wordpress_version/engine.py', 'lib/vuln/Bftpd_double_free/engine.py', 'lib/vuln/Bftpd_memory_leak/engine.py', 'lib/vuln/Bftpd_parsecmd_overflow/engine.py', 'lib/vuln/Bftpd_remote_dos/engine.py', 'lib/vuln/CCS_injection/engine.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/engine.py', 'lib/vuln/ProFTPd_cpu_consumption/engine.py', 'lib/vuln/ProFTPd_directory_traversal/engine.py', 'lib/vuln/ProFTPd_exec_arbitary/engine.py', 'lib/vuln/ProFTPd_heap_overflow/engine.py', 'lib/vuln/ProFTPd_integer_overflow/engine.py', 'lib/vuln/ProFTPd_memory_leak/engine.py', 'lib/vuln/ProFTPd_restriction_bypass/engine.py', 'lib/vuln/XSS_protection/engine.py', 'lib/vuln/apache_struts/engine.py', 'lib/vuln/clickjacking/engine.py', 'lib/vuln/content_security_policy/engine.py', 'lib/vuln/content_type_options/engine.py', 'lib/vuln/heartbleed/engine.py', 'lib/vuln/http_cors/engine.py', 'lib/vuln/options_method_enabled/engine.py', 'lib/vuln/self_signed_certificate/engine.py', 'lib/vuln/server_version/engine.py', 'lib/vuln/ssl_certificate_expired/engine.py', 'lib/vuln/weak_signature_algorithm/engine.py', 'lib/vuln/wp_xmlrpc_bruteforce/engine.py', 'lib/vuln/wp_xmlrpc_pingback/engine.py', 'lib/vuln/x_powered_by/engine.py', 'lib/vuln/xdebug_rce/engine.py', 'scripts/__travis_test__.py', 'setup.py']"
+20c34327d958d45c559ba001c029ccc9e97519dc,minor flake8 and pylint fixes,2c47b6ebeedbf817027e013335c5012b0b3daf8b,No,"['core/update.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/jit_circle_v1/engine.py', 'setup.py']"
+ac8b15ebb8260446ed188abedee47e039d1a0d01,Merge pull request #362 from OWASP/subdomain-takeover-fix,09d934007e6afa0923b221ee16fd2e8f18b8467b 4189864bc0e7361ede5f8bb74336f62c4e69e3e4,No,[]
+4189864bc0e7361ede5f8bb74336f62c4e69e3e4,fixed the missing [] brackets on 2 lines,09d934007e6afa0923b221ee16fd2e8f18b8467b,No,['lib/payload/wordlists/takeovers.py']
+b72f2ea4f4e47926a794c80e29a43cad7a3e78cb,fix python2 errors,be97265a36a6f10a99a17ac7d114ecbf8ad04bba,No,['lib/vuln/subdomain_takeover/engine.py']
+829383a707747fc8fc73a78909239e5f9961a95f,Merge pull request #359 from itsdivyanshjain/web-ui-bug,28e32c1336fc850ed800bfb24d52bea2b2918513 2a88dbcdfbff425b56227312a2f6b567c4c3adee,No,[]
+2a88dbcdfbff425b56227312a2f6b567c4c3adee,major pylint fixes,ad847928eef6742094fd3bb408bbc3ccef53d4e3,No,['api/engine.py']
+be97265a36a6f10a99a17ac7d114ecbf8ad04bba,fixed error in python2,267cc052523cca075ebb33b2a415aaa064a8f707,No,['lib/payload/wordlists/takeovers.py']
+ad847928eef6742094fd3bb408bbc3ccef53d4e3,flake8 and pylint fixes,0054676f675f6865f80988be71e65bc60782f7b9,No,['api/engine.py']
+0054676f675f6865f80988be71e65bc60782f7b9,api ui bug solved,28e32c1336fc850ed800bfb24d52bea2b2918513,No,['api/engine.py']
+432b2d0e39de132a0250ea3ecc7167e0972c20f3,Merge pull request #356 from OWASP/wpscan-fix,fe5ffc065fcf8f2d5e0463f0a624f840df67ecdb 76236891ecdcf5977eeaba0ab0bdc0cf4d6b3c52,No,[]
+9487b7d26bb434b25df292102dda437709a05c78,wp_scan module fixes,7d0c4b145c49660bc2b08115e7ab9ec880dd3f34,No,"['lib/scan/wp_plugin/engine.py', 'lib/scan/wp_plugin/wp_plugins_small.py']"
+cf9fa0e61527c53d85231630310edf86ab88c050,fixing issues in generating invalid subdomains,0bfd84cc7cccd79e134914ac7aed000a3c7ea5f5,No,['lib/scan/subdomain/engine.py']
+79385f17eac16ca05955f0931abc9b27556fec57,reverting the six module for fixing the travis build,6279bb03b35ee543bb7a009d1f6d917962e8f935,No,['core/alert.py']
+8c7d60ca01c267401d708db90e9b9e4a1860d855,Merge pull request #322 from aman566/list_fix,87dbd49f692b37a5cc6b591c767e6090680539e3 c9b1376661fccc4f0c8c6e4738872bda9d5f9257,No,[]
+87dbd49f692b37a5cc6b591c767e6090680539e3,Merge pull request #247 from aman566/patch-12,5735cf7fb9aa9f99bdd6924c70f1418264e44a47 3ba3fbf0ff65fe983886346134bed42dba61bbb3,No,[]
+0f8c2623f41d1e4d59143e6abcc1263200543c73,Fixed errors by following the PEP8 style,dd7d22af828248ae418b85db7f2ed1c63ff68ad0,No,"['lib/brute/wp_xmlrpc/engine.py', 'lib/scan/wp_timthumbs/engine.py']"
+5735cf7fb9aa9f99bdd6924c70f1418264e44a47,Merge pull request #349 from ktg-123/import-fix,5dddf1ac5e10c23fa1d870ace78dc811f01c7a39 52de43f8d07775811932738b48a4443cde2a8b57,No,[]
+52de43f8d07775811932738b48a4443cde2a8b57,Fix python2.7 UnboundLocalError,823aa3b32b5cad1e769d57f084663ad5d6b090b7,No,['core/log.py']
+823aa3b32b5cad1e769d57f084663ad5d6b090b7,Fix import and code duplication,5dddf1ac5e10c23fa1d870ace78dc811f01c7a39,No,['core/log.py']
+0583d48fcaf70f614ffdd8999c3030f43e3d72c5,Merge pull request #343 from itsdivyanshjain/IISbug,a082a6ea9444b219746bc27c4ddc2093438cb218 3a4e28c70b37a24129ed8adfcabac63bf2ef0961,No,[]
+a082a6ea9444b219746bc27c4ddc2093438cb218,Merge pull request #339 from aman566/wappalyzer_scan_fix,273c343986efc6d53e84355d61647c6df536bde2 f5ffc41f842a13123205032c90bdd78048c474a6,No,[]
+273c343986efc6d53e84355d61647c6df536bde2,Merge pull request #346 from kingthorin/fix-don,68718e3345b26637ab8b9e7def37d0874367af0e f97b3c9a70c3e7f5f8ea7aedcdf85c3546aea852,No,[]
+68718e3345b26637ab8b9e7def37d0874367af0e,Merge pull request #347 from kingthorin/fix-tmpls,712ab0bfd6493fa7fbf18220e73476e4f9ffcbaa cb6b158c517bdc1b240a223fdc5ebeefbf60402a,No,[]
+cb6b158c517bdc1b240a223fdc5ebeefbf60402a,Issue and PR Template Fixes,712ab0bfd6493fa7fbf18220e73476e4f9ffcbaa,No,"['ISSUE_TEMPLATE.md', 'PULL_REQUEST_TEMPLATE.md']"
+bb9239456b7f477ef4b3addf9b418d2763acfa83,Fix Donation Details,712ab0bfd6493fa7fbf18220e73476e4f9ffcbaa,No,"['.github/FUNDING.yml', 'readme.md']"
+3a4e28c70b37a24129ed8adfcabac63bf2ef0961,Issue in the app.json of the wappalyzer module,712ab0bfd6493fa7fbf18220e73476e4f9ffcbaa,No,['lib/scan/wappalyzer/apps.json']
+f5ffc41f842a13123205032c90bdd78048c474a6,fixed keyError in wappalyzer_scan module,cfaaa6dab7182d6328f3ced5351df9f1bd3a559b,No,['lib/scan/wappalyzer/engine.py']
+c9b1376661fccc4f0c8c6e4738872bda9d5f9257,Merge branch 'master' into list_fix,25e20cb641addc0ad04cf3f22fc2b9ce4bd4787d 811538969c65358f6d9dee389f34837afb592dea,No,[]
+811538969c65358f6d9dee389f34837afb592dea,Merge pull request #308 from aman566/http_basic_auth_brute_fix,4dea094892cccffb27f2f067c7042be20856d0a3 533b026ffea7fb17adce31a08a3e998690d28d10,No,[]
+4dea094892cccffb27f2f067c7042be20856d0a3,Merge pull request #333 from aman566/xss_fix,348b41a0da81b71cb9a5de829242288aafc27144 923dd111155ddc8f8e907e5e95227459cf517a59,No,[]
+0127627cff474ed8db59730048b8a0ae623f4403,fix dockerfile and add docker-compose,0cc1118ea8e51dcddc737058b408f3d28bdbff17,No,"['.gitignore', 'Dockerfile', 'docker-compose.yml']"
+923dd111155ddc8f8e907e5e95227459cf517a59,Flake8 errors fixed,dba71eb3f767e904bc8f780c0635417bf4c5577c,No,['core/log.py']
+dba71eb3f767e904bc8f780c0635417bf4c5577c,fixed XSS vulnerability in the HTML reports,bed8cb1523cf205029ab0aea0c03a25bbf65737f,No,['core/log.py']
+394f51eff21e8fbc0efbacc979855f17cc72cf37,fixed flake8 errors,102bfda8d8f6e156efad25d0554081c541a4f770,No,['api/engine.py']
+9fa5b4a1ee2e5950cbc39e49e9a50be658aa291c,Merge pull request #327 from aman566/starttls_fix,2cd9123ee115c5c29ac61569771d308773aa4c4d 13c0912d8ef6bdc1c02e23b4d4d60fc5818afddb,No,[]
+13c0912d8ef6bdc1c02e23b4d4d60fc5818afddb,flake8 errors,f548287d4ee651f9271bb7f6b1665e51869973a9,No,['lib/brute/smtp/engine.py']
+f548287d4ee651f9271bb7f6b1665e51869973a9,fixed smtp starttls issue,2cd9123ee115c5c29ac61569771d308773aa4c4d,No,['lib/brute/smtp/engine.py']
+39d5c44f0bab95597aef23a6858bb11b561e4a73,fixed bug,29015bf3bba262ca545f2dc9f4ddeb2d2064c5ce,No,['lib/vuln/vbulletin_cve_2019_16759/engine.py']
+29015bf3bba262ca545f2dc9f4ddeb2d2064c5ce,fix,f2a189892238b1f7bd4fbba001424bfef304f1e0,No,"['lib/vuln/vbulletin_cve_2019_16759/__init__.py', 'lib/vuln/vbulletin_cve_2019_16759/engine.py']"
+f2a189892238b1f7bd4fbba001424bfef304f1e0,minor fixes,61aff5212644fac8a987e945a5c87dfcfdc37902,No,"['lib/vuln/vbulletin_cve-2019_16759/__init__.py', 'lib/vuln/vbulletin_cve-2019_16759/engine.py']"
+980143f4a60c0377a6b0b884415a47a140e40b23,fixed issues and added headers to requests,aab6f56871dfd5c166247453af48e5269dfe1f8e,No,['lib/scan/subdomain/engine.py']
+5df4b03596dffe28d2394bac805cc7f97997eaad,flake8 fixes,93ca32d2d75cd3dfad8c74a39b5eae3abf1fd78e,No,['lib/vuln/subdomain_takeover/engine.py']
+93ca32d2d75cd3dfad8c74a39b5eae3abf1fd78e,fix,790e2cbe99484cffac7949d8d521812c97f7ea55,No,['lib/vuln/subdomain_takeover/engine.py']
+8e5a84ec594c7db456d43af3ffa839cadde45155,fixed python3 compatibility,3ebda580b6bd6345ef96656cfbb423a135d3c420,No,['core/targets.py']
+14832e6423a0ed37491454ddab71696a1b09cf73,fixing some logics,9e8e1d8f58615bf64d4fd12e9e598a40e424a688,No,['lib/brute/http_form/engine.py']
+6f877b817496a052a595f234b2452d9b6127ca5e,fixed exceptions,04c9160e45af2eee60d0d0f5363c358d38448b31,No,['lib/vuln/f5_cve_2020_5902/engine.py']
+cdea28e20465a453d038061dede988ecf89b0fbb,fixed python3 compatibility,6a4a966aab18d004425e44bef40ad71cfac1fe6a,No,['core/args_loader.py']
+5ed6a544b8f0cf7e2ccf84f39c9a69c7cdef4562,fixed issues,736e26132f99c4de7b292d136fdd6a99a6d7afcf,No,['lib/scan/shodan/engine.py']
+533b026ffea7fb17adce31a08a3e998690d28d10,fix issues,8a6da233b8aefd114e738b0f4bb157b1b4bdda50,No,['lib/brute/http_basic_auth/engine.py']
+8243e217b6145e533ab10821dea5d3f6bfdeb629,Merge pull request #300 from aman566/wizard_fix,a8a27229770149464c9ace080df27a5f4dce622b ac13959f6238e76371b5b0232a81938020582d31,No,[]
+8a6da233b8aefd114e738b0f4bb157b1b4bdda50,some more errors fix,dfa47dedaa84ddec5477734e5804748fb9766bb6,No,['lib/brute/http_basic_auth/engine.py']
+dfa47dedaa84ddec5477734e5804748fb9766bb6,fixed bugs,73d3f426eb3d5a69a4b581fabe1d52c2e434ef74,No,['lib/brute/http_basic_auth/engine.py']
+d98206b1ac0b59a45d1002b96a95b33c6d56cdd8,Fixed some logical errors,dabff713f8fa6b2a49a8672aac3066ec6eed46f7,No,"['lib/language/messages_en.py', 'lib/scan/whatcms/engine.py']"
+160c90d67f1a249e35585ac9382f5983e62e321c,removed KeyboardInterrupt error,b35a5a16b221e6ef0b67c67f9bb140818912d3ee,No,['core/get_input.py']
+058c40ac07bf2a8d9ce1d2706d33b91f4a352cde,fixed compatibility issues,bb3bf0e4a21ab45fd08ce53385fba3227e826e07,No,['lib/brute/http_basic_auth/engine.py']
+bb3bf0e4a21ab45fd08ce53385fba3227e826e07,fixed compatibility issues,6f492d0886759933faf66347a6ccf8bb4c099bf6,No,['lib/brute/http_basic_auth/engine.py']
+6f492d0886759933faf66347a6ccf8bb4c099bf6,Fixed http_basic_auth_brute module,1b969175e3cba657c4cc4ccc518695e1a39ef38a,No,['lib/brute/http_basic_auth/engine.py']
+1b969175e3cba657c4cc4ccc518695e1a39ef38a,"Revert ""Fixed the http_basic_auth_brute module""",3c27723aaddc1dcf00395b7bc69db530e0e4fde9,No,['lib/brute/http_basic_auth/engine.py']
+3c27723aaddc1dcf00395b7bc69db530e0e4fde9,Fixed the http_basic_auth_brute module,d0ddf5894e677f632f175ba3eed82a6d39924fd5,No,['lib/brute/http_basic_auth/engine.py']
+9e8e1d8f58615bf64d4fd12e9e598a40e424a688,fixed bugs in http_form_brute module,d0ddf5894e677f632f175ba3eed82a6d39924fd5,No,['lib/brute/http_form/engine.py']
+86078f0cb1f856e9155d7511c64fcc0f9f5131d4,Fixed conflicts and flake8 errors,cee4de95e76878ae591e8bfbafb616a027558d89,No,"['core/alert.py', 'core/attack.py', 'lib/brute/ftp/engine.py', 'lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/engine.py', 'lib/brute/wp_xmlrpc/engine.py', 'lib/http_fuzzer/engine.py', 'lib/scan/admin/engine.py', 'lib/scan/cms_detection/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/port/engine.py', 'lib/scan/wp_plugin/engine.py', 'lib/scan/wp_theme/engine.py', 'lib/scan/wp_timthumbs/engine.py', 'lib/vuln/citrix_cve_2019_19781/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+736e26132f99c4de7b292d136fdd6a99a6d7afcf,fixed some functionality issues,6686b14ed40f5512714323b2e238e6554f88a8c1,No,"['lib/language/messages_en.py', 'lib/scan/shodan/engine.py']"
+21bb843b507e1e7dadccfc6dc7e8140a16392633,Fixed Bug,5a2893e8e647341911c0159e1c392f252cd1cf3f,No,['lib/brute/http_ntlm/engine.py']
+e8b909bdac1cfe1012c0f421dd1971021b721053,trying to fix flake8 errors.,e5dcfa34fb234ccc5f670a68c60d96516ac57b46,No,"['lib/scan/dir/engine.py', 'lib/scan/shodan/__init__.py']"
+e5dcfa34fb234ccc5f670a68c60d96516ac57b46,trying to fix flake8 errors,abcd2f654be504cc2c3e3d6790e1c9f9f1e91346,No,['core/args_loader.py']
+abcd2f654be504cc2c3e3d6790e1c9f9f1e91346,fixed as suggested,962da33b22923f97ff130bc47ebe44c79d1c93cf,No,"['core/attack.py', 'core/targets.py', 'lib/language/messages_en.py', 'lib/scan/shodan/engine.py', 'requirements.txt']"
+b35a5a16b221e6ef0b67c67f9bb140818912d3ee,fixed wizard compatibility with python3,cbeab96332ebc26e66e20460e62240322ca50663,No,"['core/alert.py', 'core/get_input.py']"
+ac13959f6238e76371b5b0232a81938020582d31,fixed wizard issue,cbeab96332ebc26e66e20460e62240322ca50663,No,['core/get_input.py']
+c6ffd20233fa63f934366f20250b7350186e2f4a,fixed unicode errors,1cab478b09d7d0181ffccafef205aca2bb1887e0,No,"['core/attack.py', 'core/targets.py']"
+36b8717bb148d643cd52ea7afd34badc874a4c13,Merge pull request #293 from aman566/brute_bugs,01efc6199b9208c2e12391feedb167ce2d292fd1 f6ce300b07d91ac344978d4d1d593b2336f4c275,No,[]
+01efc6199b9208c2e12391feedb167ce2d292fd1,Merge pull request #297 from aman566/pma_scan_bug_fix,5227db2002b37c578a7c3e9231c971c991a697d4 89377504ecf311d685e62258b13d9a10675c01ae,No,[]
+89377504ecf311d685e62258b13d9a10675c01ae,fixed flake8 errors,4b33d47918d155a70d3e4bd12f638c0c21e4c012,No,['lib/http_fuzzer/engine.py']
+4b33d47918d155a70d3e4bd12f638c0c21e4c012,fixed,07e201ffda5db238b5e02f301d0695733a6abe0e,No,['lib/http_fuzzer/engine.py']
+07e201ffda5db238b5e02f301d0695733a6abe0e,bug fixed,ed5cc1b425e881d7feda3ed2a8c0b71215bac3ec,No,"['lib/http_fuzzer/engine.py', 'lib/scan/pma/engine.py']"
+d11c2a381d11731b20d6e9bf875e120cd803a72b,csv fix,de8ddc5b1c23f78e3d9b13ec132124b10f4c9c1e,No,['core/log.py']
+de8ddc5b1c23f78e3d9b13ec132124b10f4c9c1e,Fixed bugs,ed344b06ae57ed92cef062c54e7526ee63c3647c,No,['lib/scan/admin/engine.py']
+ed5cc1b425e881d7feda3ed2a8c0b71215bac3ec,Small fix,e3fd845552b8c6acb327cdd1a36187624c0e3e88,No,['lib/http_fuzzer/engine.py']
+e3fd845552b8c6acb327cdd1a36187624c0e3e88,bug fixed. Now pma_scan will work with both python2 and 3,c0a116e70fe8bf6898e9afc134b9914e5332f5de,No,['lib/http_fuzzer/engine.py']
+b81d5f3491de0fe3658cc9bbd5610869ae321e6a,Fixed bug,c0a116e70fe8bf6898e9afc134b9914e5332f5de,No,"['core/attack.py', 'core/targets.py']"
+f6ce300b07d91ac344978d4d1d593b2336f4c275,Bug Fixed,28877137a0f97adaed77cc73c825f0172a040aa7,No,"['lib/brute/ftp/engine.py', 'lib/brute/http_ntlm/engine.py']"
+51f689b9fb63722429ecd4be1074976078c7bafe,Merge pull request #224 from 0xInfection/dep-fix,83f48fd55fbc256ae930e6d7d0c7f93668ad8a77 4b01d15d4d598ef1d1908e159c86ab866021efb2,No,[]
+83f48fd55fbc256ae930e6d7d0c7f93668ad8a77,Merge pull request #243 from 0xInfection/honeypot-fix,d27ac11ad157791512546ae3b8504af227ac7441 c52bd9630b21e51470e59847aeceb23867eb6c8c,No,[]
+a7f3ad86db9d6d7e9fd4bbf35ff6bd9d0753b7f0,Fixed telnet_brute issue,96c1ed496b7b7fe532cc2a42353308f2f247c959,No,['lib/brute/telnet/engine.py']
+cee4de95e76878ae591e8bfbafb616a027558d89,small fix,c9967ed8a5e566ee97c18da08455f98b048b56a5,No,['lib/scan/port/engine.py']
+bda53e8428f3e2d56c6285d0e3d8e5a7444f8a99,fixed small issues and bugs,eb750ef507f0bb34feae627ae8a7cef08b52c0f2,No,"['core/attack.py', 'lib/http_fuzzer/engine.py', 'lib/payload/wordlists/__init__.py', 'lib/scan/pma/engine.py', 'lib/scan/pma/pma.py']"
+5d03a0d5f6809310a657ff92c22b84c1c69c808f,Changing some fix for better results,948732ffe8c5899ac0777daec1869330596f3fdc,No,['lib/scan/wp_plugin/engine.py']
+52429172ef65d886c342a9de765b83e5be8a2535,version() import fix,fdf8ad3aae0f4bd665a113de52e139c3fc440b08,No,['lib/scan/sender_policy/engine.py']
+0bed521bc7cfd16d61e55a56217feac47d44d123,Fixed all the issues related to dir_scan & wordlists,c8480e44f1bc4473523e86c76232ba0e3592cd96,No,"['lib/brute/wp_xmlrpc/engine.py', 'lib/http_fuzzer/engine.py', 'lib/payload/wordlists/passwords.py', 'lib/payload/wordlists/useragents.py', 'lib/payload/wordlists/usernames.py', 'lib/scan/admin/engine.py', 'lib/scan/cms_detection/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/dir/wordlist.py', 'lib/scan/wp_plugin/engine.py', 'lib/scan/wp_theme/engine.py', 'lib/scan/wp_timthumbs/engine.py', 'lib/vuln/citrix_cve_2019_19781/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+1f3b8bcea14b0d1068a8d4302f5278099da7fc26,fix to remove extra arg causing issues,32942af11a004faf2aa666ceeee4b7b6b734ec32,No,['lib/vuln/citrix_cve_2019_19781/engine.py']
+7fc320e91993515ff4f19f46e3a7383756fd79d6,minor whitespace fixes,573d18f30f9cd0a29af0dd8d33998d4e94e0424a,No,['core/log.py']
+b6ffacd17922f88aa2fd5905046eff3b80ed17b6,small bug fix,b0a7f0f142bd93a74d23e488de5c82c258fe7a70,No,['lib/vuln/citrix_cve_2019_19781/engine.py']
+d6e0cd242a5e50bcabae36410e9c0124d497afc2,Bug fixed in csv export feature,4ad740e954b366017b8184e89a355cc0e16a6283,No,['core/log.py']
+11fa81fcad8ed08c8a3200b500094a4e5c2e227e,Added csv export feature to tool & fixed #250,cfaaa6dab7182d6328f3ced5351df9f1bd3a559b,No,['core/log.py']
+3ba3fbf0ff65fe983886346134bed42dba61bbb3,Fixed issue #246,00e8b2e8d09e541f68137fd04046df02846c5693,No,['lib/vuln/CCS_injection/engine.py']
+c52bd9630b21e51470e59847aeceb23867eb6c8c,"Fixes #242, bugs within the kippo_honeypot module",00e8b2e8d09e541f68137fd04046df02846c5693,No,['lib/payload/scanner/kippo_honeypot/engine.py']
+00e8b2e8d09e541f68137fd04046df02846c5693,Merge pull request #238 from 0xInfection/circdep-fix,4fd34a547342356a7c8eb3442ee4980f13cbca39 0c626625bcbf5f48fcee3c042f133fb26fec94ac,No,[]
+e7995320549435e8596dc9c070a3aa783aa0e8b8,Fix trailing whitespace to keep upto standards,a1033b9e62442b16ef3ac6c3f2a505c829570a89,No,['lib/payload/scanner/header_xss/engine.py']
+a1033b9e62442b16ef3ac6c3f2a505c829570a89,"Fixing #239, further improvements to the module",ea4d7204232abba070c63f10e279be47e4151054,No,['lib/payload/scanner/header_xss/engine.py']
+22fd6a134a70431cf46c0fcc00174bb13f60d317,"Fixes #237, Resolves circular dependency import",ea4d7204232abba070c63f10e279be47e4151054,No,['core/compatible.py']
+4fd34a547342356a7c8eb3442ee4980f13cbca39,Merge pull request #225 from aman566/patch-9,ff0897a70a45659aa9070026f6fc5700f3b26779 3b507101bfa8e9d6e0e1f5952224a85fd9eba3ef,No,[]
+3b507101bfa8e9d6e0e1f5952224a85fd9eba3ef,fixed a small bug,25c085e02ccbb684c16975ae32dbc65cefac4028,No,['lib/vuln/XSS_protection/engine.py']
+4b01d15d4d598ef1d1908e159c86ab866021efb2,Handle index errors correctly,8075baec1656c368d3b717bffed6ff97915598dc,No,['lib/http_fuzzer/engine.py']
+76cd2cea84e4a15a5069b7eb5e99dea1f37f36f5,Removed redundant import and fixed insecurerequestwarning,48a514334f05ae502de6fb67db7c6feca899f582,No,['core/attack.py']
+aa1a39a19a375e36a976ff4f2bb26e201fbe780c,Trial to fix typeerror since email handles the stringio itself,77f826386c4cccc402759ca1b36bc1432cb6557e,No,['lib/http_fuzzer/engine.py']
+d93babaede61eea4cbf24e1f4554eda6a56c6f99,Follow up fix for StringIO unicode error,5b6017ebfa58dccf5f64445d11d251437a5d5158,No,['lib/http_fuzzer/engine.py']
+5b6017ebfa58dccf5f64445d11d251437a5d5158,Fixing urllib2 import error,6bc912f69aa1c79b129997017e0c8d3035d6db8f,No,['lib/brute/http_form/engine.py']
+6bc912f69aa1c79b129997017e0c8d3035d6db8f,Fixes #222 deprecated libraries bug,68b0a7fd3ddf9c556b6b9fd75568db6ae20d6a1e,No,['lib/http_fuzzer/engine.py']
+68b0a7fd3ddf9c556b6b9fd75568db6ae20d6a1e,Fixes #220 missing parenthesis bug,e86fbbc36402c3579a3b4eaac7f6e1b33701f7f0,No,['lib/payload/scanner/header_blind_sqli/engine.py']
+e86fbbc36402c3579a3b4eaac7f6e1b33701f7f0,Fixes #223 inconsistent usage of urllib(2),ea4d7204232abba070c63f10e279be47e4151054,No,['lib/brute/http_form/engine.py']
+49a8a11625bb53567700c391f5c184d1b093ab21,Grammatical correction,30a9a0c3b3fca90935111c4f9e63bf1e9e88eed1,No,['lib/language/messages_zh-cn.py']
+ea4d7204232abba070c63f10e279be47e4151054,Merge pull request #212 from aman566/patch-6,30a9a0c3b3fca90935111c4f9e63bf1e9e88eed1 a5167dffbeffc504a33d39bf50e4a447963cae17,No,[]
+30a9a0c3b3fca90935111c4f9e63bf1e9e88eed1,Merge pull request #191 from mzfr/target-bug,a6cc6ebc5e9e85dab54c98a434c4319eace38993 0a90c56d9eeb1d74d1182f69295ebb3432ce6cf6,No,[]
+a6cc6ebc5e9e85dab54c98a434c4319eace38993,Merge pull request #213 from aman566/patch-7,0acb2fe11e5cbd66b90d8769ccf4df73f583d062 aad4749f3c0473cf3a0fa7495d2c9be9631a89d1,No,[]
+aad4749f3c0473cf3a0fa7495d2c9be9631a89d1,Fixed typo,0acb2fe11e5cbd66b90d8769ccf4df73f583d062,No,['lib/payload/password/generator/readme.md']
+0acb2fe11e5cbd66b90d8769ccf4df73f583d062,Merge pull request #207 from aman566/patch-1,87e189efeae974267592005d7f5ca0e81507a0c4 f09e7b906933afc8d5a7aa144d2878e6b3da3320,No,[]
+b26fb527409a221b096de8be93446df2f78ac6fe,FIxed some typos,87e189efeae974267592005d7f5ca0e81507a0c4,No,['readme.md']
+a32a950540e1650c954903420b45359e78b28a84,typo/spelling fixes in messages_en,7482fb99d45d522a0c7bd494d7d04ee8beb2dfd7,No,['lib/language/messages_en.py']
+8f1e6a1de87313a5d27580e97e0e67f5c74e5205,Merge pull request #203 from shaddygarg/issue202,7482fb99d45d522a0c7bd494d7d04ee8beb2dfd7 2373d17b3c9574a4976c347a8deea5eda8c801a6,No,[]
+2373d17b3c9574a4976c347a8deea5eda8c801a6,Fixes Issue #202,7482fb99d45d522a0c7bd494d7d04ee8beb2dfd7,No,['lib/scan/subdomain/engine.py']
+7482fb99d45d522a0c7bd494d7d04ee8beb2dfd7,Fixes #201 viewdns_reverse_ip_lookup_scan module bug,adf2cd777df0ff398b37826a63ea9681ba26686f,No,['lib/scan/viewdns_reverse_ip_lookup/engine.py']
+f3a4362568c5b4ff8f79ebe7f9f6832f49c60af6,Updated travis.yml to remove erroring 3.4,9b9ee3e4a237b13550b1cbd0bb3ad668402072fc,No,['.travis.yml']
+8e72d71c86964d1803517b23fa63dbaef2f799ab,Fix typo in host json report,723fc8258b68caccfba06332ee358a94804fd6c5,No,['database/db.py']
+8b0fe5cbfc532d8be9ebb310a2e4b4ea9041a9d4,fix,cbd8e6a6545be265f29ae910c76ed8c519ca075e,No,['Dockerfile']
+cbd8e6a6545be265f29ae910c76ed8c519ca075e,docker error fix #188,85cbaab94415c8f994250d2f3d2ddb8394853f4d,No,"['Dockerfile', 'requirements.txt']"
+0a90c56d9eeb1d74d1182f69295ebb3432ce6cf6,Fix regex for proper target recognition,85cbaab94415c8f994250d2f3d2ddb8394853f4d,No,['core/targets.py']
+e06c4e45041d9f174e1eae28bd6a234ebdbe2689,Codacy Fixes,522ff00d41be69a6734a80ebb21cb9cb6eaa0290,No,"['database/db.py', 'lib/payload/scanner/service/engine.py']"
+522ff00d41be69a6734a80ebb21cb9cb6eaa0290,Fixes,3f6bf9194600e9666df987e88eb3d5a1ed735d82 ea7a37b5931827c94ec3bef4bebffeef4d202d7c,No,[]
+3f6bf9194600e9666df987e88eb3d5a1ed735d82,Update Fixes,53fe07c909f0097c224bb108ebe7b7f45a38e873 a6ae0ec0b2706312cf7cf00e5aaca0ed4b3943d8,No,[]
+53fe07c909f0097c224bb108ebe7b7f45a38e873,Fixes proposed,61ef075251e40cd8d232d1f77c182ca99b235414,No,"['core/update.py', 'database/db.py', 'lib/payload/scanner/kippo_honeypot/engine.py']"
+d2c24d9d49f4676d0b522dbb00853babd176213b,Fixes,560eb846f0013fa920e56eceb8e2b8918119edf4,No,"['core/args_loader.py', 'core/update.py', 'database/db.py']"
+560eb846f0013fa920e56eceb8e2b8918119edf4,Fixes,b2037cc443985cbe61686adad30f9c0bf0fa5d90,No,"['database/models.py', 'lib/scan/admin/engine.py']"
+c688521a23cff6da6c61d3e96cf01feeb45de150,Travis fix,5972b9d7d29aed205bab1990aa8571a1265ac062,No,['database/db.py']
+a03847951e83b45eae708ccd4767866644c4e864,codacy fixes for Header Based XSS Injection,f3bc16eb31e8213b7c5437ad6b0acda3a9a3ec0c,No,['lib/payload/scanner/header_xss/engine.py']
+cd84d961f6309df06ccd52d013c30b5a300309d0,py3DNS requirements.txt fix,a55b7f02dcc1dc88487678eee79cedb5fa5f377e,No,['requirements.txt']
+2b27e45ff5266f9c47366ce7654bcdfd9b4c23d1,codacy fix,4e87ea1a932a1d680131ae12624948bada6abe11,No,['lib/payload/scanner/kippo_honeypot/engine.py']
+4e87ea1a932a1d680131ae12624948bada6abe11,Added Readme and general fixes in kippo honeypot detect,b468d514744a6f39b2c392030fefcb92eae05151,No,"['lib/payload/scanner/kippo_honeypot/engine.py', 'lib/payload/scanner/kippo_honeypot/readme.md']"
+24ff213d0b4661e84dc9609a842ed8f486e06571,Fix issue #172,f5dc4c2db43531ded5c2a79d114bb54d69d1b692,No,['lib/http_fuzzer/engine.py']
+2d8901e1c1cb650134996a461eaff3cf586891e2,simple fix #172,c2b709b07219c5a58fdd52e20b1963c1ef747a96,No,['lib/http_fuzzer/engine.py']
+c2b709b07219c5a58fdd52e20b1963c1ef747a96,modify recv_all - simple fix,b95e662baba223a9c39cb2ccc92f13271766a55a,No,['lib/payload/scanner/ics_honeypot/ics.py']
+a0166d7adecc6243fa4bd805164c1a8efdd8adb2,Solve issue#165 (#167),8ce586894b38352d2d24a4f1d1a68446acb9b00e,No,"['core/log.py', 'database/db.py', 'lib/language/messages_en.py']"
+a3721e2a7fa6b9121aaab4167a11e2b5736fd610,simple fix,d76f264dcd5efb29e30cade76c282ffc209ba44d,No,"['web/static/css/introjs-nassim.css', 'web/static/index.html']"
+d76f264dcd5efb29e30cade76c282ffc209ba44d,fix js style,c863b1e68d5ab36960663593e9fdf46331715dd5,No,['web/static/js/main.js']
+596e1ba2a47e5df84ebd9a8a6c2d81105c15bd7a,Fix for Long Startup Time,2506aa3efa898797c955de42bc6813dbf3c5f802,No,['core/config.py']
+2506aa3efa898797c955de42bc6813dbf3c5f802,bug fixed #160,a91f9769402ae6cabc681f648f58178b090d9209,No,['Dockerfile']
+a91f9769402ae6cabc681f648f58178b090d9209,fix #162,3b19c5d783beca08fd52b4b536a670761b5de164,No,['lib/brute/ssh/engine.py']
+3b19c5d783beca08fd52b4b536a670761b5de164,simple fix,97f7f64a34788900ba7d9e237280194b46bc1479,No,['lib/brute/ssh/engine.py']
+97f7f64a34788900ba7d9e237280194b46bc1479,simple fix,26778c83d936625bbfb09790cea6b21ae77b0635,No,"['core/compatible.py', 'lib/brute/ssh/engine.py']"
+26778c83d936625bbfb09790cea6b21ae77b0635,Bug Fix setup.py (#159),be2a6b962cec51c391679c5060fa624a79a69d2b,No,"['requirements.txt', 'setup.py']"
+be2a6b962cec51c391679c5060fa624a79a69d2b,simple fix,5f9a4464d977244a6c5152f2f546c89bbe00eb31,No,['lib/payload/shellcode/readme.md']
+95648f8259cc96f9cd86b4ccfb4d37e39609f8ea,summary report fix,97f5a181942b2c9a11ab2df9824d392a7d7cbf13,No,"['core/log.py', 'lib/language/messages_en.py']"
+97f5a181942b2c9a11ab2df9824d392a7d7cbf13,minor fix - codacy,2b8057656a09412924404c93b274336f9e81967c,No,"['core/alert.py', 'core/log.py']"
+5ceba24fdc121c1158f0a2109d8146c1012217fb,Error fix due to NoneType,ffd7ecfc951e478aad00732bed3c4730b802a1a6,No,"['lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/transforms/admin_scan.py', 'lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/transforms/pma_scan.py']"
+ffd7ecfc951e478aad00732bed3c4730b802a1a6,Error fix due to NoneType,2c4b0f8858ba7b3513f35172ca835484d1db5efb,No,"['lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/transforms/admin_scan.py', 'lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/transforms/pma_scan.py', 'lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/transforms/port_scan.py']"
+14b78347698426a2e74bf57c13d389c875b33dc3,Port Scan transform - Error with imports,77a06d1749bef75d51a1347fce5a3acfe734ef7c,No,"['core/attack.py', 'lib/tools/nettacker-transform/.mrbob.ini', 'lib/tools/nettacker-transform/src/nettacker-transform/transforms/common/entities.py', 'lib/tools/nettacker_transforms/.canari', 'lib/tools/nettacker_transforms/.mrbob.ini', 'lib/tools/nettacker_transforms/MANIFEST.in', 'lib/tools/nettacker_transforms/README', 'lib/tools/nettacker_transforms/setup.py', 'lib/tools/nettacker_transforms/src/__init__.py', 'lib/tools/nettacker_transforms/src/canari.conf', 'lib/tools/nettacker_transforms/src/nettacker_transforms.conf', 'lib/tools/nettacker_transforms/src/nettacker_transforms.mtz', 'lib/tools/nettacker_transforms/src/nettacker_transforms/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/etc/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/etc/nettacker_transforms.conf', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/external/README', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/external/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/images/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/maltego/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/resources/maltego/entities.mtz', 'lib/tools/nettacker_transforms/src/nettacker_transforms/transforms/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/transforms/common/__init__.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/transforms/common/entities.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/transforms/helloworld.py', 'lib/tools/nettacker_transforms/src/nettacker_transforms/transforms/port_scan.py']"
+2ec2f358e382563a5b9d83eeb0ad0d4272f088ce,Added Xdebug vuln module and added service scanners signatures (#151),d4be1ca9215f7f9ba4bebcc61a64c3bc22b2accd,No,"['core/attack.py', 'lib/payload/scanner/service/engine.py', 'lib/vuln/xdebug_rce/__init__.py', 'lib/vuln/xdebug_rce/engine.py', 'requirements.txt']"
+64fca942df521225a4a82e13cf3dcb539c348964,remove xdebug vuln module,0f5fd4b0acdd5ae88e37e2c57155af4c143cbf66,No,"['lib/vuln/xdebug_remote_rce/__init__.py', 'lib/vuln/xdebug_remote_rce/engine.py']"
+0f5fd4b0acdd5ae88e37e2c57155af4c143cbf66,simple fix,a23fba1147fb26c17bf59deaee6724751ae1200b,No,['lib/payload/scanner/service/engine.py']
+a23fba1147fb26c17bf59deaee6724751ae1200b,"simple fixes, docs template",984ca04d3b4b8688845e9991c0c83b2e365fadc2,No,['lib/payload/scanner/service/engine.py']
+7084efd82205276408322512ebdd4904fcc0418b,simple fix,ee9265fcf96f80c0cf84a987eb1ba13916fe298e,No,['lib/http_fuzzer/engine.py']
+ee9265fcf96f80c0cf84a987eb1ba13916fe298e,fix exception type,13873129b1b9096541bfaa74156f2464dd9039a3,No,['lib/http_fuzzer/engine.py']
+13873129b1b9096541bfaa74156f2464dd9039a3,"optimize http fuzzer, bug fixed",d3d13c8a5936ec2da6897cdeb01ef08a38ca7195,No,"['core/targets.py', 'lib/http_fuzzer/engine.py', 'lib/scan/pma/engine.py']"
+8dedf478d3c5c313e6914a50c7e09692e66dcf1c,Xdebug Remote Rce vulnerability,c2eb79e12912f73eff365d69bf516835002277e2,No,"['core/attack.py', 'lib/vuln/xdebug_remote_rce/__init__.py', 'lib/vuln/xdebug_remote_rce/engine.py']"
+c2eb79e12912f73eff365d69bf516835002277e2,Travis Fix for Py3DNS,bf8370d3dcb3fce51580abe9e8941b214d9879d6,No,['requirements.txt']
+bf8370d3dcb3fce51580abe9e8941b214d9879d6,Updated Pyspf lib for travis fix,ab2c4e822f8608b8d2046655d459a64c9e8b7006,No,['requirements.txt']
+7314f8373713b61192f0b1b41535a9600112a3ed,Codacy Fix,d9272e4f564df7e0dafbcf40266512834c1773a5,No,['lib/payload/scanner/service/engine.py']
+e0a39ebe586f529d2a95ead633de5a96e8eaba4c,Issue Fix,9b117c1980851ca31bd187459f5beb52d656ff20,No,['lib/payload/scanner/service/engine.py']
+9b117c1980851ca31bd187459f5beb52d656ff20,Issue Fix,85ef2085a04b1bf2ad581caa3ac13f216f0c7d43,No,['lib/payload/scanner/service/engine.py']
+fdd53b98b409e2aa6e1d69faf655ae0d7c300b77,Socket Errors resolved Now going for Dictionary of data for Services,9e65f936b92b73f2dae67ab80e240214dd379b7f,No,['lib/payload/scanner/service/engine2.py']
+9e65f936b92b73f2dae67ab80e240214dd379b7f,Socket Errors resolved Now going for Dictionary of data for Services,15a3324a8c69c784ab828d7a74931d8601788e64,No,"['lib/payload/scanner/service/engine.py', 'lib/payload/scanner/service/engine2.py']"
+15a3324a8c69c784ab828d7a74931d8601788e64,Error Resolving,20eede2213eec88088f47741d842dd59a10228c7,No,['test.py']
+20eede2213eec88088f47741d842dd59a10228c7,Error Resolving,45fc989ff4fddc27c52cd5e9abbeb77bf096f6c5,No,"['lib/payload/scanner/service/engine.py', 'test.py']"
+5fb93af95f391eee1438f00fcc62f47512fd28e3,Correct the function call in case of no event found,6e5a5126153f11c78387080c70d6f97653412f75,No,['lib/http_fuzzer/engine.py']
+354e4f12c533325fcfee434abd50243f42b26782,Solve codacy issues,9390e6654d42f8f0cedfcdc4bfecca846983fa55,No,"['lib/http_fuzzer/engine.py', 'lib/scan/pma/engine.py']"
+45fc989ff4fddc27c52cd5e9abbeb77bf096f6c5,SSH fix final,73b4d6d481acbc8b9e856957c1675ae1678afbe9,No,['lib/payload/scanner/service/engine.py']
+df354e061fd57d96d1f383a89df4637075e33932,Merge pull request #146 from shaddygarg/Issue#111,472d17afb58ce0aa3ae6313c38751cef3423bb4e 9fc0b69dfddce461ab3cb4169542b0f9fc6717d5,No,[]
+9fc0b69dfddce461ab3cb4169542b0f9fc6717d5,Resolve Issue #111,472d17afb58ce0aa3ae6313c38751cef3423bb4e,No,['lib/scan/wappalyzer/engine.py']
+65b54db3d3d754725cfcd9df354feec15b1bda72,Resolved issue #141 and #139 (#144),5a6dd1a862fce71693196966f6dd1f6d1caff9fa,No,"['core/attack.py', 'requirements.txt']"
+811304f94c0901a060bc345b2e546299fa4e1eef,Resolved ipaddr not found issue,26b61124ae479723ba32bee0fa129012146cea08,No,['requirements.txt']
+26b61124ae479723ba32bee0fa129012146cea08,Resolved issue for Insecure Requests Warning message,5a6dd1a862fce71693196966f6dd1f6d1caff9fa,No,['core/attack.py']
+b1d220f9587dffb316b93a261927c20f507a2c27,codacy fixes,177fcd8dbb5f7c598dde8aac559db8f175a86af4,No,['lib/scan/joomla_user_enum/engine.py']
+3d3f2f707aec730831c7d389dc16ea05d4c21241,grammatical fix,42a8a4f3c5d4a80945157a6cb4a7b83d6ef7c8e1,No,['PULL_REQUEST_TEMPLATE.md']
+1f5fb70452d5e250628d18a03be461d21299e736,temporary fix for #124,af0fbb1bc78f116654af150fe7573ab68a6c8aa0,No,['.travis.yml']
+dcd2ef9a1e7c1b7a6dae025e087aa57401709de6,bug fix #94,3198a5e27635f029238f234da9ed263a37bd15d6,No,['lib/scan/wappalyzer/engine.py']
+bd6e81066d432a51569735874be4539114c58d9a,Merge pull request #112 from VictorSuraj/patch-3,10b50aceddc3c58b5c71516a5167a9d3973ad02d 1f92e6d20fae0388f68e8b88467267d4e56ed8bd,No,[]
+1f92e6d20fae0388f68e8b88467267d4e56ed8bd,"fix condition to standard, remove unnecessary if",bd0768b3102763ebd6c4d14b7232beca557317a4,No,['lib/scan/port/engine.py']
+06309c90618a5e83a07739a00a42aa674a938299,PEP8 Fix,f442868753fca88e34d34a655a9269bd12e9768e,No,['lib/scan/port/engine.py']
+10b50aceddc3c58b5c71516a5167a9d3973ad02d,Merge pull request #110 from VictorSuraj/patch-1,1d3835e8c52c21fe1c6cdcf614f0d00c0d2d1f56 f433ac23d3acb56ddb49e891d63825d171458404,No,[]
+2ec76d91035d2d9c435cf827c7acfe3c0ed7faa4,bug fixed in port_scan STEALTH,75b7d39630b4074c660aa2719037ccced2aa0ba0,No,['lib/scan/port/engine.py']
+f433ac23d3acb56ddb49e891d63825d171458404,Now http://website.com  as well as http://website.com/  both are recognized by nettacker icorrectoly.,75b7d39630b4074c660aa2719037ccced2aa0ba0,No,['core/targets.py']
+75b7d39630b4074c660aa2719037ccced2aa0ba0,bug fixed - kill session and expire the cookie,91e2d634cae2c8c9b8f363251069f840d9545422,No,['api/engine.py']
+33f17ab7bdbab1511bbf7cb7ee7fb5ba186ed4a3,simple fix,ea127c93b6634ea36fdebd2028c273f17a44882b,No,"['core/args_loader.py', 'core/wizard.py', 'lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/engine.py']"
+ea127c93b6634ea36fdebd2028c273f17a44882b,PEP8 fix and remvoe un-used in English,edc5affc7a9b11cd0024919f10eaa4fcc903ba43,No,['lib/language/messages_en.py']
+edc5affc7a9b11cd0024919f10eaa4fcc903ba43,fix farsi,6e3439be042008ddb7b9ab74463c383c99b54209,No,['lib/language/messages_fa.py']
+7c15cf7c7a17f491252c7ca0208bbb024ca37071,Simple bug fixed,66e410398a467b2c09740fe2cda9934f9f7e6fec,No,"['api/api_core.py', 'core/args_loader.py']"
+a7ca72b148f8190e7fdb3c3935f16771dccbe59b,fix exception issues - code imrpovement,a627aa300f7c1e4c81c89b1c4492bb52bac988f0,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/vuln/CCS_injection/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+a627aa300f7c1e4c81c89b1c4492bb52bac988f0,fix missing module,a70a5a1bed92eaa85f49e5632b9ff42672c46a3a,No,['.travis.yml']
+5b2db921e6a6b8aeec12aeae509d6e5c0729993c,fix back link,48d349973680390b941b2cfb8f62a0590fa93fbc,No,['readme.md']
+fec024d0d1e2eb1097b494aaef505194e84f43f2,simple fix,f19ec2cb8eedeab13a13858f0a144296d8d903c2,No,['lib/vuln/heartbleed/engine.py']
+7980640ce3f139720ee2214b0cf0ab334a175f80,Merge pull request #107 from pradeepjairamani/patch-1,7c31cdd7e5e817031d317fa29e01409fccca7c19 05738a2de34e432f3644ca94218d22a6460b4cd3,No,[]
+7c31cdd7e5e817031d317fa29e01409fccca7c19,Merge pull request #104 from shaddygarg/Issue#103,5475deb0a9ece69d60ecdc1b66d1b9eafffff57a 62be31d9d51e144f29abb06a068878a18e045188,No,[]
+4da5000f4988dbf278e33dac77a753e0aebadc85,Resolve Issue #103,f38765f1025c6ff53c97628505b8875b809ac517,No,"['api/api_core.py', 'core/config.py']"
+38157cb6ec67a660fc5ee6fe113b73467082e322,Fixes,2f2b065dc21335a82f41d2db12f970a33203ec38,No,['core/attack.py']
+cfbf5bd93cd328235f5d5129b7b9098fd04af970,Fixes,3361fc67df2428e96e69e9d5e963e89556d32aaf,No,"['lib/scan/wp_plugin/wp_plugins.py', 'lib/scan/wp_plugin/wp_plugins_small.py']"
+a6719cbeeeb003d163015a79ce7a9559d58b129f,Fix,5ddd7dec60ac43c8c3cc0e27f0e7fa617664e92b,No,['lib/vuln/ProFTPd_integer_overflow/engine.py']
+6a0c1bc33122d4ee17ef7f6ea01450b07b2929a4,fixes,a96dc0e9d0a9b04c401a7902a836d73fe0ced88b,No,"['core/attack.py', 'lib/scan/joomla_version/engine.py']"
+6dfe27ca4a74c364d619c740f63847e2d7249855,Resolved Bugs in Password List Generator,21dfa36923780145949abfbea1682ce59b817f34,No,['lib/payload/password_generator/engine.py']
+21dfa36923780145949abfbea1682ce59b817f34,Resolved Bugs in Password List Generator,08d483e6fb609bbaf80fb6a11acde536fe020fa6,No,['lib/payload/password_generator/readme.md']
+08d483e6fb609bbaf80fb6a11acde536fe020fa6,PEP8 + Removed Print + generate() issue solve,7a296363948553c985ccfce63cb7a9bdad3a250b,No,"['lib/payload/password_generator/__init__.py', 'lib/payload/password_generator/engine.py', 'lib/payload/password_generator/readme.md', 'lib/payload/password_list_generator.py']"
+85015fae1f286c3c9859747758299ca326f68cde,solve issue #69,5e7394006549d495abc17d013878a2b1b263f8c5,No,['lib/brute/http_form/engine.py']
+b0b4281f27a60d9417a189c83493f9d02e2f2924,fixes,023c969d8b3365260015b413aaaabd03b35b630f,No,['lib/vuln/server_version/engine.py']
+5e7394006549d495abc17d013878a2b1b263f8c5,Merge pull request #92 from shaddygarg/Fix-91,b567330e5c37edae99750a474cf72b5c41ea6d40 20d73a8bf14a7dac2eabce5e2b7ec380e905c4aa,No,[]
+20d73a8bf14a7dac2eabce5e2b7ec380e905c4aa,Fix #91,b567330e5c37edae99750a474cf72b5c41ea6d40,No,['Dockerfile']
+ec6661f2290c267a15ea2d0c8e0044710be1abdb,Minor UI bug fixes,f83c95d16aae8eeb6c1139bc16c6b1d3bbbd82bc,No,"['api/__database.py', 'api/api_core.py', 'web/static/index.html', 'web/static/js/main.js']"
+30c02dcc1ceac86f5a6e3ab8937ed0ddde4f987a,Minor Fixes in WP_theme_scan,f74f75a26eb75565949da95b90052765867d0e01,No,"['lib/scan/wp_theme/engine.py', 'lib/scan/wp_theme/small_themes.py']"
+f74f75a26eb75565949da95b90052765867d0e01,Minor Fixes,04854c18ef04aead136c0a7f0a64fd5168a92c95,No,['lib/vuln/content_security_policy/engine.py']
+ad7bbaa4db204d64a0d5c8cac59e068186e14859,Merge pull request #84 from pradeepjairamani/patch-1,7d58d0ad92d514c1b266105fa3e604dbe20fb729 e04657355d1ef77e346f26448c4a521875b99c02,No,[]
+7d58d0ad92d514c1b266105fa3e604dbe20fb729,fixation for #83,db9ca98852da2c90cd1c869dfc4787b29213ccda,No,['lib/scan/port/engine.py']
+e0d9558c8ec6b1edfd91bd8afcfe13ae71fa9946,Fix minor web UI bugs,db9ca98852da2c90cd1c869dfc4787b29213ccda,No,"['web/static/css/bootstrap.min.css', 'web/static/css/style.css']"
+db9ca98852da2c90cd1c869dfc4787b29213ccda,simple bug fixed in port_scan stealth mode,7254a096192ff0d9069f88b7c52912c12f3a3729,No,['lib/scan/port/engine.py']
+7254a096192ff0d9069f88b7c52912c12f3a3729,simple bug fixed in HTTP target type,c7151e3d71e431cdc1df8bcdab8394718e92138e,No,['core/targets.py']
+c7151e3d71e431cdc1df8bcdab8394718e92138e,simple fix #75,ffa149086ced35a0d4dbf8952df5d8e6b4ed02fa,No,"['api/api_core.py', 'core/args_loader.py']"
+dd5fab0ba4e4a7e6602f5976d53ce7d911d8ed23,Merge pull request #78 from shaddygarg/Issue#73,c6eb7583735bf9a51c979d4137c0c4132050a0a3 6ab975034f3d451408aab2117309e47f2e0a871f,No,[]
+6ab975034f3d451408aab2117309e47f2e0a871f,Merge branch 'master' into Issue#73,c81569a7c01412fc94d4171a84cf0f960c456953 c6eb7583735bf9a51c979d4137c0c4132050a0a3,No,[]
+fc52963524af454511aabd065929cbdc790d9181,Fix for the connection error,826fd125f69d282245690150d2ff017f4b5c0220,No,"['lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/engine.py']"
+c81569a7c01412fc94d4171a84cf0f960c456953,Fixes #74,ae2aade673193cd6471a03818d20e1853fd2359b,No,['core/targets.py']
+ae2aade673193cd6471a03818d20e1853fd2359b,Fix error in http_basic_auth module,5d82911a772f8ddcacb96546c4c7a4682bd09999,No,['lib/brute/http_basic_auth/engine.py']
+b26414a0516e08408f3970c6b4de45da8057dd61,final PEP8 Fixes,7c749b2a74ee98fa0b3a361a26d5bcf9cb0216cd,No,"['core/load_modules.py', 'lib/argparse/v2/argparse.py', 'lib/argparse/v3/argparse.py', 'lib/brute/ftp/engine.py', 'lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/engine.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/jit_circle_v1/engine.py', 'lib/icmp/engine.py', 'lib/language/messages_en.py', 'lib/scan/admin/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/icmp/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/port/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/scan/wappalyzer/engine.py', 'lib/vuln/Bftpd_double_free/engine.py', 'lib/vuln/Bftpd_memory_leak/engine.py', 'lib/vuln/Bftpd_parsecmd_overflow/engine.py', 'lib/vuln/Bftpd_remote_dos/engine.py', 'lib/vuln/CCS_injection/engine.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/engine.py', 'lib/vuln/ProFTPd_cpu_consumption/engine.py', 'lib/vuln/ProFTPd_directory_traversal/engine.py', 'lib/vuln/ProFTPd_exec_arbitary/engine.py', 'lib/vuln/heartbleed/engine.py', 'lib/vuln/self_signed_certificate/engine.py', 'lib/vuln/ssl_certificate_expired/engine.py', 'lib/vuln/weak_signature_algorithm/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py', 'scripts/__travis_test__.py']"
+7c749b2a74ee98fa0b3a361a26d5bcf9cb0216cd,PEP8 fixes,5d82911a772f8ddcacb96546c4c7a4682bd09999,No,"['api/engine.py', 'setup.py']"
+5d82911a772f8ddcacb96546c4c7a4682bd09999,bug fixed in Core and API after changing language lib structure,5ab8fa505d344e853458872e8e2d2b1361f83400,No,"['api/engine.py', 'core/load_modules.py']"
+5ab8fa505d344e853458872e8e2d2b1361f83400,Merge pull request #71 from shaddygarg/Issue#69,e62c1a750cf8964dfe5b1717e02af284bf5be1de 0be459ea02d3686f0bbd2ddbbdcb22e9a83eab54,No,[]
+0be459ea02d3686f0bbd2ddbbdcb22e9a83eab54,Merge branch 'master' into Issue#69,da781eec901fcca0ed8616fbaa4333faeff92d25 e62c1a750cf8964dfe5b1717e02af284bf5be1de,No,[]
+688082ee6da301ed6ba40850e17d35e52141b7a6,Lang fix,81281c810ea1ca67b4a9b0e3d79f24fc6948e087,No,"['api/__database.py', 'api/api_core.py', 'api/engine.py', 'core/args_loader.py', 'core/attack.py', 'core/compatible.py', 'core/ip.py', 'core/load_modules.py', 'core/log.py', 'core/parse.py', 'core/targets.py', 'core/update.py', 'core/wizard.py', 'lib/argparse/__init__.py', 'lib/brute/ftp/engine.py', 'lib/brute/http_basic_auth/engine.py', 'lib/brute/http_form/engine.py', 'lib/brute/http_ntlm/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/brute/telnet/engine.py', 'lib/graph/d3_tree_v1/engine.py', 'lib/graph/jit_circle_v1/engine.py', 'lib/language/messages_en.py', 'lib/scan/admin/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/icmp/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/port/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/scan/wappalyzer/engine.py', 'lib/vuln/Bftpd_double_free/engine.py', 'lib/vuln/Bftpd_memory_leak/engine.py', 'lib/vuln/Bftpd_parsecmd_overflow/engine.py', 'lib/vuln/Bftpd_remote_dos/engine.py', 'lib/vuln/CCS_injection/engine.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/engine.py', 'lib/vuln/ProFTPd_cpu_consumption/engine.py', 'lib/vuln/ProFTPd_directory_traversal/engine.py', 'lib/vuln/ProFTPd_exec_arbitary/engine.py', 'lib/vuln/heartbleed/engine.py', 'lib/vuln/self_signed_certificate/engine.py', 'lib/vuln/ssl_certificate_expired/engine.py', 'lib/vuln/weak_signature_algorithm/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+da781eec901fcca0ed8616fbaa4333faeff92d25,Correct message to include correct target,947dcaf28ac4125d9568872808a7d7c932fdfbd0,No,['lib/brute/http_form/engine.py']
+7f3adf9a06af5464f307b576cd5d1874042bb676,Fixes issue #69,81281c810ea1ca67b4a9b0e3d79f24fc6948e087,No,['lib/brute/http_form/engine.py']
+569ba562a72a00a1bf244314848422c632952d59,fix message id after conflicts,6d08d6004b32c13e441ebfc75be4d30cd9e1bea0,No,['lib/scan/wappalyzer/engine.py']
+d8a7621565a943e3840cca2ee1bef62064dd8918,Merge pull request #63 from shaddygarg/Issue#62,457467cde14e53aaf6522152237484a0a9e8acfc 5f4159bf03c557e5d49c2400f2fa9d2218ee9dc1,No,[]
+f32a91d1811efbf6c9b331b077e73901a6ed3bf7,Stealth flag issue fix,2db7a51a8c659766e9c650a83f4da98548958a3a,No,['lib/scan/port/engine.py']
+2db7a51a8c659766e9c650a83f4da98548958a3a,Port Scan Issue Resolved,e5b52e3ce811d44f8c5a44e21c3144e831d91c08,No,['lib/scan/port/engine.py']
+e5b52e3ce811d44f8c5a44e21c3144e831d91c08,PEP8 Fixes,4333360145069cf6a2cb737241c28cee13874546,No,"['lib/vuln/Bftpd_double_free/engine.py', 'lib/vuln/Bftpd_memory_leak/engine.py', 'lib/vuln/Bftpd_parsecmd_overflow/engine.py', 'lib/vuln/Bftpd_remote_dos/engine.py', 'lib/vuln/ProFTPd_bypass_sqli_protection/engine.py', 'lib/vuln/ProFTPd_cpu_consumption/engine.py', 'lib/vuln/ProFTPd_directory_traversal/engine.py', 'lib/vuln/ProFTPd_exec_arbitary/engine.py']"
+837d30d7d04ffd79175fa0bbd1b3c979402d9b57,Merge pull request #55 from Tikam02/patch-1,29a2959caa2e217e2c6671e0256009fb0da9559c 9006ebb43d2db457921683dfd61c78b2765964ba,No,[]
+6c16046a878a2b7de7049e7c6648c6688af47ea4,fix webui,de675ff4712c40a0128f0f47941f60d8794165ee,No,['web/static/js/main.js']
+7d911b038ffae8cd3a5cf964dda1c81303206752,Merge pull request #50 from shaddygarg/Issue#48,3fdcff86038d5ff36fa60fbfac9bdc6e95892819 7a538d17dcbb45a1cc7eb3aa47aa0c2e583ce109,No,[]
+7a538d17dcbb45a1cc7eb3aa47aa0c2e583ce109,Fixes issue #48,3fdcff86038d5ff36fa60fbfac9bdc6e95892819,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/port/engine.py', 'lib/scan/subdomain/engine.py', 'lib/vuln/heartbleed/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+9e2b55533e30339a9fd7e4980e6e45ab42f2328d,simple fix for #47,34683eabbf1b5ce7f49f0d15f1207b715e64e79d,No,['lib/scan/icmp/engine.py']
+6cb6b7b10794e1d129d73ee397983b462131adcc,Fixes the multiple break issue,50bf560fd15eb008e99a525b6c952bb537de9d6a,No,['lib/scan/pma/engine.py']
+50bf560fd15eb008e99a525b6c952bb537de9d6a,Fix issue of break statements,d7e3b991adb75b4b7648c097c8832fa852276ab4,No,['lib/scan/pma/engine.py']
+066e904b0258b26eaf0a710fab2845d879b41b64,bug fixed #46,51e0b383c8992212901ba991f310510505127a38,No,['core/wizard.py']
+d7e3b991adb75b4b7648c097c8832fa852276ab4,Fix issue of multiple break statements in pma_scan,809b9a5b138e798ee6f146fa6e34bca3629266a8,No,['lib/scan/pma/engine.py']
+809b9a5b138e798ee6f146fa6e34bca3629266a8,Fixes multiple import issue in pma_scan,51e0b383c8992212901ba991f310510505127a38,No,['lib/scan/pma/engine.py']
+69ca153b9d2b3e2dc9a3fdabaa2404fa2bb0d719,bug fixed,9c199e917e526724800a92d3ee680fc27f387d98,No,"['lib/scan/dir/engine.py', 'lib/scan/pma/engine.py']"
+0c9147d248a1bf747d0ea5470a36c8455b058942,bugs fixed,9157568d448e3b57afce95b9f8031f3d42118ba7,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/port/engine.py', 'lib/vuln/wordpress_dos_cve_2018_6389/engine.py']"
+1c56f5cc5ba9b91cc073cb38519180e9951d4aa8,bug fixed in ftp_brute,369c2737cce50bd35d2dde6c0e5a0d7dbfc0176a,No,['lib/brute/ftp/engine.py']
+4b919bba79b0dee6245e055e27e890c970ccc6d2,PEP8 fix,9b178fe902fceaa056bb48410584dfea46a23eef,No,['lib/scan/port/engine.py']
+2c468d9a26a31cc9569a5ae625bdd37a6a1a0db1,fix PEP8,5d31039d12432483a0742f56c51579453c75d397,No,['core/log.py']
+5d31039d12432483a0742f56c51579453c75d397,simple fix,7aecaae8ee4438b83cd1368840e7c2675a9c923d,No,['core/targets.py']
+7aecaae8ee4438b83cd1368840e7c2675a9c923d,simple bug fixed -s switch,98d2b1ac557e464b7eb3e12b19e6e1adde38799b,No,['core/targets.py']
+98d2b1ac557e464b7eb3e12b19e6e1adde38799b,small bug fixed for submit unicodes in db python2,ee4ac33fb2443827d66ceaf2fbe16686d9e5d754,No,['api/__database.py']
+ee4ac33fb2443827d66ceaf2fbe16686d9e5d754,Merge pull request #37 from ravindra1307/patch-1,61c602b04b16c45345580141c5b93af383a4777f c19fc058e7f5b72b912f55380b8112f79b33f062,No,[]
+88dbfd0709caf4a6154f97d3dec4600743ab35a4,prevent database error with retries,f0b4f7efebc806ac8c5949501cb5b191d635f282,No,['api/__database.py']
+c19fc058e7f5b72b912f55380b8112f79b33f062,windows 10 bug fixed,f862601ab3a89630655cae84077888abc48d4f2b,No,['core/log.py']
+f862601ab3a89630655cae84077888abc48d4f2b,windows 10 bug fixed,f0b4f7efebc806ac8c5949501cb5b191d635f282,No,['core/log.py']
+79a5e4fa56135e4d1a5a5114ee1caf035dba7121,"modify regarding scapy, fix later",e76f9b00bc13678c3c34c76a71c6a7ec919f9a67,No,"['.travis.yml', 'core/attack.py', 'lib/scan/port/engine.py', 'scripts/__travis_test__.py']"
+0401c9a7f76f17043f04dc78dade296979440b5a,bugs fixed,db9ac365fcaeb8195a9cc46547417ed575c2de87,No,"['api/engine.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/language/messages_en.py', 'lib/scan/dir/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+b6243b52d3c9ad0d7ec3e3647914aed4e6455025,fix issue #29,271bd56937845b1c1c66c8653903dd390e2c006f,No,"['core/config.py', 'core/config_builder.py', 'core/load_modules.py', 'lib/language/messages_en.py']"
+38b444c736e23bfbb117c38717a6021996025a9a,#33 fix for ssh_brute,c0edf445c41c59a56b1be5813301cbab816ea49b,No,['lib/brute/ssh/engine.py']
+32903012318a4b8a09c903536ce6796790510134,simple bug fix,089eb64b006c89ff6194eb13063eec4aa969fe30,No,['core/args_loader.py']
+089eb64b006c89ff6194eb13063eec4aa969fe30,Merge pull request #35 from ArianPH/patch-5,e1f6ed8d3f5124e1f4ac06c5ca8097221a57070f b0d8ffeacf8ec5b3a6b44302e42738672af1bfd4,No,[]
+e1f6ed8d3f5124e1f4ac06c5ca8097221a57070f,"fix verbosity, bug fix",fbd86149fb2ef07f7e140ebe8d4610bee781f153,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/language/messages_en.py', 'lib/scan/dir/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/vuln/heartbleed/engine.py']"
+c48671ee15d85c8f78c0e311be934d736f8b930a,Merge pull request #32 from ArianPH/patch-4,44e031fd473d110c21ce733ebc2f1744deef29fc 73f9b2f5605016b8cd28e149a0a022080fa307e0,No,[]
+44e031fd473d110c21ce733ebc2f1744deef29fc,Merge pull request #31 from ArianPH/patch-2,5b4f938d3027e62d52f38b7bc3dbacc16c6db678 e6ba69c1bc9e5e82427dde9624f93001dc51a13b,No,[]
+11d26fc90e50d5727da73efcc3128ed72fc20ced,simple bug fixed,2e05ab61cb9eb4ef69eee35bd79609e83ee953a0,No,['lib/scan/subdomain/engine.py']
+f96729c6a3c225a0627a469053dc742f404e9aa0,stupid bug fixed in mesg library,7fbe09aa0fd53857ea0dca5a7bcb2ddfa5a8fdfb,No,['core/alert.py']
+7fbe09aa0fd53857ea0dca5a7bcb2ddfa5a8fdfb,fug fixed,2e67c2a1cbcb2ed08edc53a44f71623ff5c9fdd5,No,['core/alert.py']
+de5675ea2ffffb5d092f7e8b2154301fe5c7baf3,Merge pull request #26 from ArianPH/patch-1,64adab2d4bba4ddcbea43c8483912cb03ea291ba 443ddae7b98307ca366aa77052a4f6b4b1be4045,No,[]
+443ddae7b98307ca366aa77052a4f6b4b1be4045,fix bad operand type error,64adab2d4bba4ddcbea43c8483912cb03ea291ba,No,['core/log.py']
+6ff93b3f08839ba2629538d4cfe6e219bc1adfb0,"bug fixed, python3",aa9016730d7fb24e41501d39166e2ddb68f41d1a,No,['core/log.py']
+03ab15e4627008de72a20ba4791e3bb333cddf0e,simple bug - tcp_connect_port_scan,dd4ac9ff8101548fbc52217d3cdde80b38000669,No,['lib/scan/tcp_connect_port/engine.py']
+dd4ac9ff8101548fbc52217d3cdde80b38000669,bugs fixed in webui,5eda91c1c23209889026e5022160902c6b415bb6,No,"['api/api_core.py', 'api/engine.py', 'web/static/index.html', 'web/static/js/main.js']"
+5eda91c1c23209889026e5022160902c6b415bb6,some bugs fixed,89a70297927c58663ff5b68415d3b69bd4718cf1,No,['core/args_loader.py']
+89a70297927c58663ff5b68415d3b69bd4718cf1,simple fix,07ed39fb24083da7a68edd5ddfd1b648bd202ce1,No,['lib/scan/viewdns_reverse_ip_lookup/engine.py']
+07ed39fb24083da7a68edd5ddfd1b648bd202ce1,bunch of bugs fixed,df25de8ac02a456eca9c02a389bc142c60f6d7fb,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/pma/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+df25de8ac02a456eca9c02a389bc142c60f6d7fb,simple bug fixed tcp connect port scan,e7f82847eca68d8b1528b6a07f403d9b625018cb,No,['lib/scan/tcp_connect_port/engine.py']
+e7f82847eca68d8b1528b6a07f403d9b625018cb,"simple bug fixed, scan methods",b60d08ad3028a2b69e94ddf237c2424d3769392d,No,['core/args_loader.py']
+6a99fb9baa76bd70848a2f7e764fd8f081bfab71,bug fixed in webui,831ddb3e58af1176b8bffd317895094a86b3aacb,No,"['api/api_core.py', 'web/static/index.html', 'web/static/js/main.js']"
+831ddb3e58af1176b8bffd317895094a86b3aacb,simple bug fixed #25 pma_scan,51655c883dab73afd16e6d26d8aa54af2ddb5e65,No,['lib/scan/pma/engine.py']
+52ffd568907a106687f04d3ca864eb61509b21ed,bug fixed #18 tcp_connect_port_scan,3a24a843548003e1a9a1483c52f108a4581c2fe7,No,['lib/scan/tcp_connect_port/engine.py']
+706fadbab31f54961ceae1a57352c71e1ceb1d79,"make function private , bug fixed",4b2270491bd08bef616e17fcf6e61d6f49b3df4b,No,['core/_die.py']
+1a119169374e05797bc5a081f0ef7f56fc7b4746,simple fix,6f950c0e2a90fec53d4ed560c27dfea4e5afb5a1,No,['core/_die.py']
+5f24a07cff954060794b4c31890d05406ccc2b32,fix die failure,95f34996346c3f19475645286c988bc2da886e52,No,['core/load_modules.py']
+95f34996346c3f19475645286c988bc2da886e52,bug fixed,61d9f6641a59fec26d3320677c364e9e9e4e0654,No,['lib/scan/dir/engine.py']
+a8459207810eceee101e32787a7254e689041dad,debug travis py 3.3 2.6,96eee0addae270f64ca585e83ae54477a745c8db,No,['core/load_modules.py']
+96eee0addae270f64ca585e83ae54477a745c8db,debugging travis,a2323b4a4531f8adacee941e2c2ff6dd1569a568,No,['core/load_modules.py']
+6628dcca15d32c5cdbd7ac0f6c5c06fd42e32633,simple fix for API error,0b96e33d202a0224f9ff178fdaf5eeddfe3542b2,No,['core/args_loader.py']
+73c3c1ef92d5b523fc1c16f8d9ab4475602ba28a,add JSON 404 error,7d72fb6b6da66cd71392496d41f4f921022d4b4a,No,"['api/engine.py', 'lib/language/messages_en.py', 'lib/language/messages_fa.py']"
+11674f0d99e544c3a5da6f4f8a5f77afeed76cfa,add port calculation error,16e3698ee673eeaf2446b1278df037de8293adf9,No,"['core/args_loader.py', 'lib/language/messages_en.py', 'lib/language/messages_fa.py']"
+f156681812e42e3aaaecc2c967254f12aa401715,bug fixed in calculating ports,173291dbfcedb6da01e88aed4956b5ecb541c2cc,No,['core/args_loader.py']
+48c63c1429cead7eba2a9630f42d0f1be8f1f534,simple fix for rules #4,30da9b530f5a07a63f5e2edff99091160c8adb89,No,['api/api_core.py']
+05cb3abffd226ce78a5d13ef609c23411e2df202,"simple bug fixed, ip cidr type",c96480b0aee0b830c98adba62e22f894294f57c3,No,"['core/config.py', 'core/config_builder.py']"
+c96480b0aee0b830c98adba62e22f894294f57c3,"bug fixed, import new config",22f54a64e40060e9ff7d7efa62a974577ef07fe9,No,['core/args_loader.py']
+2d03141383876d423a1f06970256dfbedd515452,"fix installation, run from nettacker command",232d6daf6b892a172286f8e508486a7fa0a973ea,No,"['core/args_loader.py', 'core/config.py', 'core/wizard.py', 'setup.py']"
+232d6daf6b892a172286f8e508486a7fa0a973ea,simple bug fixed,ca6a22c7c23adb23ad7370347144a82c6a3ce965,No,['core/parse.py']
+22865c6783f31aae2bb3068b7bcf998d4831e65b,simple bug fixed,8d57e4e3771c7c9f5be5e51a381570ed12764fa0,No,['core/args_loader.py']
+8d57e4e3771c7c9f5be5e51a381570ed12764fa0,bug fix in d3_tree graphs UI,95d7384d852823e42f5323bf1b78efdbbc70d7d2,No,"['lib/graph/d3_tree_v1/engine.py', 'lib/graph/d3_tree_v2/engine.py']"
+8a62cf93d47039e1d6e4b2fb5037043ac759ff0e,bugs fixed subdomain scan module,3819d5ba71ff2a030998de897c92aaed3de3d6ab,No,['lib/scan/subdomain/engine.py']
+42c6aa766b05da4b17d2736bb99de12ae4ca07ef,simple bug fixed in subdomain scan,0ffdd8a944ffe07237474f6d0170e9563c85bf7d,No,['lib/scan/subdomain/engine.py']
+b42a5b49654aff456df2adcd27d991c57e6a0bc9,fix for setup (py2),e743f9654c738220c24b4ddc5ee473f06357260b,No,['lib/argparse/v3/argparse.py']
+d5f781dc6638d60cb5af93e534ce330489787166,bug fix in using socks_proxy for ping before scan,0f02c768ab11285c86682769c04d861c828574a1,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py', 'lib/vuln/heartbleed/engine.py']"
+e1017474d0e0ab95de7fd3945a93e7b4f021425a,PEP8 Fixed for scan modules,62387d8ca276f05fb80f39bc220acf46200560b3,No,"['lib/scan/dir/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+21f870d952515400da20572bb9ad61689c7e02cb,"bug fix, replace type with time",a72cc5b06f5795893d568eb70c9c4990cee314ef,No,['lib/brute/smtp/engine.py']
+602e630a02fc632edb15a0d93aba2a2dcb5ee1fb,"bugs fixed, upgrade",757e1a96195b2f69f1745a7b32d47deca142ac73,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/subdomain/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+d8414358c9784037b7649e82f4108d24696aeb15,fix analysis() with enumerate flag #16,6760613d4ba1314ec5874b3ae5529338c4fa120f,No,['core/targets.py']
+6760613d4ba1314ec5874b3ae5529338c4fa120f,fix for #16 - adding enumerate flag,3e9565ac35c0aa522ad8be2ef6707a35e38e6964,No,['core/parse.py']
+e5cc5a81007e5aefc36d6efabdeb91f71baedfff,simple fix,3af05cd6fda878eb8d6979688a70662d3c740459,No,['lib/scan/viewdns_reverse_ip_lookup/engine.py']
+dfc8a96cd17d07187a9ba132bbd0210eb25b14d0,fix setup.py,f41f0b2e8ba8d5efbdef86af12eee1b626c9829c,No,"['core/args_loader.py', 'lib/argparse/v2/__init__.py', 'lib/argparse/v2/argparse.py', 'lib/argparse/v3/__init__.py', 'lib/argparse/v3/argparse.py', 'setup.py']"
+871aa4bf36a3ee62a3bf6849c8c5204a305aba10,PEP8 Fix #10,7ba7d62a6512aa19cb9db22f2d81fb480f721193,No,"['lib/language/messages_ar.py', 'lib/language/messages_de.py', 'lib/language/messages_el.py', 'lib/language/messages_en.py', 'lib/language/messages_es.py', 'lib/language/messages_fa.py', 'lib/language/messages_fr.py', 'lib/language/messages_hi.py', 'lib/language/messages_hy.py', 'lib/language/messages_id.py', 'lib/language/messages_it.py', 'lib/language/messages_ja.py', 'lib/language/messages_ko.py', 'lib/language/messages_nl.py', 'lib/language/messages_ps.py', 'lib/language/messages_ru.py', 'lib/language/messages_tr.py', 'lib/language/messages_ur.py', 'lib/language/messages_vi.py', 'lib/language/messages_zh-cn.py']"
+912c1f0ba41bd17ba68f526f10b8a6d0110ec402,fix default output name,6d2e9f69f809c270cee57de5f761f5d915524546,No,"['core/_time.py', 'core/config_builder.py']"
+6934fa624f24214198da0634a9ecdf252bb27233,simple fix in ssh_brute,00859fa80b0689e197fe868d80861d301a478dbd,No,['lib/brute/ssh/engine.py']
+00859fa80b0689e197fe868d80861d301a478dbd,simple fix,c3ac61a5073a6354f5e17dadc491a143afbc4017,No,['lib/scan/tcp_connect_port/engine.py']
+c3ac61a5073a6354f5e17dadc491a143afbc4017,bug fixed,6fa069cd5412034d25baea9fe177804fd9e47883,No,"['config.py', 'core/_time.py', 'core/config_builder.py', 'core/log.py', 'core/parse.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+5d44ed3b00b36e365c5b270fbca210a4202b302e,issues default template,0e3448e0426d802b6d74727155eb77fdd710f804,No,['ISSUE_TEMPLATE.md']
+3b4400d40e59332c127c32f0c09f64cb35edacbc,bug fixed in ssh_brute socks,a901aba1257777ee164802079efd9b8f8054867f,No,['lib/brute/ssh/engine.py']
+5031476b4c1ed8141148b9ff25b6973c7179c6cc,fix socks in all scan and brute modules,5614d022c4bd5b6483b8d198850ce92aab49ae60,No,"['core/attack.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/dir/engine.py', 'lib/scan/tcp_connect_port/engine.py', 'lib/scan/viewdns_reverse_ip_lookup/engine.py']"
+5614d022c4bd5b6483b8d198850ce92aab49ae60,fix socks,7cb9ebef5cf55fc38819437b30de1088dce5e277,No,['core/args_loader.py']
+7cb9ebef5cf55fc38819437b30de1088dce5e277,add socks_resolver to resolve host using socks,470ba7669d4debbb882e3c7da7772c914342dea1,No,"['lib/socks_resolver/__init__.py', 'lib/socks_resolver/engine.py']"
+470ba7669d4debbb882e3c7da7772c914342dea1,PEP8 fix,4247cdd137efce62999fd86f977f52e6a8f725ab,No,['core/update.py']
+3dbc82e0aa01b3847293e137d9b1b555db36c80f,fix German language By Achim Hoffmann achim@owasp.org,7d9784bb1b5afda3de75d76d72fd83cc2cbc3f04,No,['core/languages.py']
+dc67851acee8fdf6fcf45071514d4ae942b827d6,add smtp_brute_split_user_set_pass_prefix,980cdfd3b07ae6f5691634710c152a81ee23e699,No,['lib/brute/smtp/engine.py']
+fc6e9da6bc4d982244b175ed3d2aba1ef58f9ae0,a simple solution for fixing multithreading output printing,6137da4e7bb3421d36c20f3139f9e41ea57598f5,No,['core/alert.py']
+6137da4e7bb3421d36c20f3139f9e41ea57598f5,bug fixed in removing terminated processes,d3ec9b1e95cc60d1aa4f5596c955c2eaf4b70995,No,['core/parse.py']
+d3ec9b1e95cc60d1aa4f5596c955c2eaf4b70995,fix tcp_connect_port_scan module name,c93bdb5924704ba9f98be9186ed88980ce3fbab7,No,['lib/scan/tcp_connect_port/engine.py']
+c93bdb5924704ba9f98be9186ed88980ce3fbab7,fix verbose level printing info,81fba21d0788d95c44496ca327c2df68cdf34163,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+cea723ec0ed52e7d7fb73b4bbf26d53b926c481f,bug fixed in sublister,9725823ef3e8c66b3f6ba3ed5e6756cff1b7e23b,No,['core/targets.py']
+9725823ef3e8c66b3f6ba3ed5e6756cff1b7e23b,"reset color before exit, bug fixed",094e2ba803147ea7454140d9e640a6e18dda9927,No,['core/log.py']
+fb5e6bb9f968b6f288f9bfa5780ea2749ed853b7,bug fixed in graph_flag,2bf07fa0d2d81c03457286da7948fc3335edf743,No,['core/args_loader.py']
+2bf07fa0d2d81c03457286da7948fc3335edf743,Merge pull request #3 from camel32bit/patch-1,2c50fd85bf65e9564369e00cdeeec6cae23108f6 71eeceec74fb96e190ab77c2e40a7e016b686bb7,No,[]
+c102adddc7b65163895572537e76714b841a51fb,simple bug fixed in counting modules,94bd9ccca9988d2c73dabb20850aba1c9c9a078c,No,['core/parse.py']
+94bd9ccca9988d2c73dabb20850aba1c9c9a078c,bug fixed in dir_scan,337b4be12e870fceedac3a5dc0f80a129815b6b6,No,['lib/scan/dir/engine.py']
+0fb94e0e9ca28e2ab5fa6090ea934adc8e0a4e0a,Bug fixed in viewdns reverse ip lookup module,7545da3738eaf31cb8dd41cf01d09b6b246b6e5f,No,['lib/scan/viewdns_reverse_ip_lookup/engine.py']
+93a0f000191f77eda3a9cf1fc3cfc3665c2283fc,fix owasp page,7c0237a89ed09a4af1021e24893fbbf67be32934,No,['readme.md']
+7c0237a89ed09a4af1021e24893fbbf67be32934,"bug fixed, reset color before exit",7740f9fd4d33d5fde131b8193a15eec1760466e7,No,['core/ip.py']
+7740f9fd4d33d5fde131b8193a15eec1760466e7,passwords array fixation,2dcfc3407d78460041672854e1c1e1089f7ee135,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+75314217d9bf775172f923098e92b8d3130472ee,Bug fixed in ssh_brute module,484e120f0a4e468abc51f28d365a5fb75f244ccf,No,['lib/brute/ssh/engine.py']
+484e120f0a4e468abc51f28d365a5fb75f244ccf,bug fixed in password array,bc6568f739bb2ec31e69216822bde36d9acfdfc9,No,['lib/brute/ssh/engine.py']
+0d303247257d7f285754df35cecc1b86e97c493c,fix start message position,c140d06a8cfbecc6c4d34afe5afe1fe8c99f34bd,No,['core/parse.py']
+2b38d8f6024e763a634dca5ef5925a0620af6565,bug fix jit_circle graph for dir_scan,f21dbad240f4def2be0b996ab78df218107642b1,No,['lib/graph/jit_circle_v1/engine.py']
+f21dbad240f4def2be0b996ab78df218107642b1,bug fixed in d3_tree graph for dir_scan,d4e9d05b21f5db7f21a50b8134d6c7d534c277a3,No,['lib/graph/d3_tree_v1/engine.py']
+21ec5fcf12e21590c098d2e631f303ebea7b8c59,fixed PEP8 style,e2d1ca269cabb58767c12eaefdd7bd35a3bd5af2,No,['lib/scan/dir/engine.py']
+c288fb0d3e855819632a80a9b3128a6ef1eb8caf,simple bug fixed,11e6c45a343a99ebef8c5a73b125afebd1c594b9,No,['core/targets.py']
+11e6c45a343a99ebef8c5a73b125afebd1c594b9,simple bug fix,99c6436c243acd4f66db9f92e5626365ee65f35a,No,['core/targets.py']
+99c6436c243acd4f66db9f92e5626365ee65f35a,fix translation,13ab0728f81706b7953eb691f1b4190d070b13e0,No,['core/languages.py']
+d24dca1a226a994b4675361c9a04dc023d85898d,fix update function,228690f2c1172a315e3b9820510a31788541bbc9,No,['core/update.py']
+228690f2c1172a315e3b9820510a31788541bbc9,"remove views, fix executed",129241df59df16e39e62399320b46298e8c8434a,No,['readme.md']
+980c72d351d4828d02bc0096f3570868719bfb58,"bug fix, ping before scan",19dcbd0702168be4b90ce9c18b9b3da400f25dcd,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+19dcbd0702168be4b90ce9c18b9b3da400f25dcd,bug fix in update for python3,20a20a901cd03b1c323bcb66d928a18f40320afc,No,['core/update.py']
+6178c393a2afdc87274f163a909d8e2323bd26c4,simple fix,ee56c9506aee379fd08ef6ed23e9289f329d9f83,No,['readme.md']
+27bfce6cba80003ea5abdb96156578ffab8f659f,fixes for language library,e674f4be0ece3c956c6561876792c3c746af64c1,No,['core/languages.py']
+12992c562590d96520abf02ebae1c41b4a476f23,bug fixed,34a1ab3af87fb2fff2cc5c8761d4eea23e4118f3,No,"['lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+ba5275dda2b2a72225a309bcc546357509b14567,fix multithread ping before scan,2efb7201cfc0f425033577e11f5db1f079fd2dc6,No,"['core/attack.py', 'core/languages.py', 'core/parse.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+2efb7201cfc0f425033577e11f5db1f079fd2dc6,fixation for python3,0f731e34374d82922cc524c8c5c784e207013428,No,"['lib/icmp/engine.py', 'lib/icmp/readme.md']"
+0f731e34374d82922cc524c8c5c784e207013428,bug fixed,2daf20c8de8533742497f1d237607fdfa3b43e14,No,['core/alert.py']
+789a07136db7bc99ee840f02c187d5da4247f75d,simple fix,88daa4607d94c32ccb63d7b8c003d6c6ba6f3232,No,['lib/argparse/readme.md']
+88daa4607d94c32ccb63d7b8c003d6c6ba6f3232,add target to host option + simple fix,3def0848d5d6b458c51ea03bf8bfa4dbb04d4b02,No,['core/targets.py']
+205d0f675445923416e3742ba6ebfe8345f20101,Fixed argprase utf8 problem,46a3a6f9e7c39961e2a8f177129390c73ec87ef6,No,"['OWASP_Nettacker.egg-info/PKG-INFO', 'OWASP_Nettacker.egg-info/SOURCES.txt', 'OWASP_Nettacker.egg-info/dependency_links.txt', 'OWASP_Nettacker.egg-info/requires.txt', 'OWASP_Nettacker.egg-info/top_level.txt', 'core/args_loader.py', 'lib/argparse/__init__.py', 'lib/argparse/argparse_v2.py', 'lib/argparse/argparse_v3.py', 'lib/argparse/readme.md']"
+46a3a6f9e7c39961e2a8f177129390c73ec87ef6,fix for Russian language #2,d22119e247b98bf7f0a17e48283348ef9d5ebe22,No,['core/languages.py']
+4e1c112c4e08fa101df576ddaa7de27f89fb68af,"fixed threading, bugs fixed",783f9973f54c7e2e00286e2c8039e718b3090834,No,"['core/parse.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+783f9973f54c7e2e00286e2c8039e718b3090834,simple bug fixed,7e591edee57074dae039ca6250640704bc28a6be,No,['core/args_loader.py']
+7e591edee57074dae039ca6250640704bc28a6be,"add help menu, bug fixed",b6292b3cb6e1d82dd51f462647972729a990a46a,No,"['core/args_loader.py', 'core/languages.py', 'core/parse.py']"
+a03eb1dec26c8ef7103a1c346accd145410a08bd,simple bug fixed,5ca51844c091c9fcd8cda486f4e297cee3326963,No,['core/args_loader.py']
+5ca51844c091c9fcd8cda486f4e297cee3326963,bugs fixed,a6b8779612ffb1bf0c5faa1f1074793b93d39407,No,"['lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+fc07383ff64f2644f531793f92f47f777d8a7b28,fix python utf8 and bugs fixed,98d5910886e8eac43e38f15b8e7752e36b874f8f,No,"['core/alert.py', 'core/args_loader.py', 'core/compatible.py', 'core/log.py', 'core/parse.py']"
+98d5910886e8eac43e38f15b8e7752e36b874f8f,"fix python utf8 on 2.x, 3.x",06a9e7ded8a49f86b5b85393dab362a917e4eb9e,No,"['core/alert.py', 'lib/graph/jit_circle_v1/engine.py']"
+1b0aacd5245eb5a4f4ebe0fd2202107a15b85718,"bug fixed python2.x,3.x utf8",9955790b92ea201a61b956f33d2cb70ebba677a7,No,['lib/graph/d3_tree_v1/engine.py']
+9955790b92ea201a61b956f33d2cb70ebba677a7,bug fixed,734934ec692bccadaca868fcf8b85328aed6b653,No,['core/log.py']
+734934ec692bccadaca868fcf8b85328aed6b653,simple bug fixed,004ec40a0bc3b64235c3c9837283699fcedf200b,No,['core/ip.py']
+004ec40a0bc3b64235c3c9837283699fcedf200b,"bug fix python2.x , 3.x utf8",38c753b2809e8d1c09d324d3d00c4890172bcfbd,No,['core/log.py']
+38c753b2809e8d1c09d324d3d00c4890172bcfbd,bug fix in selecting language,6beefe985c8f5f3a501615c482dd9c64fc20125b,No,['core/args_loader.py']
+6beefe985c8f5f3a501615c482dd9c64fc20125b,"python 2.x, 3.x bug fix (utf8)",255471b29653dbfca9ce947f95531fa2eb8d1057,No,"['core/alert.py', 'core/log.py']"
+3fdcf06454ab663240c0ed06562505591a7ec2cf,simple bug fix,18f01ccf1d7aa501f6177d2953e8b67eae30827d,No,['lib/scan/port/engine.py']
+18f01ccf1d7aa501f6177d2953e8b67eae30827d,simple bug fix on python 3.x,b2bb62a1be00d7fbb0e6eef4541c985e5b46cefe,No,"['core/alert.py', 'core/log.py']"
+d6503e15ca89ec1461d912f3c26f3447df9ab165,simple bug fix,0d0f95acf27c4e1796bee5799213f714d5ae66a8,No,['core/color.py']
+3a6065f5de4a07792f4bdb2d49117111fb8cea58,bug fixed,ccca65131586ecb486f028d1e797861f6d19e5ef,No,['core/args_loader.py']
+5308f7e4e9605dd142032deeda77c39c683d3a18,bug fixed,b27e51136067cbeb77c2b1871dc17067a98f4d5b,No,['core/attack.py']
+03c2f9fc218b5496392624153550e515d1c4e76c,fix html log,9038b8ed72001b45d1cd7eb5fbe475865bf63605,No,"['core/log.py', 'lib/d3/sample.html']"
+9038b8ed72001b45d1cd7eb5fbe475865bf63605,fix module threading to support multi port,40002bc6344c73b052b1d19fe899d25d853b4469,No,"['core/args_loader.py', 'core/parse.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+e08d379fcac3b457550cd9641eacf0a1f8da4a4a,fix color before exit,9a87a8288bb7a9e174e3d1ceea4e65799a1fd44c,No,"['core/args_loader.py', 'core/attack.py', 'core/compatible.py', 'core/parse.py']"
+10ea709d1fda4d44d0819003035d735e7afce230,PEP8 Fix,9be4167a5d31c76ed40d35053e5f54d689147851,No,['core/args_loader.py']
+6a65860b36904e030f51248348272cc1f04b7ee3,bugs fixed,7497f2a71cb941407defe2c34910aa06b6be0786,No,['core/log.py']
+2e2c21c0c735b83492baef187a0231baf1ebe668,"sort result, add null result, PEP8 fix",5643fbd063a1740541b941a958287688d132a0ab,No,['core/log.py']
+9c5b18d081ab8e31456815865a631e47407eed5d,"split graph function, fix PEP8, add date, time and version to text log",4ef85b8e4ba9ff21bd8665a39dbe1296b2f7b8a0,No,['core/log.py']
+4e324f46c85ef0c95bcc7029dd0835215d71a9b2,bug fixed,17156671fb8f312edcb7ff48c8f7ac03b2b385b4,No,['core/args_loader.py']
+a9b15e4d6ea31b2b366b27621db0254e846201d7,PEP8 Fix,bc0de12ee35a2c10a15b5af9c3ddb30d99462532,No,['core/log.py']
+92fcb91d4c0cfa7e0c597576d9c720d3472c1549,bugs fix regarding #2 utf8 support,6916cf85bcad2ae7a90f3583de90e6459f665251,No,"['core/alert.py', 'core/attack.py', 'core/log.py']"
+b181e7a04ffdecc0b49a89c959b57f913269e34c,bug fixed in selected language,1d5cfd3877efaebe196f58925370c91041c812fe,No,['core/args_loader.py']
+0825f81465deb355564c46a10e04987b54908a6e,fix show version color,d62bc64db740b8467aeabb5a88bd46503c0bcd31,No,"['core/args_loader.py', 'core/languages.py']"
+c6ee360821576256620822a84d027ce28d46f42c,fix version,ec81b853485ffaac81c30f49c024006c95ddb668,No,['setup.py']
+ad04751a8408ded40cfeef72cb49c828c24864d4,fix version,74c9e33ceac51208be162e92fe1384ba4a6eb9d9,No,['core/compatible.py']
+44c501f182fb0347efb02d523363954ded2ad091,Bug fixed,793be2885fe03ebcb06e5075046cf2742e846014,No,['core/targets.py']
+1171f9da038349a869f5b4c089bb0117ec10b9d0,fix linux run file,636f853a324ffc38f9ebe26ff1489bc2631d26ea,No,['scripts/nettacker']
+d21dbe74f5dcbca96182ff7ce842b844efba0ca7,simple fix,80451e73c2ff46aa2a0c98f006ba86b31bbbfddc,No,['core/color.py']
+80451e73c2ff46aa2a0c98f006ba86b31bbbfddc,simple bug fix,7f085e489da64d544d613c653e325506a21a5b19,No,['core/load_modules.py']
+7f085e489da64d544d613c653e325506a21a5b19,fix load modules linux/windows path,26784b59b9fe411504b5a14ad85cd7177a994628,No,['core/load_modules.py']
+26784b59b9fe411504b5a14ad85cd7177a994628,smtp brute module bug fix,38ee86149a9a61bf9f8decb32c9516c1746f396e,No,['lib/brute/smtp/engine.py']
+38ee86149a9a61bf9f8decb32c9516c1746f396e,fix paramiko log error,97e27ad77ed6946c0d29a21b86125038e66729de,No,['lib/brute/ssh/engine.py']
+97e27ad77ed6946c0d29a21b86125038e66729de,"Revert ""fix paramiko log error""",91384269a161aa0590d76e170e442ea647661d73,No,"['core/load_modules.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+91384269a161aa0590d76e170e442ea647661d73,fix paramiko log error,064229101c9ff51399e4aa7f7bb4ba5bd7cf55ad,No,"['core/load_modules.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py']"
+064229101c9ff51399e4aa7f7bb4ba5bd7cf55ad,fix failed code error,76a38c907ba7072ec820feefd23c459ad4e86048,No,['core/targets.py']
+a5a4b0e0ef90d61ed1dec09fa4fc79650a4d8a83,Bug Fixed,ddb0a1aef0b504aec0be5096f88184d1dad19171,No,['core/load_modules.py']
+299e8c69b944ba4fd0441ff4fe11ed4ac48ca603,Bug Fixed,5b1b7c0a3cedb6cf7df664a0a47a88f16e688008,No,['core/args_loader.py']
+a213baf52ee656434520a1d1ec1f31ab20d9e412,fix errors,310b7dc95e675599e88ba5646fef8294104ef848,No,"['core/args_loader.py', 'core/parse.py', 'core/targets.py']"
+61e53d70bff5faa914b05fc3cd6a1faa9bcc684b,fix python 3.x,2fd31209c66bee28c1e411cfd0879c9c7c6a78b5,No,['core/ip.py']
+a46d174de8fc8b59f498f4fe38f8de5d860ad93d,fix for python 2.6,b1b79ecb6d97a2fdbfad901d31bae0971f300496,No,['core/compatible.py']
+b1b79ecb6d97a2fdbfad901d31bae0971f300496,travis fixation test for osx,35de2dab592bc1b4c2477aca26f5744245ba9d42,No,['.travis.yml']
+35de2dab592bc1b4c2477aca26f5744245ba9d42,fix shell session on osx,1887a22f3ecd49c89502b52f73958819eec6ee7c,No,['.travis.yml']
+1887a22f3ecd49c89502b52f73958819eec6ee7c,simple fix,31c8344de89bbd2a0044b69be6d80fef293b8e33,No,['.travis.yml']
+31c8344de89bbd2a0044b69be6d80fef293b8e33,fix travis for osx,bf755e84e4316bc32d5f7083b99147ed5361651a,No,['.travis.yml']
+bf755e84e4316bc32d5f7083b99147ed5361651a,simple fix python 2.6,b790ad1376e7689bf636fbb388af3d752dde2051,No,['core/compatible.py']
+b790ad1376e7689bf636fbb388af3d752dde2051,bug fix,0a9c71b52d8f4ec9d778c142d559c0ba8ee63a40,No,['core/languages.py']
+9595effbdabb746221ea804ddc3599f6b9b89f1f,bugs fixed,7d1397cde61238cfbcadb9d6a00973966080a172,No,['core/args_loader.py']
+7d1397cde61238cfbcadb9d6a00973966080a172,"adding retries, adding time_sleep, bugs fixed",4b6f91c24e24800833f35d8102cef3ad4167a4cf,No,"['lib/brute/ftp/engine.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+4b6f91c24e24800833f35d8102cef3ad4167a4cf,"update logo, update language library, bugs fix, update modules",c1ddf5fad25bd75d962ab80ccfd248076dcfd8de,No,"['core/args_loader.py', 'core/attack.py', 'core/compatible.py', 'core/languages.py', 'core/parse.py', 'lib/brute/ftp/engine.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+c1ddf5fad25bd75d962ab80ccfd248076dcfd8de,"Bugs Fix, PEP8 Fix, update language lib, add feature options",01d5e492fe34b659adc698931f9199c307333a02,No,"['core/__init__.py', 'core/alert.py', 'core/args_loader.py', 'core/attack.py', 'core/compatible.py', 'core/events.py', 'core/ip.py', 'core/languages.py', 'core/load_modules.py', 'core/log.py', 'core/parse.py', 'core/targets.py', 'lib/__init__.py', 'lib/brute/__init__.py', 'lib/brute/ftp/__init__.py', 'lib/brute/ftp/engine.py', 'lib/brute/http/__init__.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/__init__.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/__init__.py', 'lib/brute/ssh/engine.py', 'lib/scan/__init__.py', 'lib/scan/port/__init__.py', 'lib/scan/port/engine.py']"
+01d5e492fe34b659adc698931f9199c307333a02,mini fix,8df7cbe15eaa6bfc9b67049668834821577b5110,No,"['core/args_loader.py', 'core/compatible.py', 'core/languages.py', 'core/parse.py', 'readme.md']"
+8df7cbe15eaa6bfc9b67049668834821577b5110,"update language lib, bugs fixed",500afcc0f4e7c15faa6b0106ea578096fd6aa9f5,No,"['core/args_loader.py', 'core/attack.py', 'core/compatible.py', 'core/ip.py', 'core/languages.py', 'core/log.py', 'core/targets.py']"
+500afcc0f4e7c15faa6b0106ea578096fd6aa9f5,"update language library, bugs fixed",fdeb68cecee54d75cca0337a23178dc3a9eae9cd,No,"['core/alert.py', 'core/args_loader.py', 'core/attack.py', 'core/languages.py', 'core/parse.py', 'core/targets.py', 'lib/brute/ftp/engine.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+fdeb68cecee54d75cca0337a23178dc3a9eae9cd,fix readme,eb524ae66c4d93cf39c5c4352b7746301c806808,No,['readme.md']
+eb524ae66c4d93cf39c5c4352b7746301c806808,"update framework, add multi language support, bugs fixed.",088790653f406532ce0360896583027b3f24cabe,No,"['core/__init__.py', 'core/alert.py', 'core/args_loader.py', 'core/attack.py', 'core/color.py', 'core/compatible.py', 'core/events.py', 'core/ip.py', 'core/languages.py', 'core/load_modules.py', 'core/log.py', 'core/parse.py', 'core/targets.py', 'lib/__init__.py', 'lib/brute/__init__.py', 'lib/brute/ftp/__init__.py', 'lib/brute/ftp/engine.py', 'lib/brute/http/__init__.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/__init__.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/__init__.py', 'lib/brute/ssh/engine.py', 'lib/scan/__init__.py', 'lib/scan/port/__init__.py', 'lib/scan/port/engine.py', 'nettacker.py', 'readme.md']"
+088790653f406532ce0360896583027b3f24cabe,framework update and bugs fixed,715779dce6eeeac5da80667546505f8a7a85003a,No,"['core/args_loader.py', 'core/attack.py', 'core/load_modules.py', 'core/parse.py', 'core/targets.py', 'lib/brute/ftp/engine.py', 'lib/brute/http/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py']"
+d8e0e578fe4c8d253f0fbec4ab030842ae8ba330,fix text/html outputs,0aff8d15e8cb083cb817dc1ae0a09abe7f35b740,No,"['core/log.py', 'core/parse.py']"
+bf857a7fb183fb44eb18bbabd75721013148de09,simple fix,7dc7bc232f89c98ed8ad4b4ab0011cf2341282ff,No,"['.gitignore', 'core/ip.py']"
+7dc7bc232f89c98ed8ad4b4ab0011cf2341282ff,simple fix,fb66da5cfdc7d73e9c061e7ae34d0c4eea1a5ee4,No,['lib/brute/ftp/engine.py']
+fb66da5cfdc7d73e9c061e7ae34d0c4eea1a5ee4,"simple fix, ftp_brute",393e0bb1377dea56284964a62e3f11eb629f1cf7,No,['lib/brute/ftp/engine.py']
+393e0bb1377dea56284964a62e3f11eb629f1cf7,getIPRange fixed,499de1dc4455dc04e721461879e391b8936d6b8a,No,['core/ip.py']
+499de1dc4455dc04e721461879e391b8936d6b8a,"update ftp_brute, bug fix",c51bc187da4e015099166f24134568fa45524714,No,"['core/parse.py', 'core/targets.py', 'lib/brute/ftp/engine.py']"
+c51bc187da4e015099166f24134568fa45524714,small fix,cb61a6bd502bd254bf2f5ede46f9476ca4fd7875,No,['core/parse.py']
+1df375e7ce27c5d2b24a9f60baaa70ee6dd6d99b,"add ftp,ssh bruteforcer + add log switch + fix some bugs",a2f0d739cdfffc2aa20edfc9ca741b070d9412b5,No,"['.gitignore', 'core/alert.py', 'core/parse.py', 'lib/brute/ftp/__init__.py', 'lib/brute/ftp/engine.py', 'lib/brute/smtp/engine.py', 'lib/brute/ssh/__init__.py', 'lib/brute/ssh/engine.py', 'lib/scan/port/engine.py', 'requirements.txt']"
+d85a2afbf4920818bd9be7e9995cd0069f922f8e,fix,ededdde9f973ef3643c21e1d2829bd0fe87c94b3,No,['readme.md']
+ededdde9f973ef3643c21e1d2829bd0fe87c94b3,fix,4e4dcf6ca52db1560e705f9ab2c8c72311945e61,No,['readme.md']

@@ -1,0 +1,159 @@
+% Lab Assignment 1 Content Module
+% This file contains the content for Lab Assignment 1
+
+% ---------- Objective ----------
+\subsection{Objective}
+This lab familiarize me with the basic concepts of version control systems (VCS), understand their importance in software development and testing, and get hands-on experience with Git and Github and how to use GitHub workflow/Actions like pylint.
+
+
+% ---------- Pre-Lab Requirements ----------
+\subsection{Set Up}
+\begin{itemize}
+  \item I use Limux mint Operating System. I installed git using apt.
+  % \item I alredy have GithUb account, 
+  % \item Install Git: refer to the official \href{https://git-scm.com/downloads}{Git downloads}.
+  % \item Create a GitHub account: \href{https://github.com/join}{GitHub Sign Up}.
+  % \item Install a code editor (e.g., Visual Studio Code is preferred).
+\end{itemize}
+
+% ---------- Lab Activities ----------
+\subsection{Lab Activities}
+
+\subsubsection{(a) Understanding Version Control}
+Version Control Systems (VCS) are essential tools for managing projects where teams collaborate on different features. They enable developers to utilize systems like Git with features such as branching, merging, and logging to facilitate large-scale projects.
+
+\paragraph{Overview of Git} Git provides commands and workflows to manage codebases effectively, including status checks, staging, branching, merging, and collaboration via remotes.
+
+\lightbox{\textbf{Key Concepts}\\
+\begin{description}
+  \item[Repository] A project storage with complete change history and versioning.
+  \item[Branch] A parallel line of development, typically used per feature.
+  \item[Commit] A recorded snapshot of changes with message, author, and timestamp.
+  \item[Merge] Integration of changes from one branch into another, usually after review/CI.
+  \item[Remote] A hosted copy (e.g., GitHub) enabling collaboration and backup.
+\end{description}}
+
+\subsubsection{(b) Git Basics}
+
+\paragraph{Setting up Git}
+Configure Git with my identity so commits are attributed correctly:
+\begin{lstlisting}[language=bash]
+git config --global user.name "Naveen-Pal"
+git config --global user.email "paln76050@gmail.com"
+git config --list
+\end{lstlisting}
+
+\paragraph{Initializing a Local Repository}
+Create a new folder and initialize Git:
+\begin{lstlisting}[language=bash]
+mkdir CS_202
+cd CS_202
+git init
+\end{lstlisting}
+
+\paragraph{Adding and Committing Files}
+Create and commit first file:
+\begin{lstlisting}[language=bash]
+touch README.md
+echo "# CS_202" >> README.md
+git add README.md
+git commit -m "Add first file"
+\end{lstlisting}
+
+\paragraph{Viewing the Commit History}
+Review commit history:
+\begin{lstlisting}[language=bash]
+git log
+\end{lstlisting}
+
+\subsubsection{(c) Working with Remote Repositories}
+
+\paragraph{Connecting to GitHub}
+Create a GitHub repository named \texttt{CS\_202}, then link and push:
+\begin{lstlisting}[language=bash]
+git remote add origin https://github.com/Naveen-Pal/CS_202
+git branch -M main
+git push -u origin main
+\end{lstlisting}
+
+\vspace{0.5em}
+\paragraph{Pushing Changes}
+Upload committed changes to the remote repository:
+\begin{lstlisting}[language=bash]
+git push origin main
+\end{lstlisting}
+
+\vspace{0.5em}
+\paragraph{Cloning a Repository}
+Download an existing repository from GitHub to my local machine:
+\begin{lstlisting}[language=bash]
+git clone https://github.com/Naveen-Pal/CS_202
+\end{lstlisting}
+
+\vspace{0.5em}
+\paragraph{Pulling Changes}
+Synchronize my local repository with remote updates:
+\begin{lstlisting}[language=bash]
+git pull
+\end{lstlisting}
+
+\subsubsection{(d) Continuous Integration with Pylint (GitHub Actions)}
+As part of this lab, a Pylint workflow is configured to analyze Python code on each push using multiple Python versions.
+
+\accentbox{\textbf{Workflow in words}\\
+\begin{itemize}
+  \item Runs on Ubuntu with Python 3.8, 3.9, and 3.10.
+  \item Installs dependencies (\texttt{pip}, \texttt{pylint}, and \texttt{numpy}).
+  \item Lints all tracked Python files and reports a pass/fail status.
+\end{itemize}}
+
+\paragraph{GitHub Actions YAML}
+pylint workflow is configured to analyze Python code on each push. There is a special directory ``.github/workflow/" in which we can put our workflows as a yaml file.
+\begin{lstlisting}[language=bash]
+name: Pylint
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.9", "3.10"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v3
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pylint
+          pip install numpy
+      - name: Analysing the code with pylint
+        run: |
+          pylint $(git ls-files '*.py')
+\end{lstlisting}
+
+\paragraph{Pylint Results}
+Below are the results from running Pylint on the codebase:
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/cdfail.png}
+  \caption{Failed Pylint check showing issues in python code}
+  \label{fig:cdfail}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/cdpass.png}
+  \caption{Successful Pylint check after addressing issues}
+  \label{fig:cdpass}
+\end{figure}
+
+
+% ---------- Reflections / Notes ----------
+\subsection{Reflections}
+Setting up Git and practicing both local and remote workflows reinforced the value of small, frequent commits and descriptive messages. Configuring Pylint in CI encouraged writing cleaner code and catching issues early. Achieving a green check validated the environment and code quality gates.

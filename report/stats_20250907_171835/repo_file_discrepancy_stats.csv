@@ -1,0 +1,21 @@
+,Repository,File_Type,Total,Discrepancies,Discrepancy_Percentage
+0,Angular,Other,41,19,46.34
+1,Angular,README,2,1,50.0
+2,Angular,Source Code,39,13,33.33
+3,Angular,Test Code,4,1,25.0
+4,Angular,Unknown,14,2,14.29
+5,Electron,Other,45,18,40.0
+6,Electron,README,1,1,100.0
+7,Electron,Source Code,35,16,45.71
+8,Electron,Test Code,5,2,40.0
+9,Electron,Unknown,14,3,21.43
+10,React,Other,19,9,47.37
+11,React,Source Code,70,15,21.43
+12,React,Test Code,4,0,0.0
+13,React,Unknown,7,3,42.86
+14,Unknown,LICENSE,6,1,16.67
+15,Unknown,Other,708,304,42.94
+16,Unknown,README,20,10,50.0
+17,Unknown,Source Code,670,304,45.37
+18,Unknown,Test Code,74,36,48.65
+19,Unknown,Unknown,360,360,100.0

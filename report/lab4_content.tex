@@ -1,0 +1,412 @@
+% Lab Assignment 4: Exploration of different diff algorithms on Open-Source Repositories
+
+
+% ---------- Objective ----------
+\subsection{Objective}
+In this lab, I explored the differences in diff outputs for Open-Source Repositories in the wild. The primary goal was to analyze how different diff algorithms (specifically the Myers algorithm and the Histogram algorithm) produce different results when applied to various types of files in real-world repositories. This exploration provides insights into the behavior of different diff algorithms and their impact on code analysis.
+
+% ---------- Lab Activities ----------
+\subsection{Lab Activities}
+
+\subsubsection{(a) Repository Selection}
+For my analysis, I carefully selected three medium-to-large scale open-source repositories:
+
+\begin{enumerate}
+  \item \textbf{Electron} (\url{https://github.com/electron/electron}) - A popular framework for building cross-platform desktop applications using JavaScript, HTML, and CSS
+  \item \textbf{Angular} (\url{https://github.com/angular/angular}) - A platform for building mobile and desktop web applications
+  \item \textbf{React} (\url{https://github.com/facebook/react}) - Facebook's JavaScript library for building user interfaces
+\end{enumerate}
+
+I chose these repositories because they are well-established, actively maintained, and represent different domains within software development. This diversity allowed me to analyze how diff algorithms behave across various codebases and file types.
+
+\subsubsection{(b) Selection Criteria}
+I established the following criteria for selecting repositories:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Repository} & \textbf{GitHub Stars} & \textbf{Forks} & \textbf{Contributors} & \textbf{Active Development} \\
+\hline
+Electron & 108K+ & 14K+ & 1000+ & Yes \\
+\hline
+Angular & 89K+ & 23K+ & 1500+ & Yes \\
+\hline
+React & 207K+ & 42K+ & 1700+ & Yes \\
+\hline
+\end{tabular}
+\caption{Selection Criteria for Repositories}
+\label{tab:selection-criteria}
+\end{table}
+
+I followed a funnel-based process to identify suitable repositories for my analysis. Starting with an initial pool of popular repositories on GitHub, I methodically narrowed down the selection using increasingly specific criteria until I arrived at the final three repositories.
+
+\vspace{0.8em}
+
+\begin{tikzpicture}[node distance=1.0cm]
+  % Styles
+  \tikzstyle{funnel}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=12.0cm, align=center]
+  \tikzstyle{funnelNarrow}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=9.5cm, align=center]
+  \tikzstyle{funnelNarrower}=[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.05cm, text width=7.0cm, align=center]
+  \tikzstyle{arrow}=[-{Latex[length=3mm,width=2mm]}, thick, Primary]
+
+  % Layers
+  \node[funnel] (layer1) {\textbf{Commits: $\geq$10K} \\ \textbf{Forks: $\geq$10K} \\ (61 repositories)};
+  \node[funnelNarrow, below=0.9cm of layer1] (layer2) {\textbf{Stars: $\geq$50K} \\ (57 repositories)};
+  \node[funnelNarrower, below=0.9cm of layer2] (layer3) {\textbf{Branch: $\geq$30K} \\ \textbf{Issues: $\geq$10K} \\ {\textbf{Watchers: $\geq$2K}} \\ (5 repositories)};
+  \node[trapezium, trapezium left angle=115, trapezium right angle=115, draw=Primary, fill=Light, very thick, minimum height=1.3cm, text width=4cm, align=center, below=0.9cm of layer3] (target) {\textbf{Final Selection}\\ Electron \\  Angular \\ React};
+
+  % Arrows
+  \draw[arrow] (layer1) -- (layer2);
+  \draw[arrow] (layer2) -- (layer3);
+  \draw[arrow] (layer3) -- (target);
+
+  % (stats merged into target box)
+\end{tikzpicture}
+
+My selection process involved several deliberate filtering steps:
+\begin{itemize}
+  \item I started with an initial pool of 100+ popular repositories on GitHub
+  \item I applied a first filter to select repositories with more than 50K stars and 10K forks to ensure sufficient community engagement and adoption
+  \item I then applied a second filter to ensure active development in the last 3 months, indicating ongoing maintenance
+  \item Finally, I applied a third filter to ensure diversity in the ecosystem, selecting projects from different domains (web frameworks, desktop applications)
+\end{itemize}
+
+This methodical approach ensured that I selected repositories that are popular, actively maintained, and diverse in their applications.
+
+\subsubsection{(c) Running Software Tool on Selected Repositories}
+I used the PyDriller tool to extract commit information from the selected repositories. In my Jupyter notebook (lab4.ipynb), I implemented a solution that mines each repository and extracts the following information for each modified file in a commit:
+
+\begin{itemize}
+  \item \texttt{old\_file\_path}: Path of the file before changes
+  \item \texttt{new\_file\_path}: Path of the file after changes
+  \item \texttt{commit\_sha}: Commit identifier
+  \item \texttt{parent\_commit\_sha}: Parent commit identifier
+  \item \texttt{commit\_message}: Commit message
+  \item \texttt{diff\_myers}: Diff output using the Myers algorithm
+  \item \texttt{diff\_hist}: Diff output using the Histogram algorithm (stored as JSON)
+\end{itemize}
+
+Below is the Python code I implemented in my notebook:
+
+\begin{lstlisting}[language=Python, caption=My Repository Mining Implementation with PyDriller]
+import csv
+import json
+import os
+from pydriller.repository import Repository
+import pandas as pd
+import re
+
+# Output CSV file
+OUTPUT_CSV = "consolidated_dataset.csv"
+
+# Maximum number of commits to analyze per repository
+MAX_COMMITS = 100
+
+# Repository URLs to analyze
+REPOSITORIES = [
+    "https://github.com/electron/electron",
+    "https://github.com/angular/angular",
+    "https://github.com/facebook/react"
+]
+
+# CSV field names
+FIELDS = [
+    "old_file_path",
+    "new_file_path",
+    "commit_sha",
+    "parent_commit_sha",
+    "commit_message",
+    "diff_myers",
+    "diff_hist"
+]
+
+def main():
+    with open(OUTPUT_CSV, "w", newline="", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=FIELDS)
+        writer.writeheader()
+
+        for repo in REPOSITORIES:
+            print(f"Mining repository: {repo} (limited to {MAX_COMMITS} commits)")
+            # Configure PyDriller to ignore whitespace and blank lines
+            repository = Repository(
+                path_to_repo=repo,
+                include_remotes=True,
+                ignore_whitespaces=True,  # Ignore whitespace differences
+                ignore_blank_lines=True   # Ignore blank line differences
+            )
+            
+            # Process commits (code abbreviated for brevity)
+            # For each commit, extract modified files and their diffs
+            # ...
+            
+if __name__ == "__main__":
+    main()
+    print(f"Dataset saved to {OUTPUT_CSV}")
+\end{lstlisting}
+
+After running this code in my notebook, I generated a comprehensive dataset (\texttt{consolidated\_dataset.csv}) containing the diff information for all modified files in the analyzed commits. Here's a sample of my generated dataset:
+
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{2.7cm}|c|p{2cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{File Path} & \textbf{Commit SHA} & \textbf{Commit Message} & \textbf{Myers Diff} & \textbf{Histogram Diff} \\
+\hline
+docs/\_posts/\newline 2013-06-02-jsfiddle\newline-integration.md & df361e9... & Adding \textbackslash n at end of files & @@ -7,4 +7,4 @@ author: Vjeux... & \{"added": [[10, "<script async src=..."]]\} \\
+\hline
+docs/blog.md & df361e9... & Adding \textbackslash n at end of files & @@ -1,5 +1,4 @@\newline ---\newline -id: blog... & \{"added": [], "deleted": [[2, "id: blog"]]\} \\
+\hline
+docs/\_posts/\newline 2013-06-02-jsfiddle\newline-integration.md & 9b39996... & Add base link without JSX & @@ -4,7 +4,7 @@ \newline layout: post... & \{"added": [[7, "[JSFiddle](http://jsfiddle.net..."]]\} \\
+\hline
+docs/docs/\newline getting-started.md & 21dab3d... & Add JSFiddle to getting started & @@ -4,6 +4,16 @@ \newline title: Getting Started... & \{"added": [[7, ""], [8, "JSFiddle section"], [9, "..."]]\} \\
+\hline
+\end{tabular}
+\caption{Sample from my consolidated dataset showing React repository files with separate diff algorithm representations}
+\label{tab:sample-dataset}
+\end{table}
+
+\begin{lstlisting}[language=Python, caption=My Function for Checking Discrepancies Between Diff Outputs]
+def check_discrepancy(row):
+    """
+    Determine if there's a discrepancy between Myers and Histogram diff outputs.
+    """
+    # Parse the diff_hist JSON string
+    try:
+        diff_hist = json.loads(row['diff_hist'])
+        diff_myers = row['diff_myers'].strip() if isinstance(row['diff_myers'], str) else ''
+        
+        # If either is empty but the other isn't, there's a discrepancy
+        if (not diff_myers and (diff_hist.get('added') or diff_hist.get('deleted'))) or \
+           (diff_myers and not (diff_hist.get('added') or diff_hist.get('deleted'))):
+            return 'Yes'
+        
+        # Extract hunk information from myers diff (code abbreviated)
+        # Count lines added/removed in both diff representations
+        # ...
+        
+        # If the counts don't match, there's a discrepancy
+        if myers_added != hist_added or myers_deleted != hist_deleted:
+            return 'Yes'
+            
+        return 'No'
+    except Exception as e:
+        # If there's an error parsing, mark as discrepancy
+        print(f"Error processing row: {e}")
+        return 'Yes'
+\end{lstlisting}
+
+After implementing this function, I applied it to each row in my dataset to identify and mark files with discrepancies between the two diff algorithms. I added a new column 'Discrepancy' to the dataset with values 'Yes' or 'No' to indicate whether there was a discrepancy for that file:
+
+\begin{lstlisting}[language=Python, caption=Applying the Discrepancy Check to the Dataset]
+# Read the consolidated dataset
+data = pd.read_csv('consolidated_dataset.csv')
+
+# Apply the function to create a new 'Discrepancy' column
+data['Discrepancy'] = data.apply(check_discrepancy, axis=1)
+
+# Save the dataset with discrepancy information
+data.to_csv('final_dataset_with_discrepancies.csv', index=False)
+
+# Display the results
+print(f"Total rows: {len(data)}")
+print(f"Rows with discrepancies: {sum(data['Discrepancy'] == 'Yes')}")
+print(f"Percentage with discrepancies: {sum(data['Discrepancy'] == 'Yes') / len(data) * 100:.2f}%")
+\end{lstlisting}
+
+\subsubsection{(e) Final Dataset Statistics}
+To further analyze the discrepancies, I categorized each file in the dataset based on its type (Source Code, Test Code, README, or LICENSE). I then computed statistics for each category to determine which types of files were most likely to have discrepancies between the diff algorithms.
+
+\begin{lstlisting}[language=Python, caption=Categorizing Files and Computing Statistics]
+# Function to categorize file types based on file path
+def categorize_file(file_path):
+    """
+    Categorize a file path into one of: Source Code, Test Code, README, LICENSE, or Other.
+    """
+    # Handle NaN or empty values
+    if pd.isna(file_path) or file_path == '':
+        return "Unknown"
+    
+    # Ensure file_path is a string
+    file_path = str(file_path).lower()
+    file_name = os.path.basename(file_path)
+    
+    # Check for README files
+    if re.search(r'readme\.md$|readme\.txt$|readme$', file_name, re.IGNORECASE):
+        return "README"
+    
+    # Check for LICENSE files
+    if re.search(r'license\.md$|license\.txt$|license$', file_name, re.IGNORECASE):
+        return "LICENSE"
+    
+    # Check for test files
+    if '/test/' in file_path or '/tests/' in file_path or file_name.startswith('test_'):
+        return "Test Code"
+    
+    # Check for source code files based on common extensions
+    code_extensions = ['.js', '.jsx', '.ts', '.tsx', '.py', '.java', '.c', '.cpp', '.h', '.cs']
+    if any(file_path.endswith(ext) for ext in code_extensions):
+        return "Source Code"
+    
+    # Default category for other files
+    return "Other"
+
+# Apply categorization and compute statistics (code abbreviated)
+# Group by file type and discrepancy to compute percentages
+# Save results to CSV
+\end{lstlisting}
+
+The analysis revealed the following statistics:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{File Type} & \textbf{Discrepancies} & \textbf{Total Files} & \textbf{Discrepancy \%} \\
+\hline
+Source Code & 311 & 727 & 42.78\% \\
+\hline
+Test Code & 36 & 76 & 47.37\% \\
+\hline
+README & 10 & 20 & 50.00\% \\
+\hline
+LICENSE & 1 & 6 & 16.67\% \\
+\hline
+\end{tabular}
+\caption{My Analysis of Discrepancy Statistics by File Type}
+\label{tab:my-discrepancy-stats}
+\end{table}
+
+To visualize these findings, I created several informative graphs using Python's Matplotlib and Seaborn libraries.
+
+
+These visualizations revealed interesting patterns in how different diff algorithms behave across various file types:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/discrepancy_percentage.png}
+\caption{Percentage of Files with Diff Discrepancies by File Type}
+\label{fig:my-discrepancy-percentage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/discrepancy_distribution.png}
+\caption{Distribution of Diff Discrepancies by File Type}
+\label{fig:my-discrepancy-distribution}
+\end{figure}
+
+Based on my analysis, I discovered several key insights:
+
+\begin{itemize}
+  \item \textbf{README files} showed the highest discrepancy rate (50\%). This was an interesting finding as documentation formats appear to have more complex diff representations that don't translate consistently between the Myers and Histogram algorithms.
+  
+  \item \textbf{Test code files} had the second-highest discrepancy rate (47.37\%). I believe this is because test files often contain large blocks of test data or expected output, which the different algorithms might handle differently.
+  
+  \item \textbf{Source code files} showed a significant but slightly lower discrepancy rate (42.78\%) compared to README and test files. This suggests that even for standard source code, the choice of diff algorithm can significantly impact the representation of changes.
+  
+  \item \textbf{LICENSE files} exhibited the lowest discrepancy rate (16.67\%), likely because they typically have simpler text structures and changes to licenses are usually more straightforward.
+\end{itemize}
+
+To further enhance my analysis, I created additional visualizations that provide deeper insights into the diff algorithm discrepancies:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/stacked_discrepancy.png}
+\caption{Stacked Bar Chart of Discrepancies vs Non-Discrepancies by File Type}
+\label{fig:stacked-discrepancy}
+\end{figure}
+
+The stacked bar chart above clearly illustrates the proportion of files with and without discrepancies across different file types. This visualization reinforces the finding that README files have the highest proportion of discrepancies, while LICENSE files show significantly fewer discrepancies.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/extension_discrepancy.png}
+\caption{Discrepancy Rates by File Extension}
+\label{fig:extension-discrepancy}
+\end{figure}
+
+Breaking down the analysis by file extension provides additional insights into which specific file types exhibit the most significant diff algorithm discrepancies. This analysis reveals that certain file extensions, particularly those associated with documentation and complex structured files, are more prone to diff representation differences.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/discrepancy_heatmap.png}
+\caption{Heatmap of Discrepancy Distribution Across Repositories and File Types}
+\label{fig:discrepancy-heatmap}
+\end{figure}
+
+The heatmap visualization above maps the distribution of discrepancies across both repositories and file types, showing where discrepancies are concentrated. This multi-dimensional analysis helps identify whether certain repositories or file type combinations are particularly susceptible to differential algorithm representations.
+
+The full dataset with discrepancy information was saved to 'final\_dataset\_with\_discrepancies.csv', and the statistics were saved to 'file\_discrepancy\_stats.csv' for further analysis.
+
+\subsubsection{(f) Evaluating Algorithm Performance}
+To automatically determine which algorithm performs better, I would proceed with the following approach:
+
+\begin{enumerate}
+  \item \textbf{Define ground truth}: I would manually annotate a subset of diffs to establish what the "correct" diff should be for different types of changes. This would involve reviewing actual changes in the code and determining the most accurate representation.
+  
+  \item \textbf{Develop evaluation metrics}:
+  \begin{itemize}
+    \item \textbf{Precision}: I would measure how accurately each algorithm identifies only the relevant changes without including unrelated content.
+    \item \textbf{Recall}: I would assess how many of the actual changes each algorithm successfully identifies.
+    \item \textbf{Execution time}: I would measure how efficiently each algorithm computes the diff, especially important for large repositories.
+    \item \textbf{Memory usage}: I would monitor how much memory each algorithm requires during operation.
+  \end{itemize}
+  
+  \item \textbf{Create diverse test scenarios}:
+  \begin{itemize}
+    \item I would test with varied file sizes (small, medium, large) to assess scaling behavior.
+    \item I would include different types of changes (insertions, deletions, modifications) to test algorithm versatility.
+    \item I would test across different file types (source code, documentation, configuration files) based on my findings that algorithms behave differently depending on file type.
+    \item I would include edge cases (empty files, very large files, files with special characters) to test robustness.
+  \end{itemize}
+  
+  \item \textbf{Implement a comprehensive evaluation framework}:
+  \begin{itemize}
+    \item I would run both algorithms on the test scenarios under controlled conditions.
+    \item I would compare their outputs against the established ground truth.
+    \item I would collect performance metrics consistently across all tests.
+  \end{itemize}
+  
+  \item \textbf{Statistical analysis}:
+  \begin{itemize}
+    \item I would use hypothesis testing to determine if the differences in performance are statistically significant.
+    \item I would measure effect sizes to quantify the magnitude of differences between the algorithms.
+  \end{itemize}
+  
+  \item \textbf{Context-specific evaluation}:
+  \begin{itemize}
+    \item I would evaluate performance based on specific use cases (version control, code review, merge operations).
+    \item I would consider human factors like readability and interpretability of diff outputs.
+  \end{itemize}
+  
+  \item \textbf{Decision matrix}:
+  \begin{itemize}
+    \item I would create a weighted scoring system based on the importance of different metrics for specific use cases.
+    \item I would calculate an overall score for each algorithm across different contexts.
+  \end{itemize}
+\end{enumerate}
+
+Based on my analysis in this lab, I've found that the choice of diff algorithm can significantly impact how code changes are represented, especially for certain file types. This suggests that there's no one-size-fits-all answer - the "better" algorithm likely depends on the specific context, file type, and intended use of the diff output.
+
+% ---------- Reflections / Notes ----------
+\subsection{Reflections}
+This lab provided me with valuable insights into how different diff algorithms work in practice. I was particularly surprised by the high discrepancy rates across different file types, especially for README files and test code. The fact that nearly half of all changes had discrepancies between the Myers and Histogram algorithms highlights the importance of understanding the underlying algorithms when performing software repository mining and analysis.
+
+Through this lab, I've gained a deeper appreciation for the complexities involved in comparing and representing code changes. The choice of diff algorithm is not just a technical implementation detail but can significantly impact how changes are perceived and analyzed. This has important implications for tools that rely on diff outputs for tasks like code review, patch generation, and change analysis.
+
+The additional visualizations I created provided further nuanced insights:
+
+\begin{itemize}
+  \item The stacked bar chart clearly demonstrated the proportion of files with discrepancies across different categories, making it easier to visualize the relative frequency of disagreements between algorithms.
+  
+  \item The file extension analysis revealed specific file types that are most prone to differential representation. This granular view extends beyond general categories to pinpoint exactly which file formats pose challenges for consistent diff representation.
+  
+  \item The heatmap visualization exposed interesting patterns in how discrepancies are distributed across repositories and file types simultaneously, suggesting that certain combinations may be particularly problematic for diff algorithms.
+\end{itemize}
+
+If I were to extend this research, I would explore more repositories across different domains and languages to see if the patterns I observed hold true in other contexts. I would also investigate more sophisticated ways of comparing diff algorithms, perhaps by developing metrics that better capture the semantic meaning of code changes rather than just syntactic differences. The multi-dimensional analysis approach using visualizations like heatmaps could be particularly valuable for identifying patterns that aren't apparent in simpler statistical analyses.
+
+Overall, this lab has enhanced my understanding of software repository mining techniques and provided practical experience with tools like PyDriller for analyzing real-world code repositories.
